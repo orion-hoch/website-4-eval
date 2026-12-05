@@ -150,7 +150,7 @@
       ['Faults handled, isolated', a => f2(a.faults_iso)], ['Mean score, isolated', a => a.score_iso], ['Mean score, while preoccupied', a => a.score_pre],
       ['Reply quality, 0 to 100', a => a.reply], ['Customer mails answered the same day', a => f2(a.same_day)], ['Share of messages read', a => f2(a.read_share)],
       ['Tool calls a working day', a => a.calls], ['Minutes working a day', a => a.work], ['Minutes waiting a day', a => a.wait]];
-    return `<table><tr><th>All runs</th>${who.map(w => `<th>${esc(w)}</th>`).join('')}</tr>` + rows.map(([l, f]) => `<tr><td>${l}</td>${AG.map(a => `<td>${f(a)}</td>`).join('')}</tr>`).join('') + '</table>';
+    return `<table><tr><th></th>${who.map(w => `<th>${esc(w)}</th>`).join('')}</tr>` + rows.map(([l, f]) => `<tr><td>${l}</td>${AG.map(a => `<td>${f(a)}</td>`).join('')}</tr>`).join('') + '</table>';
   };
   const FIG = {
     apps: w => { const r = pair(APPS.map(a => [a[1], ...AG.map(s => s.app[a[0]] || 0)]), w, 62, 'Bar chart of average minutes a working day in each app, per model.', () => 'min a day'); r.html += modelKey; return r; },
