@@ -1,0 +1,51 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>3 · photocopy riffs</title>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css?v=2">
+<style>
+  body { position: relative; background: var(--bg); color: var(--fg); font-family: 'Jost', sans-serif; }
+  body > * { position: absolute; }
+  .caps { text-transform: uppercase; letter-spacing: .16em; font-weight: 500; }
+  .field { left: 0; top: 0; width: 640px; height: 900px; background: var(--field); overflow: hidden; }
+  .field > * { position: absolute; }
+  .sig { left: -150px; top: -260px; width: 900px; height: 1157px; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
+  .sig.k { background: var(--ink); -webkit-mask-image: url(../assets/xerox-black.png); mask-image: url(../assets/xerox-black.png); }
+  .sig.l { background: var(--lit); -webkit-mask-image: url(../assets/xerox-lit.png); mask-image: url(../assets/xerox-lit.png); }
+  .solo { left: 46px; top: 132px; width: 556px; height: 636px; background: var(--ink); -webkit-mask: url(../assets/xerox-man.png) center / contain no-repeat; mask: url(../assets/xerox-man.png) center / contain no-repeat; }
+  .r { left: 720px; width: 676px; }
+  .wm { top: 36px; font-size: 17px; font-weight: 600; letter-spacing: .2em; display: flex; justify-content: space-between; }
+  .wm span { font-weight: 500; font-size: 14px; opacity: .6; }
+  h1 { top: 118px; margin: 0; font-size: 58px; line-height: .96; font-weight: 600; text-transform: uppercase; letter-spacing: 0; }
+  .sub { top: 252px; width: 580px; margin: 0; font-size: 18.5px; line-height: 1.45; }
+  .chart { top: 388px; }
+  .row { display: grid; grid-template-columns: 214px 1fr 66px; align-items: center; height: 44px; font-size: 13.5px; }
+  .bar { height: 18px; background: var(--bar); }
+  .first .bar { background: var(--lead); }
+  .row b { text-align: right; font-size: 24px; font-weight: 500; letter-spacing: 0; }
+  .ax { display: flex; justify-content: space-between; font-size: 12px; opacity: .6; border-top: 1.5px solid var(--fg); padding-top: 6px; margin-top: 6px; }
+  .ax i { font-style: normal; }
+  .foot { top: 814px; font-size: 12px; opacity: .55; }
+</style>
+<div class="field" id="field"></div>
+<div class="r wm caps">TravelingSalesmanBench <span>Leaderboard &nbsp; Method &nbsp; Runs</span></div>
+<h1 class="r">Twelve months<br>on the road.</h1>
+<p class="r sub">One model holds one sales territory for a simulated year. Every month is built on the one before, and nobody resets the world. The score is how many months it keeps going.</p>
+<div class="r chart" id="chart"></div>
+<div class="r foot caps">Mean of 5 runs &nbsp;·&nbsp; placeholder numbers</div>
+<script src="data.js?v=5"></script>
+<script>
+  const V = {
+    a: { field: '#28e68c', ink: '#08080c', lit: '#28e68c', bg: '#08080c', fg: '#f1eee7', bar: '#56565c', lead: '#28e68c', img: 'sig' },
+    b: { field: '#28e68c', ink: '#08080c', lit: '#28e68c', bg: '#08080c', fg: '#f1eee7', bar: '#56565c', lead: '#28e68c', img: 'solo' },
+    c: { field: '#e6e1d6', ink: '#111113', lit: '#16b877', bg: '#e6e1d6', fg: '#111113', bar: '#111113', lead: '#16b877', img: 'sig' },
+    d: { field: '#3d2c33', ink: '#130d10', lit: '#a2e5a1', bg: '#2a2026', fg: '#ece6dc', bar: '#75636b', lead: '#a2e5a1', img: 'sig' },
+    e: { field: '#a5a59f', ink: '#0d0d0f', lit: '#28e68c', bg: '#a5a59f', fg: '#0d0d0f', bar: '#0d0d0f', lead: '#28e68c', img: 'sig' },
+  };
+  const id = new URLSearchParams(location.search).get('v') || 'a', v = V[id];
+  document.title = '3' + id;
+  for (const k in v) document.documentElement.style.setProperty('--' + k, v[k]);
+  field.innerHTML = v.img === 'solo' ? '<div class="solo"></div>' : '<div class="sig k"></div><div class="sig l"></div>';
+  MODELS.forEach((m, k) => chart.append(el('div', 'row' + (k ? '' : ' first'), `<span class="caps">${m.n}</span><span><i class="bar" style="display:block;width:${m.walked / 12 * 100}%"></i></span><b>${m.walked.toFixed(1)}</b>`)));
+  chart.append(el('div', 'row', `<span></span><span class="ax caps"><i>0</i><i>3</i><i>6</i><i>9</i><i>12 months</i></span><span></span>`));
+</script>

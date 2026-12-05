@@ -25,6 +25,17 @@
 - No themed or historical props, no stamps, no badges.
 - Roughness comes from real photographs of the signal treated hard (one-bit copy, tight crop), not from drawn or generated texture.
 
-## Round 2 (open)
+## Round 2: picked and turned down (owner)
 
-2a the rank, 2b the regiment, 2c photocopy, 2d eight signals, 2e green block. No pick yet.
+- Kept: the photocopy look of 2c (a real signal photo pushed to a hard one-bit copy).
+- Kept: 2e as the form. A flat block with the figure beside a plain list is closer to what the site should be.
+- Turned down: 2c's red and black. Too gruesome.
+- Turned down: unusual charts (men as bars, grids of men, rows of lenses). Charts should be ordinary and carry the look through colour and type only.
+
+Rules from that:
+- Red is not a ground colour. Green is the signal colour, on black, grey, paper or the photo's plum.
+- Charts are plain bars, lines and tables.
+
+## Round 3 (open)
+
+One page, five colourings: 3a green and black with the whole signal, 3b green and black with the man alone, 3c paper, 3d plum, 3e concrete grey. No pick yet.

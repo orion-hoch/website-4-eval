@@ -4,8 +4,8 @@
 <style>
   body { margin: 0; padding: 36px 44px 80px; background: #111113; color: #e9e6df; font: 15px/1.45 'Helvetica Neue', Helvetica, sans-serif; }
   h1 { font-size: 22px; margin: 0 0 4px; }
-  .lead { margin: 0 0 30px; max-width: 900px; color: #a09d97; }
-  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 30px; }
+  h1 + .lead { margin: 0 0 30px; max-width: 900px; color: #a09d97; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 30px; margin-bottom: 70px; }
   .frame { aspect-ratio: 1440 / 900; overflow: hidden; background: #000; display: block; }
   .frame iframe { width: 1440px; height: 900px; border: 0; transform: scale(var(--k, .46)); transform-origin: 0 0; pointer-events: none; }
   h2 { font-size: 17px; margin: 10px 0 2px; }
@@ -13,19 +13,25 @@
   p { margin: 0; max-width: 640px; }
   p.t { color: #a09d97; }
 </style>
-<h1>TravelingSalesmanBench: round 2, five first screens</h1>
-<p class="lead">Sketches, not builds. Flat red, black and signal green, one typeface each, the two men as the only shapes. Click one to open it full size. Numbers are placeholders. Round 1 was rejected and is described in DESIGN.md.</p>
-<div class="grid" id="g"></div>
+<div id="g"></div>
 <script>
-  const S = [
-    ['2a', 'The rank', 'Red field over a black band. One identical man per model, shoulder to shoulder, shrinking with the score. The leader walks, in green.', 'Closest to the Kraftwerk picture. Size is a loose way to read a number, so the figures below carry it.'],
-    ['2b', 'The regiment', 'Black page, a grey man for every month a model kept going, one red man where it broke, one green man for finishing.', 'The most informative chart and the most monotone. Colour is rare here, which is the point.'],
-    ['2c', 'Photocopy', 'A real DDR signal photo pushed to a hard one-bit copy on flat red, the lit man in green, and a ruled list.', 'The roughest, and the only texture comes from a real photograph. Loud for a page people read for a long time.'],
-    ['2d', 'Eight signals', 'Black page, one row of real lens photos edge to edge, one per model, with the number under each.', 'Real glass and repetition. Says pass or stop and nothing finer.'],
-    ['2e', 'Green block', 'A flat green field with the walker cut out in black, beside a plain black list.', 'The calmest and the easiest to build a long page from. The least rough.'],
+  const ROUNDS = [
+    ['Round 3: the photocopy look in calmer colours, laid out like 2e, with a plain bar chart', 'Same page five times. Only the colours and the picture change. Numbers are placeholders.', '3e', [
+      ['3a', 'sketches/3.html?v=a', 'Green and black, whole signal', 'The photocopied signal printed black on a green field. Black panel, grey bars, the leader in green.', 'Keeps 2e exactly and adds the rough photo. The green field is still a lot of green.'],
+      ['3b', 'sketches/3.html?v=b', 'Green and black, the man alone', 'The lit man cut out of the real lens photo, rough edges and all, black on green.', 'The simplest. Closest to the figure and to your photo. Less of the photocopy grit.'],
+      ['3c', 'sketches/3.html?v=c', 'Paper', 'Black copy on off-white paper, the man and the leader in green.', 'Reads most like a real photocopied sheet. A light page, so the least like your dark photo.'],
+      ['3d', 'sketches/3.html?v=d', 'Plum', 'The colours sampled from your photo: dark plum glass, pale mint man.', 'The quietest and the most yours. The copy texture nearly disappears into the dark.'],
+      ['3e', 'sketches/3.html?v=e', 'Concrete grey', 'Flat grey and black, with green as the only colour on the page.', 'Monotone with one colour coming through, which is what you described. Grey can feel cold.'],
+    ]],
+    ['Round 2: five first screens', 'Picked from: 2c for the photocopy look, 2e for the form. The colours of 2c and the unusual charts were turned down.', '', [
+      ['2a', 'sketches/2a.html', 'The rank', 'Red field over a black band, one identical man per model shrinking with the score.', ''],
+      ['2b', 'sketches/2b.html', 'The regiment', 'Black page, a grey man for every month, red where it broke.', ''],
+      ['2c', 'sketches/2c.html', 'Photocopy', 'One-bit copy of a real DDR signal on flat red, the lit man in green.', ''],
+      ['2d', 'sketches/2d.html', 'Eight signals', 'A row of real lens photos, one per model.', ''],
+      ['2e', 'sketches/2e.html', 'Green block', 'Flat green field with the walker in black beside a plain list.', ''],
+    ]],
   ];
-  const fav = '2c';
-  g.innerHTML = S.map(([id, name, what, trade]) => `<div><a class="frame" href="sketches/${id}.html" target="_blank"><iframe src="sketches/${id}.html"></iframe></a><h2>${id} · ${name}${id === fav ? '<mark>my pick</mark>' : ''}</h2><p>${what}</p><p class="t">${trade}</p></div>`).join('');
+  g.innerHTML = ROUNDS.map(([title, lead, fav, S]) => `<h1>${title}</h1><p class="lead">${lead}</p><div class="grid">` + S.map(([id, src, name, what, trade]) => `<div><a class="frame" href="${src}" target="_blank"><iframe src="${src}"></iframe></a><h2>${id} · ${name}${id === fav ? '<mark>my pick</mark>' : ''}</h2><p>${what}</p><p class="t">${trade}</p></div>`).join('') + '</div>').join('');
   const k = () => document.querySelectorAll('.frame').forEach(f => f.style.setProperty('--k', f.clientWidth / 1440));
   k(); addEventListener('resize', k);
 </script>
