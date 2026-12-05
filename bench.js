@@ -42,7 +42,7 @@
   const WORDS = [, , 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
   const list = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a.at(-1) : a[0];
 
-  $('#sofar').innerHTML = `<b>Replays.</b> One scenario from the version 1 runs, played by Claude Opus 5.5 and Kimi-K3.1-Pro. A customer cancels the afternoon review and offers two new times, one of which clashes with another meeting. Both models rebook into the free slot. Opus also tells Sam, the colleague who kept the afternoon free; Kimi does not. ` + list(M.map((d, i) => `${esc(who[i])}${i ? '' : ' scored'} ${d.meta.score}`)) + ` out of ${ceil}. <a href="how-it-works.html#results">Results for seven models</a>.`;
+  $('#sofar').innerHTML = `<b>Replays.</b> One scenario from the version 1 runs, played by Claude Opus 5.5 and Kimi-K3.1-Pro. A customer cancels the afternoon review and offers two new times, one of which clashes with another meeting. Both models rebook into the free slot. Opus also tells Sam, the colleague who kept the afternoon free; Kimi does not. ` + list(M.map((d, i) => `${esc(who[i])}${i ? '' : ' scored'} ${d.meta.score}`)) + ` out of ${ceil}. <a href="#results">Results for seven models</a>.`;
 
   const tAt = (lx, a, b) => Math.round(Math.max(T0, Math.min(T1, T0 + (lx - a) / (b - a) * SPAN)));
   const pair = (rows, w, lw, label, unit) => {
@@ -166,6 +166,7 @@
       tools: [400, ['mon', 40], 305, 'status'], day: [735, ['mon', 40], 305, 'clock'],
       strip: [40, ['apps', 'tools', 'day', 'unread', 40], 1360],
       big: [40, ['strip', 30], 780], ledger: [850, ['strip', 30], 550],
+      results: [40, ['big', 'ledger', 40], 1360],
     },
     b: {
       h1: [40, 44, 380], lede: [40, ['h1', 22], 380], ctl: [40, ['lede', 28], 380], nums: [40, ['ctl', 30], 380],
@@ -174,6 +175,7 @@
       strip: [40, ['apps', 'tools', 'day', 30], 1360],
       big: [40, ['strip', 30], 900], unread: [970, ['strip', 30], 430],
       ledger: [40, ['big', 'unread', 30], 900],
+      results: [40, ['ledger', 40], 1360],
     },
     loose: {
       h1: [40, 44, 356], lede: [40, ['h1', 22], 324], apps: [46, ['lede', 34], 330, 'tabs'], ledger: [30, ['apps', 44], 364],
@@ -181,6 +183,7 @@
       nums: [1080, 30, 340], pts: [1090, ['nums', 40], 330, 'face'],
       tools: [404, ['mon', 42], 340, 'status'], day: [760, ['mon', 42], 310, 'clock'],
       strip: [760, ['day', 'pts', 34], 650], unread: [1010, ['strip', 30], 410], big: [40, ['ledger', 'tools', 'strip', 44], 950],
+      results: [40, ['big', 'unread', 40], 1360],
     },
   };
   const QS = new URLSearchParams(location.search), FP = ['face', 'note'].filter(k => QS.get(k)).map(k => `&${k}=${encodeURIComponent(QS.get(k))}`).join('');

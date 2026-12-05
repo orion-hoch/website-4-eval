@@ -167,3 +167,6 @@ body.doc table.res td:first-child, body.doc table.res th:first-child { text-alig
 body.doc .sheet h2 { margin: 0 0 6px; font-size: 15px; }
 body.doc table.res th { white-space: normal; vertical-align: bottom; font-size: 13px; line-height: 1.25; }
 body.doc table.res th:first-child { width: 150px; }
+.res2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 40px; margin: 10px 0 4px; }
+.res2 h3 { margin: 0 0 6px; font-size: 14px; }
+@media (max-width: 759px) { .res2 { grid-template-columns: 1fr; } }
