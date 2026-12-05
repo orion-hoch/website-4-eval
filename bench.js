@@ -121,7 +121,7 @@
   const SPEC = {
     wm: [40, 30], h1: [40, 110, 356], lede: [40, ['h1', 22], 324], apps: [46, ['lede', 34], 330, 'tabs'], ledger: [30, ['apps', 44], 364],
     ctl: [400, 150, 660], mon: [400, 190, 660],
-    nums: [1080, 44, 340], note: [1090, ['nums', 30], 248, 'sticky'], pts: [1090, ['note', 36], 330, 'face'],
+    nums: [1080, 44, 340], pts: [1090, ['nums', 40], 330, 'face'],
     tools: [404, ['mon', 42], 340, 'status'], day: [760, ['mon', 42], 310, 'clock'],
     strip: [760, ['day', 'pts', 34], 650], unread: [1010, ['strip', 30], 410], big: [40, ['ledger', 'tools', 'strip', 44], 950],
   };
@@ -146,7 +146,7 @@
         e.style.top = y + 'px'; bot[n] = y + e.offsetHeight;
       }
       const H = Math.max(...Object.values(bot)) + 50, [ml, mt, mw] = SPEC.mon, k = mw / 800, scr = (x, y) => [ml + (42 + x) * k, mt + (42 + y) * k];
-      const ANCH = { tabs: scr(29, 62), status: scr(150, 444), clock: scr(688, 494), face: scr(616, 336), sticky: [ml + 710 * k, mt + 116 * k] };
+      const ANCH = { tabs: scr(29, 62), status: scr(150, 444), clock: scr(688, 494), face: scr(616, 336) };
       board.style.height = H + 'px';
       lines.setAttribute('width', 1440); lines.setAttribute('height', H);
       lines.innerHTML = Object.entries(SPEC).filter(([, s]) => s[3]).map(([n, s]) => {

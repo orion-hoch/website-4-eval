@@ -111,6 +111,13 @@ Rules from that:
 - The machine is the only bevelled object. The one exception is the pair of buttons that switch the machine, because they are controls for it (my choice).
 - Thin leader lines run from a sheet to the part of the machine it explains.
 
+## No sticky note on the site (owner)
+
+The built page had one yellow note of its own, saying the note on the machine's screen is written by hand from the recording. The owner removed it.
+
+- The site has no sticky note of its own, so no handwriting outside the machine.
+- My note: the page now says nowhere that the on-screen list is not the model's own. The viewer's "About this shift" dialog still says it.
+
 ## The site address (owner)
 
 The site will live at salesmen.dev. The page's canonical link and share address point there.
@@ -119,10 +126,10 @@ The site will live at salesmen.dev. The page's canonical link and share address 
 
 `index.html`, `bench.css`, `bench.js`. The old green page is kept as `green.html` with `site.css`, `site.js`, `data.js`.
 
-What it holds: the live replay, seven charts, two tables, one sticky note, all computed in the browser from `tenure/shifts/*.json`. A new recorded shift listed in `tenure/shifts/index.json` shows up as another series without code changes.
+What it holds: the live replay, seven charts and two tables, all computed in the browser from `tenure/shifts/*.json`. A new recorded shift listed in `tenure/shifts/index.json` shows up as another series without code changes.
 
 Choices in the build that are mine, not the owner's:
 - At 1280 wide and up the page is a 1440 canvas scaled to the window. Each sheet has a fixed left edge and width, and sits a fixed gap below the sheets above it, so a sheet that grows pushes its neighbours down and nothing overlaps.
-- Below 1280 it is an ordinary column: headline, machine, note, then the sheets in two columns, one on a phone. No leader lines there, and the small points chart is dropped because the large one says the same.
+- Below 1280 it is an ordinary column: headline, machine, then the sheets in two columns, one on a phone. No leader lines there, and the small points chart is dropped because the large one says the same.
 - Two controls tie the charts to the machine: buttons that choose whose day it replays, and the times in the points table, which jump the replay to three minutes before that moment.
 - The footer credits the photo the walking man is traced from, which its licence requires.
