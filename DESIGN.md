@@ -36,6 +36,17 @@ Rules from that:
 - Red is not a ground colour. Green is the signal colour, on black, grey, paper or the photo's plum.
 - Charts are plain bars, lines and tables.
 
-## Round 3 (open)
+## Round 3: picked (owner)
 
-One page, five colourings: 3a green and black with the whole signal, 3b green and black with the man alone, 3c paper, 3d plum, 3e concrete grey. No pick yet.
+One page, five colourings: 3a green and black with the whole signal, 3b green and black with the man alone, 3c paper, 3d plum, 3e concrete grey.
+
+- Kept: 3a. Green field, the whole signal copied in black, black panel, grey bars with the leader in green.
+- The owner asked for 3a to be pushed further visually. Paper, plum and grey were not taken up.
+
+Rules from that:
+- The palette is green `#28e68c`, black `#08080c`, off-white type, grey for the monotone part. Nothing else.
+- The whole signal (housing and lens), not only the man, is the picture.
+
+## Round 4 (open)
+
+Six expansions of 3a, same palette and type: 4a the copy full bleed with a floating black panel, 4b the negative (green ink on black), 4c a halftone dot screen, 4d a band of four repeated signals with one lit, 4e a giant headline crossing the green and black boundary, 4f the whole scrolling page. No pick yet.

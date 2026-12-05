@@ -1,0 +1,111 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>4f · the whole page</title>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --grn: #28e68c; --blk: #08080c; --wht: #f1eee7; --gry: #56565c; }
+  html { background: var(--blk); }
+  body { margin: 0; width: 1440px; background: var(--blk); color: var(--wht); font-family: 'Jost', sans-serif; font-size: 18px; line-height: 1.45; }
+  * { box-sizing: border-box; }
+  .caps { text-transform: uppercase; letter-spacing: .16em; font-weight: 500; }
+  section { position: relative; overflow: hidden; }
+  .pic { position: absolute; overflow: hidden; background: var(--grn); }
+  .lay { position: absolute; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; background: var(--blk); }
+  .lay.k { -webkit-mask-image: url(../assets/xerox-black.png); mask-image: url(../assets/xerox-black.png); }
+  .lay.h { -webkit-mask-image: url(../assets/halftone.png); mask-image: url(../assets/halftone.png); }
+  .solo { background: var(--blk); -webkit-mask: url(../assets/xerox-man.png) center / contain no-repeat; mask: url(../assets/xerox-man.png) center / contain no-repeat; }
+  h1, h2 { margin: 0; font-weight: 600; text-transform: uppercase; line-height: .96; }
+  h1 { font-size: 58px; } h2 { font-size: 44px; }
+  .tag { font-size: 13px; color: var(--grn); margin-bottom: 14px; }
+  .hero { height: 900px; }
+  .hero .r { position: absolute; left: 720px; width: 676px; }
+  .wm { top: 36px; font-size: 17px; font-weight: 600; letter-spacing: .2em; display: flex; justify-content: space-between; }
+  .wm span { font-weight: 500; font-size: 14px; opacity: .6; }
+  .row { display: grid; grid-template-columns: 214px 1fr 66px; align-items: center; height: 44px; font-size: 13.5px; }
+  .bar { display: block; height: 18px; background: var(--gry); }
+  .first .bar { background: var(--grn); }
+  .row b { text-align: right; font-size: 24px; font-weight: 500; }
+  .pad { padding: 96px 44px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 40px; }
+  th { text-align: right; font-size: 12.5px; padding: 0 0 12px 20px; border-bottom: 2px solid var(--wht); opacity: .7; }
+  td { text-align: right; padding: 0 0 0 20px; height: 58px; border-bottom: 1px solid #26262b; font-size: 22px; }
+  th:nth-child(-n+2), td:nth-child(-n+2) { text-align: left; padding-left: 0; }
+  td:first-child { opacity: .45; font-size: 14px; width: 50px; }
+  td:nth-child(2) { font-size: 15px; width: 250px; }
+  td:nth-child(3) { width: 480px; }
+  tr.first td { color: var(--grn); opacity: 1; }
+  .green { background: var(--grn); color: var(--blk); height: 680px; }
+  .green .tag { color: var(--blk); }
+  .green .txt { position: absolute; left: 44px; top: 96px; width: 760px; }
+  svg text { font: 500 12px 'Jost'; letter-spacing: .14em; fill: var(--blk); text-transform: uppercase; }
+  .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 44px; margin-top: 44px; }
+  .cols .pic { position: relative; height: 220px; margin-bottom: 22px; }
+  .cols h3 { margin: 0 0 8px; font-size: 15px; }
+  .cols p { margin: 0; opacity: .8; }
+  footer { position: relative; background: var(--grn); color: var(--blk); height: 330px; overflow: hidden; }
+  footer .solo { position: absolute; left: 60px; top: 40px; width: 250px; height: 286px; }
+  footer h2 { position: absolute; left: 360px; top: 96px; font-size: 76px; letter-spacing: -.01em; }
+  footer p { position: absolute; left: 364px; top: 196px; margin: 0; font-size: 13px; }
+</style>
+<body>
+<section class="hero">
+  <div class="pic" style="left:0;top:0;width:640px;height:900px" data-sig="900,291,546,k"></div>
+  <div class="r wm caps">TravelingSalesmanBench <span>Leaderboard &nbsp; Method &nbsp; Runs</span></div>
+  <h1 class="r" style="top:118px">Twelve months<br>on the road.</h1>
+  <p class="r" style="top:252px;width:580px;margin:0;font-size:18.5px">One model holds one sales territory for a simulated year. Every month is built on the one before, and nobody resets the world. The score is how many months it keeps going.</p>
+  <div class="r" style="top:388px" id="chart"></div>
+  <div class="r caps" style="top:814px;font-size:12px;opacity:.55">Mean of 5 runs &nbsp;·&nbsp; placeholder numbers</div>
+</section>
+
+<section class="pad">
+  <div class="tag caps">01 &nbsp; Leaderboard</div>
+  <h2>Who is still going<br>in December</h2>
+  <table id="tb"><tr class="caps"><th>#</th><th>Model</th><th style="text-align:left">Months on the road</th><th>Months</th><th>Year finished</th><th>Quota</th><th>Promises kept</th><th>Cost of its past</th></tr></table>
+</section>
+
+<section class="green">
+  <div class="pic" style="right:0;top:0;width:520px;height:680px" data-sig="1500,60,360,h"></div>
+  <div class="txt">
+    <div class="tag caps">02 &nbsp; Month by month</div>
+    <h2>Where the runs stop</h2>
+    <svg id="svg" width="760" height="400" viewBox="0 0 760 400" style="margin-top:36px;display:block;overflow:visible"></svg>
+  </div>
+</section>
+
+<section class="pad">
+  <div class="tag caps">03 &nbsp; Method</div>
+  <h2>How a year is scored</h2>
+  <div class="cols">
+    <div><div class="pic" data-sig="1300,225,150,k"></div><h3 class="caps">Dependent months</h3><p>March uses what the model wrote in February. A promise made in spring falls due in autumn. A price changes in June and old notes go stale.</p></div>
+    <div><div class="pic" data-sig="520,210,120,k"></div><h3 class="caps">Three ways in</h3><p>Each month is entered three ways: continued, fresh with a correct history, and fresh with its own history. The difference is what its past cost it.</p></div>
+    <div><div class="pic" data-sig="760,210,110,h"></div><h3 class="caps">Scored on the world</h3><p>Deals closed, margin, promises kept and rules broken are read from the state of the territory. Five runs per model, because one run proves nothing.</p></div>
+  </div>
+</section>
+
+<footer>
+  <div class="solo"></div>
+  <h2>TravelingSalesmanBench</h2>
+  <p class="caps">v0.1 &nbsp;·&nbsp; placeholder numbers &nbsp;·&nbsp; signal photo: High Contrast, CC BY 3.0 DE, via Wikimedia Commons</p>
+</footer>
+
+<script src="data.js?v=5"></script>
+<script>
+  if (self === top) { const z = () => { document.documentElement.style.zoom = innerWidth / 1440; }; z(); addEventListener('resize', z); }
+  document.querySelectorAll('[data-sig]').forEach(p => {
+    const [w, cx, cy, kind] = p.dataset.sig.split(','), s = w / 1440, e = el('div', 'lay ' + kind);
+    Object.assign(e.style, { left: cx - 705 * s + 'px', top: cy - 1290 * s + 'px', width: w + 'px', height: 1851 * s + 'px' });
+    p.append(e);
+  });
+  MODELS.forEach((m, k) => {
+    chart.append(el('div', 'row' + (k ? '' : ' first'), `<span class="caps">${m.n}</span><span><i class="bar" style="width:${m.walked / 12 * 100}%"></i></span><b>${m.walked.toFixed(1)}</b>`));
+    tb.append(el('tr', k ? '' : 'first', `<td>${String(k + 1).padStart(2, '0')}</td><td class="caps">${m.n}</td><td><i class="bar" style="width:${m.walked / 12 * 100}%;${k ? '' : 'background:var(--grn)'}"></i></td><td>${m.walked.toFixed(1)}</td><td>${m.done} of 5</td><td>${m.quota}%</td><td>${m.kept}%</td><td>${m.gap}</td>`));
+  });
+  const ns = 'http://www.w3.org/2000/svg', X0 = 40, W = 560, Y0 = 10, H = 330;
+  const add = (tag, a, txt) => { const e = document.createElementNS(ns, tag); for (const k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; svg.append(e); };
+  const x = i => X0 + i * W / 11, y = v => Y0 + H - v / 100 * H;
+  for (let r = 0; r <= 5; r++) { add('line', { x1: X0, x2: X0 + W, y1: y(r * 20), y2: y(r * 20), stroke: '#08080c', 'stroke-width': r ? .5 : 2, opacity: r ? .45 : 1 }); add('text', { x: X0 - 14, y: y(r * 20) + 4, 'text-anchor': 'end' }, r); }
+  M.forEach((m, i) => add('text', { x: x(i), y: Y0 + H + 26, 'text-anchor': 'middle' }, m));
+  [...MODELS].reverse().forEach(m => { const top = m === MODELS[0]; add('polyline', { points: m.surv.map((v, i) => x(i) + ',' + y(v)).join(' '), fill: 'none', stroke: '#08080c', 'stroke-width': top ? 5 : 1.5, 'stroke-linejoin': 'round', opacity: top ? 1 : .6 }); });
+  add('text', { x: x(11) + 14, y: y(MODELS[0].surv[11]) + 4 }, MODELS[0].n);
+  add('text', { x: x(11) + 14, y: y(0) - 6 }, 'runs still going, of 5');
+</script>

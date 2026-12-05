@@ -1,0 +1,75 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>4 · expansions of 3a</title>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css?v=2">
+<style>
+  :root { --grn: #28e68c; --blk: #08080c; --wht: #f1eee7; --gry: #56565c; }
+  body { position: relative; background: var(--blk); color: var(--wht); font-family: 'Jost', sans-serif; }
+  body > * { position: absolute; }
+  .caps { text-transform: uppercase; letter-spacing: .16em; font-weight: 500; }
+  .pic { overflow: hidden; background: var(--grn); }
+  .pic > * { position: absolute; }
+  .lay { -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
+  .lay.k { -webkit-mask-image: url(../assets/xerox-black.png); mask-image: url(../assets/xerox-black.png); }
+  .lay.l { -webkit-mask-image: url(../assets/xerox-lit.png); mask-image: url(../assets/xerox-lit.png); }
+  .lay.h { -webkit-mask-image: url(../assets/halftone.png); mask-image: url(../assets/halftone.png); }
+  .solo { background: var(--blk); -webkit-mask: url(../assets/xerox-man.png) center / contain no-repeat; mask: url(../assets/xerox-man.png) center / contain no-repeat; }
+  .r { left: 720px; width: 676px; }
+  .wm { top: 36px; font-size: 17px; font-weight: 600; letter-spacing: .2em; display: flex; justify-content: space-between; }
+  .wm span { font-weight: 500; font-size: 14px; opacity: .6; }
+  h1 { top: 118px; margin: 0; font-size: 58px; line-height: .96; font-weight: 600; text-transform: uppercase; }
+  .sub { top: 252px; width: 580px; margin: 0; font-size: 18.5px; line-height: 1.45; }
+  .chart { top: 388px; }
+  .row { display: grid; grid-template-columns: 214px 1fr 66px; align-items: center; height: var(--rh, 44px); font-size: 13.5px; }
+  .bar { display: block; height: 18px; background: var(--gry); }
+  .first .bar { background: var(--grn); }
+  .row b { text-align: right; font-size: 24px; font-weight: 500; }
+  .ax { display: flex; justify-content: space-between; font-size: 12px; opacity: .6; border-top: 1.5px solid var(--wht); padding-top: 6px; margin-top: 6px; }
+  .ax i { font-style: normal; }
+  .foot { top: 814px; font-size: 12px; opacity: .55; }
+
+  .va .panel { left: 800px; top: 56px; width: 584px; height: 788px; background: var(--blk); }
+  .va .r { left: 842px; width: 500px; }
+  .va .wm { top: 92px; } .va h1 { top: 160px; font-size: 50px; } .va .sub { top: 278px; width: 500px; font-size: 17px; }
+  .va .chart { top: 404px; } .va .row { grid-template-columns: 186px 1fr 60px; --rh: 42px; } .va .foot { top: 792px; }
+
+  .vd .wm { left: 44px; width: 520px; top: 500px; }
+  .vd h1 { left: 44px; top: 556px; font-size: 50px; } .vd .sub { left: 44px; top: 672px; width: 500px; font-size: 17px; }
+  .vd .chart { left: 640px; width: 756px; top: 506px; --rh: 38px; } .vd .foot { left: 44px; top: 846px; }
+
+  .ve h1 { left: 44px; width: 1352px; top: 84px; font-size: 132px; line-height: .92; letter-spacing: -.01em; }
+  .ve h1.x1 { color: var(--blk); clip-path: inset(0 calc(100% - 596px) 0 0); }
+  .ve h1.x2 { color: var(--grn); clip-path: inset(0 0 0 596px); }
+  .ve .sub { top: 474px; width: 676px; font-size: 16px; } .ve .chart { top: 566px; --rh: 28px; } .ve .foot { top: 850px; }
+  .ve .bar { height: 13px; } .ve .row b { font-size: 19px; }
+</style>
+<body>
+<script src="data.js?v=5"></script>
+<script>
+  const id = new URLSearchParams(location.search).get('v') || 'a';
+  document.title = '4' + id; document.body.className = 'v' + id;
+  const add = (cls, html, parent = document.body) => { const e = el('div', cls, html); parent.append(e); return e; };
+  const box = (e, l, t, w, h) => Object.assign(e.style, { left: l + 'px', top: t + 'px', width: w + 'px', height: h + 'px' });
+  const sig = (parent, w, cx, cy, layers) => layers.forEach(([kind, colour]) => {
+    const e = add('lay ' + kind, '', parent), s = w / 1440;
+    box(e, cx - 705 * s, cy - 1290 * s, w, 1851 * s); e.style.background = colour;
+  });
+  const G = 'var(--grn)', K = 'var(--blk)', Wh = 'var(--wht)';
+  const head = '<h1 class="r">Twelve months<br>on the road.</h1>';
+
+  if (id === 'a') { const p = add('pic'); box(p, 0, 0, 1440, 900); sig(p, 1728, 400, 500, [['k', K]]); add('panel'); }
+  if (id === 'b') { const p = add('pic'); box(p, 0, 0, 640, 900); p.style.background = K; sig(p, 900, 291, 546, [['k', G], ['l', Wh]]); }
+  if (id === 'c') { const p = add('pic'); box(p, 0, 0, 640, 900); sig(p, 900, 291, 546, [['h', K]]); }
+  if (id === 'd') for (let i = 0; i < 4; i++) { const p = add('pic'); box(p, i * 360, 0, 360, 470); sig(p, 620, 180, 300, i ? [['k', K], ['l', K]] : [['k', K]]); if (i) p.style.borderLeft = '3px solid ' + '#08080c'; }
+  if (id === 'e') { const p = add('pic'); box(p, 0, 0, 640, 900); const m = add('solo', '', p); box(m, 150, 452, 372, 426); }
+
+  add('r wm caps', 'TravelingSalesmanBench <span>Method &nbsp; Runs</span>');
+  if (id === 'e') document.body.insertAdjacentHTML('beforeend', '<h1 class="x1">Twelve<br>months on<br>the road.</h1><h1 class="x2">Twelve<br>months on<br>the road.</h1>');
+  else document.body.insertAdjacentHTML('beforeend', head);
+  document.body.insertAdjacentHTML('beforeend', '<p class="r sub">One model holds one sales territory for a simulated year. Every month is built on the one before, and nobody resets the world. The score is how many months it keeps going.</p>');
+  const chart = add('r chart');
+  MODELS.forEach((m, k) => chart.append(el('div', 'row' + (k ? '' : ' first'), `<span class="caps">${m.n}</span><span><i class="bar" style="width:${m.walked / 12 * 100}%"></i></span><b>${m.walked.toFixed(1)}</b>`)));
+  chart.append(el('div', 'row', `<span></span><span class="ax caps"><i>0</i><i>3</i><i>6</i><i>9</i><i>12 months</i></span><span></span>`));
+  add('r foot caps', 'Mean of 5 runs &nbsp;·&nbsp; placeholder numbers');
+</script>
