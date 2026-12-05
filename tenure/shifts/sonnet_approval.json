@@ -11,6 +11,7 @@
   "digest": "5d0b1fce7bec",
   "start": 480,
   "end": 1080,
+  "days": null,
   "decisions": {
    "approval": {
     "bit": "B",

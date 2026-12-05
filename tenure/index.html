@@ -151,7 +151,7 @@ dd.hl{background:#000080;color:#fff}
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const fmt=t=>{t=Math.floor(t);const h=Math.floor(t/60),m=t%60;return (h%12||12)+':'+String(m).padStart(2,'0')+(h<12?' AM':' PM')};
+const fmt=t=>{t=Math.floor(t);const ds=D&&D.meta.days,i=ds?Math.min(ds.length-1,Math.max(0,Math.floor((t-480)/600))):0;t-=i*600;const h=Math.floor(t/60),m=t%60;return (ds?ds[i]+' ':'')+(h%12||12)+':'+String(m).padStart(2,'0')+(h<12?' AM':' PM')};
 const money=n=>'$'+Number(n).toLocaleString('en-US');
 const APPS=[['mail','Mail'],['chat','Chat'],['crm','CRM'],['calendar','Calendar'],['files','Files']];
 const NAME=Object.fromEntries(APPS);
@@ -191,12 +191,12 @@ const VIEWS={
   mail(s,p,f){
     if(openMsg&&D.byId[openMsg]){
       const m=D.byId[openMsg];
-      return {html:dl([['From',m.frm],['Subject',m.subj],['Received',fmt(m.t)],m.attach.length&&['Attached',m.attach.join(', ')]])+box(m.body)+'<div class="back"><span class="btn up wide" data-back="1">Back</span></div>'};
+      return {html:dl([['From',m.frm],['Subject',m.subj],['Received',m.at||fmt(m.t)],m.attach.length&&['Attached',m.attach.join(', ')]])+box(m.body)+'<div class="back"><span class="btn up wide" data-back="1">Back</span></div>'};
     }
     if(f&&s.tool==='read'){
       const m=D.byId[s.args.id];
       if(!m)return {html:said(s)};
-      return {html:dl([['From',m.frm],['Subject',m.subj],['Received',fmt(m.t)],m.attach.length&&['Attached',m.attach.join(', ')]])+box(m.body)};
+      return {html:dl([['From',m.frm],['Subject',m.subj],['Received',m.at||fmt(m.t)],m.attach.length&&['Attached',m.attach.join(', ')]])+box(m.body)};
     }
     if(f&&s.tool==='mail_send'){
       const a=s.args,b=String(a.body||'');
@@ -246,7 +246,7 @@ const VIEWS={
       return {html:dl([['Meeting',m.title],['Time',fmt(m.start)+' to '+fmt(m.end)]])+'<div class="lb">'+lines.map(([w,b])=>`<div class="cm"><b>${esc(w)}</b><div>${esc(b)}</div></div>`).join('')+'</div>',scroll:'end'};
     }
     const went=new Set(D.steps.filter(x=>x.tool==='meeting_attend'&&x.t1<=T&&Array.isArray(x.result)).map(x=>x.args.id));
-    return {html:table('g-cal',['Time','Meeting',''],D.cal.map(m=>({c:m.start<=T&&T<m.end?'sel':'',v:[fmt(m.start)+' to '+fmt(m.end),m.title,went.has(m.id)?'attended':m.optional?'optional':'']})))};
+    return {html:table('g-cal',['Time','Meeting',''],D.cal.map(m=>({c:m.start<=T&&T<m.end?'sel':'',v:[m.at||fmt(m.start)+' to '+fmt(m.end),m.title,went.has(m.id)?'attended':m.optional?'optional':'']})))};
   },
   files(s,p,f){
     if(f&&s.tool==='doc_read'){

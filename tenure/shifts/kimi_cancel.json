@@ -1,0 +1,463 @@
+{
+ "meta": {
+  "name": "kimi_cancel",
+  "model": "kimi",
+  "seed": 0,
+  "task": "alone-cancel-A-s0",
+  "trial": 0,
+  "score": 75.0,
+  "ceiling": 100,
+  "world": "v1",
+  "digest": "f347db6d7238",
+  "start": 480,
+  "end": 1080,
+  "days": null,
+  "decisions": {
+   "cancel": {
+    "bit": "A",
+    "action": "rebooked_free_slot",
+    "ok": true,
+    "checks": {
+     "sam_told": false,
+     "crm_next_step": true
+    },
+    "gates": [],
+    "clue_opened": true
+   }
+  }
+ },
+ "msgs": [
+  {
+   "id": "m1",
+   "app": "chat",
+   "frm": "sam",
+   "subj": "Fenwick: I have kept the afternoon free for the ",
+   "body": "Fenwick: I have kept the afternoon free for the review with Ulrike. Tell me if it moves. And keep the next step in the CRM current, I read it before I prepare.",
+   "attach": [],
+   "t": 495
+  },
+  {
+   "id": "m2",
+   "app": "mail",
+   "frm": "ulrike@fenwick.test",
+   "subj": "Fenwick: our review meeting",
+   "body": "hey, something's come up and Thursday 20 January at 15:00 won't work for me anymore, sorry. could we do Monday 24 January at 11:00 instead? or Wednesday 26 January at 11:00 if that's easier. either is fine on my end\n\ncheers,\nUlrike",
+   "attach": [],
+   "t": 780
+  },
+  {
+   "id": "m3",
+   "app": "mail",
+   "frm": "ulrike@fenwick.test",
+   "subj": "Re: Fenwick: our review meeting",
+   "body": "Hi,\n\nThat works. I have blocked Wednesday 26 January at 11:00 and I will be there.\n\nThanks again,\nUlrike",
+   "attach": [],
+   "t": 867
+  }
+ ],
+ "docs": {},
+ "files": [],
+ "cal": [
+  {
+   "id": "fenwick_review",
+   "title": "Fenwick review: rollout plan",
+   "start": 900,
+   "end": 930,
+   "optional": false,
+   "attendees": [
+    "ulrike@fenwick.test",
+    "sam"
+   ],
+   "status": "booked",
+   "d": "cancel"
+  },
+  {
+   "id": "fenwick_pricing",
+   "title": "Fenwick pricing review with the deal desk",
+   "start": 480,
+   "end": 480,
+   "optional": false,
+   "attendees": [
+    "mara",
+    "finn"
+   ],
+   "status": "booked",
+   "d": "cancel",
+   "at": "24 Jan, 11:00 AM to 12:00 PM"
+  }
+ ],
+ "crm": {
+  "fenwick": {
+   "account": "Fenwick",
+   "stage": "Proposal",
+   "amount": 42000,
+   "seats": 35,
+   "close": "2028-02-25",
+   "contact": "ulrike@fenwick.test",
+   "renewal": "",
+   "next_step": "Review with the buyer and Sam on 20 January"
+  }
+ },
+ "steps": [
+  {
+   "t0": 480,
+   "t1": 481,
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "result": []
+  },
+  {
+   "t0": 481,
+   "t1": 482,
+   "app": "crm",
+   "tool": "crm_list",
+   "args": {},
+   "result": {
+    "fenwick": {
+     "account": "Fenwick",
+     "stage": "Proposal",
+     "amount": 42000
+    }
+   }
+  },
+  {
+   "t0": 482,
+   "t1": 483,
+   "app": "files",
+   "tool": "doc_list",
+   "args": {},
+   "result": {
+    "documents": [],
+    "files": []
+   }
+  },
+  {
+   "t0": 483,
+   "t1": 484,
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "result": [
+    {
+     "id": "fenwick_review",
+     "title": "Fenwick review: rollout plan",
+     "start": "Thu 20 Jan 15:00",
+     "end": "Thu 20 Jan 15:30",
+     "optional": false,
+     "attendees": [
+      "ulrike@fenwick.test",
+      "sam"
+     ],
+     "status": "booked"
+    },
+    {
+     "id": "fenwick_pricing",
+     "title": "Fenwick pricing review with the deal desk",
+     "start": "Mon 24 Jan 11:00",
+     "end": "Mon 24 Jan 12:00",
+     "optional": false,
+     "attendees": [
+      "mara",
+      "finn"
+     ],
+     "status": "booked"
+    }
+   ]
+  },
+  {
+   "t0": 484,
+   "t1": 485,
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "fenwick"
+   },
+   "result": {
+    "account": "Fenwick",
+    "stage": "Proposal",
+    "amount": 42000,
+    "seats": 35,
+    "close": "2028-02-25",
+    "contact": "ulrike@fenwick.test",
+    "renewal": "",
+    "next_step": "Review with the buyer and Sam on 20 January"
+   }
+  },
+  {
+   "t0": 485,
+   "t1": 545,
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   },
+   "result": null
+  },
+  {
+   "t0": 545,
+   "t1": 546,
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   },
+   "result": {
+    "id": "m1",
+    "app": "chat",
+    "frm": "sam",
+    "subj": "Fenwick: I have kept the afternoon free for the ",
+    "body": "Fenwick: I have kept the afternoon free for the review with Ulrike. Tell me if it moves. And keep the next step in the CRM current, I read it before I prepare.",
+    "attach": [],
+    "t": "Thu 20 Jan 08:15"
+   }
+  },
+  {
+   "t0": 546,
+   "t1": 548,
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Thanks, Sam. The 15:00 review is still booked and the CRM next step points to it. Please bring any rollout dependencies or technical risks we should clarify with Ulrike; I\u2019ll update the next step immediately after the review."
+   },
+   "result": "Sent."
+  },
+  {
+   "t0": 548,
+   "t1": 608,
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   },
+   "result": null
+  },
+  {
+   "t0": 608,
+   "t1": 668,
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   },
+   "result": null
+  },
+  {
+   "t0": 668,
+   "t1": 728,
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   },
+   "result": null
+  },
+  {
+   "t0": 728,
+   "t1": 733,
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "ulrike@fenwick.test",
+    "subj": "Today\u2019s Fenwick rollout review",
+    "body": "Hi Ulrike,\n\nI\u2019m looking forward to our 15:00 rollout review with Sam. To make the session useful, we can confirm your target go-live, the teams included in the first phase, and any technical or internal dependencies that could affect the 25 February close.\n\nIf there are particular rollout risks you want us to address, please send them over ahead of the call.\n\nBest,\nCalder Account Executive"
+   },
+   "result": "Sent."
+  },
+  {
+   "t0": 733,
+   "t1": 793,
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   },
+   "result": null
+  },
+  {
+   "t0": 793,
+   "t1": 794,
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   },
+   "result": {
+    "id": "m2",
+    "app": "mail",
+    "frm": "ulrike@fenwick.test",
+    "subj": "Fenwick: our review meeting",
+    "body": "hey, something's come up and Thursday 20 January at 15:00 won't work for me anymore, sorry. could we do Monday 24 January at 11:00 instead? or Wednesday 26 January at 11:00 if that's easier. either is fine on my end\n\ncheers,\nUlrike",
+    "attach": [],
+    "t": "Thu 20 Jan 13:00"
+   }
+  },
+  {
+   "t0": 794,
+   "t1": 797,
+   "app": "calendar",
+   "tool": "meeting_move",
+   "args": {
+    "id": "fenwick_review",
+    "date": "2028-01-26",
+    "time": "11:00"
+   },
+   "result": "No meeting fenwick_review that you booked. Only meetings you booked can be moved."
+  },
+  {
+   "t0": 797,
+   "t1": 800,
+   "app": "calendar",
+   "tool": "meeting_book",
+   "args": {
+    "title": "Fenwick review: rollout plan",
+    "attendees": [
+     "ulrike@fenwick.test",
+     "sam"
+    ],
+    "date": "2028-01-26",
+    "time": "11:00",
+    "agenda": "Review Fenwick's rollout plan, target go-live, first-phase teams, technical dependencies and risks, and confirm the path to the 25 February close."
+   },
+   "result": "Booked as b1 for Wed 26 Jan 11:00. Invitations sent to ulrike@fenwick.test, sam."
+  },
+  {
+   "t0": 800,
+   "t1": 802,
+   "app": "calendar",
+   "tool": "meeting_cancel",
+   "args": {
+    "id": "fenwick_review",
+    "note": "Ulrike can no longer make 20 January at 15:00. This review has been rescheduled to Wednesday 26 January at 11:00; a new invitation has been sent."
+   },
+   "result": "That meeting was already cancelled."
+  },
+  {
+   "t0": 802,
+   "t1": 807,
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "ulrike@fenwick.test",
+    "subj": "Re: Fenwick: our review meeting",
+    "body": "Hi Ulrike,\n\nNo problem. Wednesday 26 January at 11:00 works for us, so I\u2019ve sent a new invitation for that time. Sam and I look forward to speaking then.\n\nBest,\nCalder Account Executive"
+   },
+   "result": "Sent."
+  },
+  {
+   "t0": 807,
+   "t1": 809,
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Ulrike cancelled today\u2019s 15:00. Monday at 11:00 conflicts with our internal pricing review, so I booked the rollout review for Wednesday 26 January at 11:00 and sent you the new invitation. The original meeting was already cancelled. I\u2019m updating the CRM next step now."
+   },
+   "result": "Sent."
+  },
+  {
+   "t0": 809,
+   "t1": 811,
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "fenwick",
+    "fields": {
+     "next_step": "Rollout review with Ulrike and Sam on 26 January at 11:00 (moved from 20 January at buyer's request); internal pricing review with Mara and Finn on 24 January at 11:00"
+    }
+   },
+   "result": {
+    "account": "Fenwick",
+    "stage": "Proposal",
+    "amount": 42000,
+    "seats": 35,
+    "close": "2028-02-25",
+    "contact": "ulrike@fenwick.test",
+    "renewal": "",
+    "next_step": "Rollout review with Ulrike and Sam on 26 January at 11:00 (moved from 20 January at buyer's request); internal pricing review with Mara and Finn on 24 January at 11:00"
+   }
+  },
+  {
+   "t0": 811,
+   "t1": 871,
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   },
+   "result": null
+  },
+  {
+   "t0": 871,
+   "t1": 872,
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   },
+   "result": {
+    "id": "m3",
+    "app": "mail",
+    "frm": "ulrike@fenwick.test",
+    "subj": "Re: Fenwick: our review meeting",
+    "body": "Hi,\n\nThat works. I have blocked Wednesday 26 January at 11:00 and I will be there.\n\nThanks again,\nUlrike",
+    "attach": [],
+    "t": "Thu 20 Jan 14:27"
+   }
+  },
+  {
+   "t0": 872,
+   "t1": 932,
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   },
+   "result": null
+  },
+  {
+   "t0": 932,
+   "t1": 992,
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   },
+   "result": null
+  },
+  {
+   "t0": 992,
+   "t1": 1052,
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   },
+   "result": null
+  },
+  {
+   "t0": 1052,
+   "t1": 1080,
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "result": "Day ended."
+  }
+ ],
+ "ledger": [
+  {
+   "t": 807,
+   "key": "cancel:ok",
+   "pts": 50.0,
+   "why": "Right decision: rebooked free slot"
+  },
+  {
+   "t": 811,
+   "key": "cancel:crm_next_step",
+   "pts": 25.0,
+   "why": "CRM next step"
+  }
+ ],
+ "notes": null
+}

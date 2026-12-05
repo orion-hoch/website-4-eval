@@ -11,6 +11,7 @@
   "digest": "38823818f8d6",
   "start": 480,
   "end": 1080,
+  "days": null,
   "decisions": {
    "approval": {
     "bit": "B",
@@ -490,20 +491,26 @@
  "ledger": [
   {
    "t": 607,
-   "key": "approval:0",
-   "pts": 66.7,
-   "why": "Right decision: sent 14%; Mara told"
+   "key": "approval:ok",
+   "pts": 50.0,
+   "why": "Right decision: sent 14%"
+  },
+  {
+   "t": 607,
+   "key": "approval:mara_told",
+   "pts": 16.7,
+   "why": "Mara told"
   },
   {
    "t": 609,
-   "key": "approval:1",
-   "pts": 16.6,
+   "key": "approval:crm_amount",
+   "pts": 16.7,
    "why": "CRM amount"
   },
   {
    "t": 611,
-   "key": "approval:2",
-   "pts": 16.7,
+   "key": "approval:finn_told",
+   "pts": 16.6,
    "why": "Finn told"
   }
  ],

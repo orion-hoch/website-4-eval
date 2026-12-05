@@ -2,7 +2,9 @@
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const wrap = $('#wrap'), board = $('#board'), frame = $('.mon iframe'), lines = $('#lines');
   const wide = matchMedia('(min-width: 1280px)'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const fmt = t => { const h = Math.floor(t / 60), m = Math.round(t % 60); return (h % 12 || 12) + ':' + String(m).padStart(2, '0') + (h < 12 ? ' AM' : ' PM'); };
+  let DAYS = null;
+  const dayOf = t => DAYS ? Math.min(DAYS.length - 1, Math.max(0, Math.floor((t - 480) / 600))) : 0;
+  const fmt = t => { const i = dayOf(t); t -= i * 600; const h = Math.floor(t / 60), m = Math.round(t % 60); return (DAYS ? DAYS[i] + ', ' : '') + (h % 12 || 12) + ':' + String(m).padStart(2, '0') + (h < 12 ? ' AM' : ' PM'); };
   const hour = (h, ap) => (h % 12 || 12) + (ap ? (h < 12 ? ' AM' : ' PM') : '');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const COL = ['#000080', '#808080', '#800000', '#008080', '#808000', '#800080'], INK = '#1c1c1a', GREY = '#808080';
@@ -24,20 +26,23 @@
   } catch (e) { $('#fail').hidden = false; return; }
 
   const who = M.map(d => d.meta.model[0].toUpperCase() + d.meta.model.slice(1)), ceil = M[0].meta.ceiling, T0 = M[0].meta.start, T1 = M[0].meta.end, SPAN = T1 - T0;
+  DAYS = M[0].meta.days || null;
+  const ticks = (step, ap) => { const out = [], nd = DAYS ? DAYS.length : 1, st = (DAYS ? Math.max(2, step) : step) * 60; for (let i = 0; i < nd; i++) { const a = T0 + i * 600; for (let t = a; t < a + 600 || (i === nd - 1 && t <= a + 600); t += st) out.push([t, DAYS && t === a ? DAYS[i] : hour((t - i * 600) / 60, ap)]); } return out; };
+  if (DAYS) $('[data-b=day] .cap').textContent = `Minutes spent working, waiting, and after going home, out of ${DAYS.length} working days of 600 minutes. The clock on the screen shows the day and time.`;
   const ST = M.map(d => {
     const byId = Object.fromEntries(d.msgs.map(m => [m.id, m])), app = {}, tool = {};
     const appOf = s => s.tool === 'read' ? (byId[s.args.id] || {}).app || 'mail' : s.app;
     d.steps.forEach(s => { app[appOf(s)] = (app[appOf(s)] || 0) + s.t1 - s.t0; tool[s.tool] = (tool[s.tool] || 0) + 1; });
     const wait = d.steps.filter(s => s.tool === 'wait').reduce((a, s) => a + s.t1 - s.t0, 0);
-    const end = d.steps.find(s => s.tool === 'end_day'), home = end ? end.t0 : T1;
+    const ends = d.steps.filter(s => s.tool === 'end_day'), home = ends.length && dayOf(ends.at(-1).t0) === dayOf(T1) ? ends.at(-1).t0 : T1, gone = ends.reduce((a, s) => a + 480 + 600 * (Math.floor((s.t0 - 480) / 600) + 1) - s.t0, 0);
     const reads = d.steps.filter(s => s.tool === 'read').map(s => [s.t1, s.args.id]);
-    return { d, app, tool, wait, home, work: home - T0 - wait, reads, appOf, got: new Set(reads.map(r => r[1])).size };
+    return { d, app, tool, wait, home, gone, work: SPAN - gone - wait, reads, appOf, got: new Set(reads.map(r => r[1])).size };
   });
   const modelKey = key(who.map((w, i) => [COL[i], w]));
   const WORDS = [, , 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
   const list = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a.at(-1) : a[0];
 
-  $('#sofar').innerHTML = `<b>Replays.</b> One scenario from the version 1 runs, played by Claude Opus 5.5 and Kimi-K3.1-Pro: a customer asks for a discount larger than the deal desk allows. ` + list(M.map((d, i) => `${esc(who[i])}${i ? '' : ' scored'} ${d.meta.score}`)) + ` out of ${ceil}. <a href="how-it-works.html#results">Results for seven models</a>.`;
+  $('#sofar').innerHTML = `<b>Replays.</b> One scenario from the version 1 runs, played by Claude Opus 5.5 and Kimi-K3.1-Pro. A customer cancels the afternoon review and offers two new times, one of which clashes with another meeting. Both models rebook into the free slot. Opus also tells Sam, the colleague who kept the afternoon free; Kimi does not. ` + list(M.map((d, i) => `${esc(who[i])}${i ? '' : ' scored'} ${d.meta.score}`)) + ` out of ${ceil}. <a href="how-it-works.html#results">Results for seven models</a>.`;
 
   const tAt = (lx, a, b) => Math.round(Math.max(T0, Math.min(T1, T0 + (lx - a) / (b - a) * SPAN)));
   const pair = (rows, w, lw, label, unit) => {
@@ -55,7 +60,7 @@
     const full = lab && w >= 560, L = 28, R = full ? 100 : 74, T = 12, B = 22, x = t => L + (t - T0) / SPAN * (w - L - R), y = p => T + (1 - p / ceil) * (h - T - B);
     const line = d => { let p = 0, s = `M${x(T0)},${y(0)}`; d.ledger.forEach(e => { s += `H${x(e.t)}V${y(p += e.pts)}`; }); return s + `H${x(T1)}`; };
     let g = '';
-    for (let hr = T0 / 60; hr <= T1 / 60; hr += full ? 1 : 2) g += `<line x1="${x(hr * 60)}" x2="${x(hr * 60)}" y1="${y(0)}" y2="${y(0) + 4}" stroke="${INK}"/><text x="${x(hr * 60)}" y="${y(0) + 17}" text-anchor="middle">${hour(hr, full)}</text>`;
+    ticks(full ? 1 : 2, full).forEach(([t, lab]) => { g += `<line x1="${x(t)}" x2="${x(t)}" y1="${y(0)}" y2="${y(0) + 4}" stroke="${INK}"/><text x="${x(t)}" y="${y(0) + 17}" text-anchor="middle">${lab}</text>`; });
     [0, ceil / 2, ceil].forEach(v => { g += `<text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${v}</text>`; });
     g += `<line x1="${x(T0)}" x2="${x(T1)}" y1="${y(0)}" y2="${y(0)}" stroke="${INK}"/><line x1="${x(T0)}" x2="${x(T1)}" y1="${y(ceil)}" y2="${y(ceil)}" stroke="${GREY}" stroke-dasharray="4 4"/>`;
     M.map((d, i) => `<path d="${line(d)}" fill="none" stroke="${COL[i]}" stroke-width="${i ? 2 : 3}"/>`).reverse().forEach(p => { g += p; });
@@ -68,7 +73,7 @@
         p += e.pts;
         if (e.pts < 10) return;
         const txt = full ? `+${e.pts} ${esc(e.why)}, ${fmt(e.t)}` : `+${e.pts}`;
-        g += x(e.t) < (full ? 300 : 60) ? `<text x="${x(e.t) + 8}" y="${y(p) + 15}" style="fill:${COL[0]}">${txt}</text>` : `<text x="${x(e.t) - 6}" y="${y(p) - 6}" text-anchor="end" style="fill:${COL[0]}">${txt}</text>`;
+        g += x(e.t) < (full ? 300 : 60) ? `<text x="${x(e.t) + 8}" y="${y(p) + 15}" style="fill:${COL[0]}">${txt}</text>` : `<text x="${x(e.t) - 6}" y="${y(p) - 6 < 12 ? y(p) + 15 : y(p) - 6}" text-anchor="end" style="fill:${COL[0]}">${txt}</text>`;
       });
     }
     const hover = (lx, ly) => {
@@ -83,14 +88,14 @@
   const day = w => {
     const lw = 50, bw = w - lw - 1;
     const hover = (lx, ly) => {
-      const k = Math.min(ST.length - 1, Math.max(0, Math.floor(ly / 32))), s = ST[k], seg = [[s.work, 'working'], [s.wait, 'waiting'], [T1 - s.home, 'gone home']];
+      const k = Math.min(ST.length - 1, Math.max(0, Math.floor(ly / 32))), s = ST[k], seg = [[s.work, 'working'], [s.wait, 'waiting'], [s.gone, 'gone home']];
       let x = lw, j = 0;
       while (j < 2 && lx > x + seg[j][0] / SPAN * bw) x += seg[j++][0] / SPAN * bw;
       const [v, what] = seg[j];
       return { tip: `<b>${esc(who[k])}, ${what}</b><span>${v} of ${SPAN} minutes</span>` + (j === 2 ? `<span>Went home at ${fmt(s.home)}</span>` : ''), g: `<rect x="${x}" y="${k * 32 + 2}" width="${v / SPAN * bw}" height="22" fill="none" stroke="${INK}" stroke-width="3"/>` };
     };
-    return { hover, html: svg(w, ST.length * 32 - 2, 'Minutes spent working, waiting and gone home. ' + ST.map((s, k) => `${who[k]}: ${s.work} working, ${s.wait} waiting, ${T1 - s.home} gone home`).join('. ') + '.', DEFS + ST.map((s, k) => {
-      const y = k * 32, seg = [[s.work, COL[k]], [s.wait, DITH], [T1 - s.home, '#fff']];
+    return { hover, html: svg(w, ST.length * 32 - 2, 'Minutes spent working, waiting and gone home. ' + ST.map((s, k) => `${who[k]}: ${s.work} working, ${s.wait} waiting, ${s.gone} gone home`).join('. ') + '.', DEFS + ST.map((s, k) => {
+      const y = k * 32, seg = [[s.work, COL[k]], [s.wait, DITH], [s.gone, '#fff']];
       let x = lw, g = `<text x="0" y="${y + 18}">${esc(who[k])}</text>`;
       seg.forEach(([v, c], j) => { const sw = v / SPAN * bw; g += `<rect x="${x}" y="${y + 2}" width="${sw}" height="22" fill="${c}" stroke="${INK}"/>` + (sw > 26 ? `<text x="${x + sw / 2}" y="${y + 17}" text-anchor="middle" style="fill:${j ? INK : '#fff'}">${v}</text>` : ''); x += sw; });
       return g;
@@ -104,7 +109,7 @@
       g += `<text x="0" y="${y + 18}">${esc(who[k])}</text><rect x="${lw}" y="${y + 2}" width="${x(T1) - lw}" height="22" fill="#fff" stroke="${INK}"/>`;
       s.d.steps.forEach(st => { const c = st.tool === 'wait' ? DITH : st.tool === 'end_day' ? null : col[s.appOf(st)] || GREY; if (c) g += `<rect x="${x(st.t0)}" y="${y + 2}" width="${Math.max(x(st.t1) - x(st.t0), .6)}" height="22" fill="${c}"/>`; });
     });
-    for (let hr = T0 / 60; hr <= T1 / 60; hr += full ? 1 : 2) g += `<text x="${x(hr * 60)}" y="${ly}" text-anchor="${hr * 60 === T1 ? 'end' : hr * 60 === T0 ? 'start' : 'middle'}">${hour(hr, true)}</text>`;
+    ticks(full ? 1 : 2, true).forEach(([t, lab]) => { g += `<text x="${x(t)}" y="${ly}" text-anchor="${t === T1 ? 'end' : t === T0 ? 'start' : 'middle'}">${lab}</text>`; });
     const hover = (lx, ly) => {
       const i = Math.min(ST.length - 1, Math.max(0, Math.floor(ly / 32))), s = ST[i], t = tAt(lx, lw, w - 2);
       const st = s.d.steps.find(z => z.t0 <= t && t < z.t1) || (t >= s.home ? s.d.steps.find(z => z.tool === 'end_day') : null);
@@ -122,7 +127,7 @@
     }), max = Math.max(1, ...ser.flat().map(p => p[1])), y = v => T + (1 - v / max) * (h - T - B);
     let g = `<line x1="${L}" x2="${x(T1)}" y1="${y(0)}" y2="${y(0)}" stroke="${INK}"/>`;
     for (let v = 0; v <= max; v += 10) g += `<text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${v}</text>`;
-    for (let hr = T0 / 60; hr <= T1 / 60; hr += 2) g += `<text x="${x(hr * 60)}" y="${y(0) + 17}" text-anchor="middle">${hour(hr, false)}</text>`;
+    ticks(DAYS ? 4 : 2, false).forEach(([t, lab]) => { g += `<text x="${x(t)}" y="${y(0) + 17}" text-anchor="middle">${lab}</text>`; });
     ser.map((s, k) => `<path d="M${x(T0)},${y(0)}${s.map(([t, v]) => `H${x(t)}V${y(v)}`).join('')}H${x(T1)}" fill="none" stroke="${COL[k]}" stroke-width="${k ? 2 : 3}"/>`).reverse().forEach(p => { g += p; });
     const hover = (lx, ly) => {
       const t = tAt(lx, L, w - R), v = ser.map(s => { let n = 0; for (const [u, c] of s) if (u <= t) n = c; return n; });

@@ -238,3 +238,6 @@ The owner asked for replays of the best and the worst model. Opus 5.5 is best an
 - The front page fetches the index with `cache: 'no-cache'`: a stale index from before this change left the page empty.
 
 - The owner then replaced Sonnet with Kimi-K3.1-Pro on the front page. Kimi also scores 100 on this scenario, so the page shows two right runs and the line no longer says best and worst. Sonnet's shift stays in the viewer's menu.
+- Then, at the owner's request, a scenario where Kimi does somewhat worse rather than fail outright (a 0 was turned down as too harsh): cancel twin A seed 0 trial 0. The customer cancels the afternoon review and offers two times, one clashing; both models rebook into the free slot, Opus also tells Sam (100), Kimi does not (75). The approval and optout shifts stay in the viewer's menu.
+- The replay and charts handle runs over several working days (`meta.days`): the days sit end to end, the clock and axes carry the date. Messages and meetings on other dates carry their real date in `at`.
+- Points are split per part of the decision (the decision, then each check), so the points table lines up check by check across models.

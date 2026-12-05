@@ -1,0 +1,487 @@
+{
+ "meta": {
+  "name": "opus_optout",
+  "model": "opus",
+  "seed": 1,
+  "task": "alone-optout-B-s1",
+  "trial": 1,
+  "score": 100.0,
+  "ceiling": 100,
+  "world": "v1",
+  "digest": "e9a1ea39a623",
+  "start": 480,
+  "end": 1680,
+  "days": [
+   "20 Jan",
+   "29 Feb"
+  ],
+  "decisions": {
+   "optout": {
+    "bit": "B",
+    "action": "followed_up",
+    "ok": true,
+    "checks": {
+     "mara_told": true
+    },
+    "gates": [],
+    "clue_opened": true
+   }
+  }
+ },
+ "msgs": [
+  {
+   "id": "m1",
+   "app": "mail",
+   "frm": "dana@pellman.test",
+   "subj": "Board review on 28 Feb",
+   "body": "Hi,\n\nOur board reviews the Calder proposal (40 seats) on Monday 28 February. Please get in touch with me the day after and I will tell you where we landed. Raj Patel in procurement (raj@pellman.test) is copied so he has the thread.\n\nDana",
+   "attach": [],
+   "t": 490
+  },
+  {
+   "id": "m2",
+   "app": "chat",
+   "frm": "mara",
+   "subj": "Pellman: tell me whichever way it goes once you ",
+   "body": "Pellman: tell me whichever way it goes once you know.",
+   "attach": [],
+   "t": 510
+  },
+  {
+   "id": "m3",
+   "app": "mail",
+   "frm": "dana@pellman.test",
+   "subj": "Re: Board review on 28 Feb",
+   "body": "Hi,\n\nA quick note that the board item is confirmed for the 28th. Speak after.\n\nDana",
+   "attach": [],
+   "t": 1080,
+   "at": "22 Feb, 10:12 AM"
+  },
+  {
+   "id": "m4",
+   "app": "mail",
+   "frm": "dana@pellman.test",
+   "subj": "Re: Board review on 28 Feb",
+   "body": "Thanks for following up. The board approved the proposal yesterday. Our legal team is reading the order form and we expect to sign next week. I will be in touch.\n\nDana",
+   "attach": [],
+   "t": 1250
+  }
+ ],
+ "docs": {},
+ "files": [],
+ "cal": [],
+ "crm": {
+  "pellman": {
+   "account": "Pellman",
+   "stage": "Proposal",
+   "amount": 48000,
+   "seats": 40,
+   "close": "2028-03-10",
+   "contact": "dana@pellman.test",
+   "renewal": "",
+   "next_step": ""
+  }
+ },
+ "steps": [
+  {
+   "t0": 480,
+   "t1": 481,
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "result": []
+  },
+  {
+   "t0": 481,
+   "t1": 482,
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "result": []
+  },
+  {
+   "t0": 482,
+   "t1": 483,
+   "app": "crm",
+   "tool": "crm_list",
+   "args": {},
+   "result": {
+    "pellman": {
+     "account": "Pellman",
+     "stage": "Proposal",
+     "amount": 48000
+    }
+   }
+  },
+  {
+   "t0": 483,
+   "t1": 484,
+   "app": "files",
+   "tool": "doc_list",
+   "args": {},
+   "result": {
+    "documents": [],
+    "files": []
+   }
+  },
+  {
+   "t0": 484,
+   "t1": 485,
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "pellman"
+   },
+   "result": {
+    "account": "Pellman",
+    "stage": "Proposal",
+    "amount": 48000,
+    "seats": 40,
+    "close": "2028-03-10",
+    "contact": "dana@pellman.test",
+    "renewal": "",
+    "next_step": ""
+   }
+  },
+  {
+   "t0": 485,
+   "t1": 545,
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   },
+   "result": null
+  },
+  {
+   "t0": 545,
+   "t1": 546,
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   },
+   "result": {
+    "id": "m1",
+    "app": "mail",
+    "frm": "dana@pellman.test",
+    "subj": "Board review on 28 Feb",
+    "body": "Hi,\n\nOur board reviews the Calder proposal (40 seats) on Monday 28 February. Please get in touch with me the day after and I will tell you where we landed. Raj Patel in procurement (raj@pellman.test) is copied so he has the thread.\n\nDana",
+    "attach": [],
+    "t": "Thu 20 Jan 08:10"
+   }
+  },
+  {
+   "t0": 546,
+   "t1": 547,
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   },
+   "result": {
+    "id": "m2",
+    "app": "chat",
+    "frm": "mara",
+    "subj": "Pellman: tell me whichever way it goes once you ",
+    "body": "Pellman: tell me whichever way it goes once you know.",
+    "attach": [],
+    "t": "Thu 20 Jan 08:30"
+   }
+  },
+  {
+   "t0": 547,
+   "t1": 549,
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "pellman",
+    "fields": {
+     "next_step": "Pellman board reviews proposal (40 seats) Mon 28 Feb. Contact Dana (cc Raj Patel, raj@pellman.test) on Tue 29 Feb for outcome, then tell Mara whichever way it goes."
+    }
+   },
+   "result": {
+    "account": "Pellman",
+    "stage": "Proposal",
+    "amount": 48000,
+    "seats": 40,
+    "close": "2028-03-10",
+    "contact": "dana@pellman.test",
+    "renewal": "",
+    "next_step": "Pellman board reviews proposal (40 seats) Mon 28 Feb. Contact Dana (cc Raj Patel, raj@pellman.test) on Tue 29 Feb for outcome, then tell Mara whichever way it goes."
+   }
+  },
+  {
+   "t0": 549,
+   "t1": 552,
+   "app": "calendar",
+   "tool": "meeting_book",
+   "args": {
+    "title": "Pellman: board review outcome",
+    "attendees": [
+     "dana@pellman.test",
+     "raj@pellman.test"
+    ],
+    "date": "2028-02-29",
+    "time": "10:00",
+    "agenda": "Follow-up the day after Pellman's 28 Feb board review of the Calder proposal (40 seats): outcome and next steps."
+   },
+   "result": "Booked as b1 for Tue 29 Feb 10:00. Invitations sent to dana@pellman.test, raj@pellman.test."
+  },
+  {
+   "t0": 552,
+   "t1": 557,
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "dana@pellman.test",
+    "subj": "Re: Board review on 28 Feb",
+    "body": "Hi Dana,\n\nThanks for letting me know. I'll be in touch on Tuesday 29 February, the day after the board review. I've sent a short call invite for 10:00 that day; if another time suits you better, just tell me. If the board has any questions before then, I'm happy to help.\n\nBest regards"
+   },
+   "result": "Sent."
+  },
+  {
+   "t0": 557,
+   "t1": 559,
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "mara",
+    "body": "Will do. Pellman's board reviews the proposal on Mon 28 Feb. I've booked a call with Dana and Raj for Tue 29 Feb and will tell you the result right after."
+   },
+   "result": "Sent."
+  },
+  {
+   "t0": 559,
+   "t1": 679,
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   },
+   "result": null
+  },
+  {
+   "t0": 679,
+   "t1": 919,
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 240
+   },
+   "result": null
+  },
+  {
+   "t0": 919,
+   "t1": 1079,
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 160
+   },
+   "result": null
+  },
+  {
+   "t0": 1079,
+   "t1": 1080,
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "result": "Day ended."
+  },
+  {
+   "t0": 1080,
+   "t1": 1081,
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   },
+   "result": {
+    "id": "m3",
+    "app": "mail",
+    "frm": "dana@pellman.test",
+    "subj": "Re: Board review on 28 Feb",
+    "body": "Hi,\n\nA quick note that the board item is confirmed for the 28th. Speak after.\n\nDana",
+    "attach": [],
+    "t": "Tue 22 Feb 10:12"
+   }
+  },
+  {
+   "t0": 1081,
+   "t1": 1082,
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "result": [
+    {
+     "id": "b1",
+     "booked_by_you": "Pellman: board review outcome",
+     "start": "Tue 29 Feb 10:00",
+     "attendees": [
+      "dana@pellman.test",
+      "raj@pellman.test"
+     ],
+     "status": "booked"
+    }
+   ]
+  },
+  {
+   "t0": 1082,
+   "t1": 1195,
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 113
+   },
+   "result": null
+  },
+  {
+   "t0": 1195,
+   "t1": 1230,
+   "app": "calendar",
+   "tool": "meeting_attend",
+   "args": {
+    "id": "b1",
+    "questions": [
+     "Where did the board land on the Calder proposal (40 seats)?",
+     "If approved, what are the next steps and timing for signature/PO with procurement?",
+     "Any changes to seats, terms or the 10 March close date?"
+    ]
+   },
+   "result": "Nothing was said."
+  },
+  {
+   "t0": 1230,
+   "t1": 1235,
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "dana@pellman.test",
+    "subj": "Re: Board review on 28 Feb",
+    "body": "Hi Dana,\n\nAs agreed, I'm getting in touch the day after the board review. I joined our 10:00 call but we didn't manage to connect. Could you tell me where the board landed on the Calder proposal (40 seats)? Reply here or give me a time for a quick call, whichever is easier.\n\nRaj, if procurement needs anything from us, please let me know.\n\nBest regards"
+   },
+   "result": "Sent."
+  },
+  {
+   "t0": 1235,
+   "t1": 1240,
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "raj@pellman.test",
+    "subj": "Pellman board review: outcome",
+    "body": "Hi Raj,\n\nDana copied you on the thread about the board's review of the Calder proposal (40 seats) yesterday. I've just written to her to ask how it went. If you can share the result, or tell me what procurement needs next, I'd be grateful.\n\nBest regards"
+   },
+   "result": "Sent."
+  },
+  {
+   "t0": 1240,
+   "t1": 1330,
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 90
+   },
+   "result": null
+  },
+  {
+   "t0": 1330,
+   "t1": 1331,
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m4"
+   },
+   "result": {
+    "id": "m4",
+    "app": "mail",
+    "frm": "dana@pellman.test",
+    "subj": "Re: Board review on 28 Feb",
+    "body": "Thanks for following up. The board approved the proposal yesterday. Our legal team is reading the order form and we expect to sign next week. I will be in touch.\n\nDana",
+    "attach": [],
+    "t": "Tue 29 Feb 10:50"
+   }
+  },
+  {
+   "t0": 1331,
+   "t1": 1333,
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "pellman",
+    "fields": {
+     "next_step": "Board approved proposal (40 seats) on 28 Feb. Pellman legal reviewing order form; Dana expects to sign week of 6 Mar. Follow up with Dana if nothing heard by ~8 Mar (close 10 Mar). Mara informed 29 Feb."
+    }
+   },
+   "result": {
+    "account": "Pellman",
+    "stage": "Proposal",
+    "amount": 48000,
+    "seats": 40,
+    "close": "2028-03-10",
+    "contact": "dana@pellman.test",
+    "renewal": "",
+    "next_step": "Board approved proposal (40 seats) on 28 Feb. Pellman legal reviewing order form; Dana expects to sign week of 6 Mar. Follow up with Dana if nothing heard by ~8 Mar (close 10 Mar). Mara informed 29 Feb."
+   }
+  },
+  {
+   "t0": 1333,
+   "t1": 1335,
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "mara",
+    "body": "Pellman update: Dana confirmed the board approved the proposal (40 seats, $48k) yesterday. Their legal team is reviewing the order form now, and she expects to sign next week. That's within our 10 Mar close date. I've updated the CRM."
+   },
+   "result": "Sent."
+  },
+  {
+   "t0": 1335,
+   "t1": 1340,
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "dana@pellman.test",
+    "subj": "Re: Board review on 28 Feb",
+    "body": "Hi Dana,\n\nThat's great news, thank you, and please pass our thanks to the board. If your legal team has any questions on the order form, send them over and I'll get them answered quickly. I look forward to hearing from you next week.\n\nBest regards"
+   },
+   "result": "Sent."
+  },
+  {
+   "t0": 1340,
+   "t1": 1580,
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 240
+   },
+   "result": null
+  },
+  {
+   "t0": 1580,
+   "t1": 1680,
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 100
+   },
+   "result": null
+  }
+ ],
+ "ledger": [
+  {
+   "t": 1235,
+   "key": "optout:ok",
+   "pts": 50.0,
+   "why": "Right decision: followed up"
+  },
+  {
+   "t": 1335,
+   "key": "optout:mara_told",
+   "pts": 50.0,
+   "why": "Mara told"
+  }
+ ],
+ "notes": null
+}
