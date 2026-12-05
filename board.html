@@ -1,0 +1,45 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>TravelingSalesmanBench · directions</title>
+<style>
+  body { margin: 0; padding: 36px 44px 80px; background: #111113; color: #e9e6df; font: 15px/1.45 'Helvetica Neue', Helvetica, sans-serif; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h1 + .lead { margin: 0 0 30px; max-width: 900px; color: #a09d97; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 30px; margin-bottom: 70px; }
+  .frame { aspect-ratio: 1440 / 900; overflow: hidden; background: #000; display: block; }
+  .frame iframe { width: 1440px; height: 900px; border: 0; transform: scale(var(--k, .46)); transform-origin: 0 0; pointer-events: none; }
+  h2 { font-size: 17px; margin: 10px 0 2px; }
+  h2 mark { background: #28e68c; color: #08080c; font-size: 12px; padding: 2px 6px; margin-left: 8px; }
+  p { margin: 0; max-width: 640px; }
+  p.t { color: #a09d97; }
+</style>
+<div id="g"></div>
+<script>
+  const ROUNDS = [
+    ['Round 4: 3a pushed further', 'Same green, black and type as 3a. What changes is how the signal photo is used. Click one to open it full size.', '4d', [
+      ['4a', 'sketches/4.html?v=a', 'Full bleed', 'The copy fills the whole green page and the content sits in one black panel on top.', 'The most picture. The panel is the only place for content, so a long page needs a second idea.'],
+      ['4b', 'sketches/4.html?v=b', 'Negative', 'Green ink on black, the lit man in off-white.', 'Darkest, closest to your photo at night. Loses the big flat green field.'],
+      ['4c', 'sketches/4.html?v=c', 'Halftone', 'The same photo through a coarse newspaper dot screen instead of a hard copy.', 'Softer and more printed. Less harsh than the one-bit copy, and the man is a little harder to read.'],
+      ['4d', 'sketches/4.html?v=d', 'Four signals', 'A band of the same signal four times, one lit, three dark. Headline and chart underneath.', 'The repetition from the Kraftwerk picture. The band takes half the screen, so the chart is smaller.'],
+      ['4e', 'sketches/4.html?v=e', 'Big headline', 'The headline runs across the green and black edge and swaps colour where it crosses. The man alone, rough cut.', 'Type does the work, so it is the most poster. Only the man, none of the signal housing.'],
+      ['4f', 'sketches/4f.html', 'The whole page', '3a carried down a full page: table, a green section with a line chart and a halftone crop, method, footer. Open it and scroll.', 'Shows whether the look lasts past the first screen. The hero is 3a unchanged.'],
+    ]],
+    ['Round 3: the photocopy look in calmer colours, laid out like 2e, with a plain bar chart', 'Picked: 3a. Same page five times, only the colours and the picture change.', '', [
+      ['3a', 'sketches/3.html?v=a', 'Green and black, whole signal', 'The photocopied signal printed black on a green field. Black panel, grey bars, the leader in green.', 'Keeps 2e exactly and adds the rough photo. The green field is still a lot of green.'],
+      ['3b', 'sketches/3.html?v=b', 'Green and black, the man alone', 'The lit man cut out of the real lens photo, rough edges and all, black on green.', 'The simplest. Closest to the figure and to your photo. Less of the photocopy grit.'],
+      ['3c', 'sketches/3.html?v=c', 'Paper', 'Black copy on off-white paper, the man and the leader in green.', 'Reads most like a real photocopied sheet. A light page, so the least like your dark photo.'],
+      ['3d', 'sketches/3.html?v=d', 'Plum', 'The colours sampled from your photo: dark plum glass, pale mint man.', 'The quietest and the most yours. The copy texture nearly disappears into the dark.'],
+      ['3e', 'sketches/3.html?v=e', 'Concrete grey', 'Flat grey and black, with green as the only colour on the page.', 'Monotone with one colour coming through, which is what you described. Grey can feel cold.'],
+    ]],
+    ['Round 2: five first screens', 'Picked from: 2c for the photocopy look, 2e for the form. The colours of 2c and the unusual charts were turned down.', '', [
+      ['2a', 'sketches/2a.html', 'The rank', 'Red field over a black band, one identical man per model shrinking with the score.', ''],
+      ['2b', 'sketches/2b.html', 'The regiment', 'Black page, a grey man for every month, red where it broke.', ''],
+      ['2c', 'sketches/2c.html', 'Photocopy', 'One-bit copy of a real DDR signal on flat red, the lit man in green.', ''],
+      ['2d', 'sketches/2d.html', 'Eight signals', 'A row of real lens photos, one per model.', ''],
+      ['2e', 'sketches/2e.html', 'Green block', 'Flat green field with the walker in black beside a plain list.', ''],
+    ]],
+  ];
+  g.innerHTML = ROUNDS.map(([title, lead, fav, S]) => `<h1>${title}</h1><p class="lead">${lead}</p><div class="grid">` + S.map(([id, src, name, what, trade]) => `<div><a class="frame" href="${src}" target="_blank"><iframe src="${src}"></iframe></a><h2>${id} · ${name}${id === fav ? '<mark>my pick</mark>' : ''}</h2><p>${what}</p><p class="t">${trade}</p></div>`).join('') + '</div>').join('');
+  const k = () => document.querySelectorAll('.frame').forEach(f => f.style.setProperty('--k', f.clientWidth / 1440));
+  k(); addEventListener('resize', k);
+</script>
