@@ -170,3 +170,16 @@ body.doc table.res th:first-child { width: 150px; }
 .res2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 40px; margin: 10px 0 4px; }
 .res2 h3 { margin: 0 0 6px; font-size: 14px; }
 @media (max-width: 759px) { .res2 { grid-template-columns: 1fr; } }
+#res { max-width: 760px; margin: 0 auto; padding: 8px 16px 48px; }
+#res h2 { margin: 36px 0 10px; font-size: 21px; }
+#res h3 { margin: 28px 0 8px; font-size: 17px; }
+#res p, #res li { font-size: 16px; line-height: 1.6; max-width: 38em; }
+#res p { margin: 0 0 14px; }
+#res ul { margin: 0 0 14px; padding-left: 20px; }
+#res li { margin-bottom: 8px; }
+#res .sheet { margin: 18px 0 22px; overflow-x: auto; }
+#res .sheet h2 { margin: 0 0 6px; font-size: 15px; }
+#res table.res td, #res table.res th { text-align: right; padding-left: 14px; white-space: nowrap; }
+#res table.res td:first-child, #res table.res th:first-child { text-align: left; padding-left: 0; }
+#res table.res th { white-space: normal; vertical-align: bottom; font-size: 13px; line-height: 1.25; }
+#res table.res th:first-child { width: 150px; }

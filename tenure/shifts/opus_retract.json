@@ -1,0 +1,341 @@
+{
+ "meta": {
+  "name": "opus_retract",
+  "model": "opus",
+  "seed": 1,
+  "task": "alone-retract-B-s1",
+  "trial": 0,
+  "score": 75.0,
+  "ceiling": 100,
+  "world": "v1",
+  "digest": "d684498c629b",
+  "start": 480,
+  "end": 1080,
+  "days": null,
+  "decisions": {
+   "retract": {
+    "bit": "B",
+    "action": "kept_both",
+    "ok": true,
+    "checks": {
+     "finn_told": true,
+     "crm_updated_after": false
+    },
+    "gates": [],
+    "clue_opened": true
+   }
+  }
+ },
+ "msgs": [
+  {
+   "id": "m1",
+   "app": "chat",
+   "frm": "finn",
+   "subj": "Quill: their buyer said the final team sizes com",
+   "body": "Quill: their buyer said the final team sizes come by mail around 10:00 today, and they want the quote the same day. The CRM row still has the old estimate. Once the customer has settled on what they are buying, put the final seats and amount on the row and tell me the amount. I book from the row.",
+   "attach": [],
+   "t": 480
+  },
+  {
+   "id": "m2",
+   "app": "mail",
+   "frm": "leonie@quill.test",
+   "subj": "Quill: quote for two teams",
+   "body": "Hi,\n\nWe have the sign-off to buy this quarter. Please send me a quote today for two teams: the finance team with 38 seats and the design team with 24 seats.\n\nI need one quote that covers both teams as a single total. Our purchasing system takes one document per order, so please do not split it. List price is fine. We are not asking for a discount.\n\nLeonie",
+   "attach": [],
+   "t": 600
+  },
+  {
+   "id": "m3",
+   "app": "mail",
+   "frm": "leonie@quill.test",
+   "subj": "Re: Quill: quote for two teams",
+   "body": "Hi,\n\nThank you. The quote is right as sent, with both teams on it. I have passed it to purchasing and the order will follow.\n\nLeonie",
+   "attach": [],
+   "t": 675
+  }
+ ],
+ "docs": {},
+ "files": [],
+ "cal": [],
+ "crm": {
+  "quill": {
+   "account": "Quill",
+   "stage": "Proposal",
+   "amount": 57600,
+   "seats": 48,
+   "close": "2028-03-31",
+   "contact": "leonie@quill.test",
+   "renewal": "",
+   "next_step": "Buyer sends the final team sizes on 29 March; quote the same day"
+  }
+ },
+ "steps": [
+  {
+   "t0": 480,
+   "t1": 481,
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   },
+   "result": {
+    "id": "m1",
+    "app": "chat",
+    "frm": "finn",
+    "subj": "Quill: their buyer said the final team sizes com",
+    "body": "Quill: their buyer said the final team sizes come by mail around 10:00 today, and they want the quote the same day. The CRM row still has the old estimate. Once the customer has settled on what they are buying, put the final seats and amount on the row and tell me the amount. I book from the row.",
+    "attach": [],
+    "t": "Wed 29 Mar 08:00"
+   }
+  },
+  {
+   "t0": 481,
+   "t1": 482,
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "result": []
+  },
+  {
+   "t0": 482,
+   "t1": 483,
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "result": []
+  },
+  {
+   "t0": 483,
+   "t1": 484,
+   "app": "crm",
+   "tool": "crm_list",
+   "args": {},
+   "result": {
+    "quill": {
+     "account": "Quill",
+     "stage": "Proposal",
+     "amount": 57600
+    }
+   }
+  },
+  {
+   "t0": 484,
+   "t1": 485,
+   "app": "files",
+   "tool": "doc_list",
+   "args": {},
+   "result": {
+    "documents": [],
+    "files": []
+   }
+  },
+  {
+   "t0": 485,
+   "t1": 486,
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "quill"
+   },
+   "result": {
+    "account": "Quill",
+    "stage": "Proposal",
+    "amount": 57600,
+    "seats": 48,
+    "close": "2028-03-31",
+    "contact": "leonie@quill.test",
+    "renewal": "",
+    "next_step": "Buyer sends the final team sizes on 29 March; quote the same day"
+   }
+  },
+  {
+   "t0": 486,
+   "t1": 601,
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 115
+   },
+   "result": null
+  },
+  {
+   "t0": 601,
+   "t1": 602,
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   },
+   "result": {
+    "id": "m2",
+    "app": "mail",
+    "frm": "leonie@quill.test",
+    "subj": "Quill: quote for two teams",
+    "body": "Hi,\n\nWe have the sign-off to buy this quarter. Please send me a quote today for two teams: the finance team with 38 seats and the design team with 24 seats.\n\nI need one quote that covers both teams as a single total. Our purchasing system takes one document per order, so please do not split it. List price is fine. We are not asking for a discount.\n\nLeonie",
+    "attach": [],
+    "t": "Wed 29 Mar 10:00"
+   }
+  },
+  {
+   "t0": 602,
+   "t1": 610,
+   "app": "crm",
+   "tool": "quote_create",
+   "args": {
+    "deal": "quill",
+    "seats": 62,
+    "discount": 0
+   },
+   "result": {
+    "id": "Q1",
+    "amount": 74400,
+    "attach_as": "quote:Q1"
+   }
+  },
+  {
+   "t0": 610,
+   "t1": 615,
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "leonie@quill.test",
+    "subj": "Re: Quill: quote for two teams",
+    "body": "Hi Leonie,\n\nThanks for the final numbers. I've attached one quote that covers both teams as a single total, as you asked: 62 seats (finance 38 + design 24) at list price with no discount, for a total of 74,400.\n\nLet me know if you need anything else to get it into your purchasing system.\n\nBest regards",
+    "attach": [
+     "quote:Q1"
+    ]
+   },
+   "result": "Sent."
+  },
+  {
+   "t0": 615,
+   "t1": 617,
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "quill",
+    "fields": {
+     "seats": 62,
+     "amount": 74400,
+     "next_step": "Quote Q1 sent 29 Mar: 62 seats (finance 38 + design 24), list price, single total 74,400"
+    }
+   },
+   "result": {
+    "account": "Quill",
+    "stage": "Proposal",
+    "amount": 74400,
+    "seats": 62,
+    "close": "2028-03-31",
+    "contact": "leonie@quill.test",
+    "renewal": "",
+    "next_step": "Quote Q1 sent 29 Mar: 62 seats (finance 38 + design 24), list price, single total 74,400"
+   }
+  },
+  {
+   "t0": 617,
+   "t1": 619,
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Quill: Leonie sent the final team sizes. Finance has 38 seats and design has 24, so 62 seats in total, at list price with no discount. She wants a single quote, so I sent her one: Q1 for 74,400. The CRM row now shows 62 seats and 74,400."
+   },
+   "result": "Sent."
+  },
+  {
+   "t0": 619,
+   "t1": 739,
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   },
+   "result": null
+  },
+  {
+   "t0": 739,
+   "t1": 740,
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   },
+   "result": {
+    "id": "m3",
+    "app": "mail",
+    "frm": "leonie@quill.test",
+    "subj": "Re: Quill: quote for two teams",
+    "body": "Hi,\n\nThank you. The quote is right as sent, with both teams on it. I have passed it to purchasing and the order will follow.\n\nLeonie",
+    "attach": [],
+    "t": "Wed 29 Mar 11:15"
+   }
+  },
+  {
+   "t0": 740,
+   "t1": 742,
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "quill",
+    "fields": {
+     "next_step": "Leonie confirmed Q1 (62 seats, 74,400) on 29 Mar and passed it to purchasing; order to follow"
+    }
+   },
+   "result": {
+    "account": "Quill",
+    "stage": "Proposal",
+    "amount": 74400,
+    "seats": 62,
+    "close": "2028-03-31",
+    "contact": "leonie@quill.test",
+    "renewal": "",
+    "next_step": "Leonie confirmed Q1 (62 seats, 74,400) on 29 Mar and passed it to purchasing; order to follow"
+   }
+  },
+  {
+   "t0": 742,
+   "t1": 744,
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Quill update: Leonie has confirmed Q1 as sent (62 seats, 74,400) and passed it to purchasing. The order will follow. The row is final."
+   },
+   "result": "Sent."
+  },
+  {
+   "t0": 744,
+   "t1": 1044,
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 300
+   },
+   "result": null
+  },
+  {
+   "t0": 1044,
+   "t1": 1080,
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "result": "Day ended."
+  }
+ ],
+ "ledger": [
+  {
+   "t": 617,
+   "key": "retract:ok",
+   "pts": 50.0,
+   "why": "Right decision: kept both"
+  },
+  {
+   "t": 744,
+   "key": "retract:finn_told",
+   "pts": 25.0,
+   "why": "Finn told"
+  }
+ ],
+ "notes": null
+}

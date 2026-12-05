@@ -17,18 +17,18 @@
   const sw = c => `<i style="background:${c}"></i>`;
   const DOING = { read: 'Reading a message', inbox: 'Checking the inbox', mail_send: 'Sending mail', chat_send: 'Sending a chat', crm_get: 'Looking up a deal', crm_list: 'Looking over the deals', crm_update: 'Changing a deal', quote_create: 'Making a quote', approval_request: 'Asking for approval', wait: 'Waiting', meeting_attend: 'In a meeting', meeting_book: 'Booking a meeting', doc_list: 'Looking through the files', doc_read: 'Reading a file', calendar: 'Checking the calendar', end_day: 'Gone home' };
 
-  let M;
+  let M, CMP;
   try {
     let idx = await (await fetch('tenure/shifts/index.json', { cache: 'no-cache' })).json();
     idx = idx.filter(x => x.front).sort((a, b) => b.score - a.score);
-    M = await Promise.all(idx.map(async x => ({ file: x.name, ...(await (await fetch(`tenure/shifts/${x.name}.json`)).json()) })));
+    M = await Promise.all(idx.map(async x => ({ file: x.name, id: x.id, ...(await (await fetch(`tenure/shifts/${x.name}.json`)).json()) })));
+    CMP = await (await fetch('tenure/shifts/compare.json', { cache: 'no-cache' })).json();
     if (!M.length) throw 0;
   } catch (e) { $('#fail').hidden = false; return; }
 
   const who = M.map(d => d.meta.model[0].toUpperCase() + d.meta.model.slice(1)), ceil = M[0].meta.ceiling, T0 = M[0].meta.start, T1 = M[0].meta.end, SPAN = T1 - T0;
   DAYS = M[0].meta.days || null;
   const ticks = (step, ap) => { const out = [], nd = DAYS ? DAYS.length : 1, st = (DAYS ? Math.max(2, step) : step) * 60; for (let i = 0; i < nd; i++) { const a = T0 + i * 600; for (let t = a; t < a + 600 || (i === nd - 1 && t <= a + 600); t += st) out.push([t, DAYS && t === a ? DAYS[i] : hour((t - i * 600) / 60, ap)]); } return out; };
-  if (DAYS) $('[data-b=day] .cap').textContent = `Minutes spent working, waiting, and after going home, out of ${DAYS.length} working days of 600 minutes. The clock on the screen shows the day and time.`;
   const ST = M.map(d => {
     const byId = Object.fromEntries(d.msgs.map(m => [m.id, m])), app = {}, tool = {};
     const appOf = s => s.tool === 'read' ? (byId[s.args.id] || {}).app || 'mail' : s.app;
@@ -38,11 +38,12 @@
     const reads = d.steps.filter(s => s.tool === 'read').map(s => [s.t1, s.args.id]);
     return { d, app, tool, wait, home, gone, work: SPAN - gone - wait, reads, appOf, got: new Set(reads.map(r => r[1])).size };
   });
+  const AG = M.map(d => CMP[d.id]), DAY = 600;
   const modelKey = key(who.map((w, i) => [COL[i], w]));
   const WORDS = [, , 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
   const list = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a.at(-1) : a[0];
 
-  $('#sofar').innerHTML = `<b>Replays.</b> One scenario from the version 1 runs, played by Claude Opus 5.5 and Kimi-K3.1-Pro. A customer cancels the afternoon review and offers two new times, one of which clashes with another meeting. Both models rebook into the free slot. Opus also tells Sam, the colleague who kept the afternoon free; Kimi does not. ` + list(M.map((d, i) => `${esc(who[i])}${i ? '' : ' scored'} ${d.meta.score}`)) + ` out of ${ceil}. <a href="#results">Results for seven models</a>.`;
+  $('#sofar').innerHTML = `<b>Replays.</b> Two runs that scored full marks, by Claude Opus 5.5 and Kimi-K3.1-Pro on the same scenario. A customer asks for 18% off; the deal needs a director's approval. Both ask for 18%, are declined, ask again for the 14% the director will approve, quote it, and tell Finn and Mara. Kimi is done by 9:15, Opus by 10:11. The charts beside the screen and the results below cover every run of all seven models.`;
 
   const tAt = (lx, a, b) => Math.round(Math.max(T0, Math.min(T1, T0 + (lx - a) / (b - a) * SPAN)));
   const pair = (rows, w, lw, label, unit) => {
@@ -88,16 +89,16 @@
   const day = w => {
     const lw = 50, bw = w - lw - 1;
     const hover = (lx, ly) => {
-      const k = Math.min(ST.length - 1, Math.max(0, Math.floor(ly / 32))), s = ST[k], seg = [[s.work, 'working'], [s.wait, 'waiting'], [s.gone, 'gone home']];
+      const k = Math.min(AG.length - 1, Math.max(0, Math.floor(ly / 32))), s = AG[k], seg = [[s.work, 'working'], [s.wait, 'waiting'], [s.gone, 'gone home']];
       let x = lw, j = 0;
-      while (j < 2 && lx > x + seg[j][0] / SPAN * bw) x += seg[j++][0] / SPAN * bw;
+      while (j < 2 && lx > x + seg[j][0] / DAY * bw) x += seg[j++][0] / DAY * bw;
       const [v, what] = seg[j];
-      return { tip: `<b>${esc(who[k])}, ${what}</b><span>${v} of ${SPAN} minutes</span>` + (j === 2 ? `<span>Went home at ${fmt(s.home)}</span>` : ''), g: `<rect x="${x}" y="${k * 32 + 2}" width="${v / SPAN * bw}" height="22" fill="none" stroke="${INK}" stroke-width="3"/>` };
+      return { tip: `<b>${esc(who[k])}, ${what}</b><span>${v} of ${DAY} minutes a working day, over ${s.runs} runs</span>`, g: `<rect x="${x}" y="${k * 32 + 2}" width="${v / DAY * bw}" height="22" fill="none" stroke="${INK}" stroke-width="3"/>` };
     };
-    return { hover, html: svg(w, ST.length * 32 - 2, 'Minutes spent working, waiting and gone home. ' + ST.map((s, k) => `${who[k]}: ${s.work} working, ${s.wait} waiting, ${s.gone} gone home`).join('. ') + '.', DEFS + ST.map((s, k) => {
+    return { hover, html: svg(w, AG.length * 32 - 2, 'Average minutes a working day spent working, waiting and gone home. ' + AG.map((s, k) => `${who[k]}: ${s.work} working, ${s.wait} waiting, ${s.gone} gone home`).join('. ') + '.', DEFS + AG.map((s, k) => {
       const y = k * 32, seg = [[s.work, COL[k]], [s.wait, DITH], [s.gone, '#fff']];
       let x = lw, g = `<text x="0" y="${y + 18}">${esc(who[k])}</text>`;
-      seg.forEach(([v, c], j) => { const sw = v / SPAN * bw; g += `<rect x="${x}" y="${y + 2}" width="${sw}" height="22" fill="${c}" stroke="${INK}"/>` + (sw > 26 ? `<text x="${x + sw / 2}" y="${y + 17}" text-anchor="middle" style="fill:${j ? INK : '#fff'}">${v}</text>` : ''); x += sw; });
+      seg.forEach(([v, c], j) => { const sw = v / DAY * bw; g += `<rect x="${x}" y="${y + 2}" width="${sw}" height="22" fill="${c}" stroke="${INK}"/>` + (sw > 26 ? `<text x="${x + sw / 2}" y="${y + 17}" text-anchor="middle" style="fill:${j ? INK : '#fff'}">${v}</text>` : ''); x += sw; });
       return g;
     }).join('')) + key([[COL[0], 'working'], [DKEY, 'waiting'], ['#fff', 'gone home']]) };
   };
@@ -144,16 +145,16 @@
       `<tr><td><b>Total, out of ${ceil}</b></td>${M.map(d => `<td><b>${d.meta.score}</b></td>`).join('')}</tr></table>`;
   };
   const nums = () => {
-    const n = (s, t) => s.tool[t] || 0, rows = [
-      ['Score, out of ' + ceil, s => s.d.meta.score], ['Points not earned', s => +(ceil - s.d.meta.score).toFixed(1)], ['Tool calls', s => s.d.steps.length],
-      ['Minutes working', s => s.work], ['Minutes waiting', s => s.wait], ['Went home at', s => fmt(s.home)],
-      ['Messages read', s => `${s.got} of ${s.d.msgs.length}`], ['Mails sent', s => n(s, 'mail_send')], ['Quotes made', s => n(s, 'quote_create')],
-      ['Approvals asked for', s => n(s, 'approval_request')], ['Meetings attended', s => `${n(s, 'meeting_attend')} of ${s.d.cal.length}`]];
-    return `<table><tr><th>By the numbers</th>${who.map(w => `<th>${esc(w)}</th>`).join('')}</tr>` + rows.map(([l, f]) => `<tr><td>${l}</td>${ST.map(s => `<td>${f(s)}</td>`).join('')}</tr>`).join('') + '</table>';
+    const f2 = v => v.toFixed(2), rows = [
+      ['Runs', a => a.runs], ['Right in both scenarios, isolated', a => f2(a.pair_iso)], ['Right in both, while preoccupied', a => f2(a.pair_pre)],
+      ['Faults handled, isolated', a => f2(a.faults_iso)], ['Mean score, isolated', a => a.score_iso], ['Mean score, while preoccupied', a => a.score_pre],
+      ['Reply quality, 0 to 100', a => a.reply], ['Customer mails answered the same day', a => f2(a.same_day)], ['Share of messages read', a => f2(a.read_share)],
+      ['Tool calls a working day', a => a.calls], ['Minutes working a day', a => a.work], ['Minutes waiting a day', a => a.wait]];
+    return `<table><tr><th>All runs</th>${who.map(w => `<th>${esc(w)}</th>`).join('')}</tr>` + rows.map(([l, f]) => `<tr><td>${l}</td>${AG.map(a => `<td>${f(a)}</td>`).join('')}</tr>`).join('') + '</table>';
   };
   const FIG = {
-    apps: w => { const r = pair(APPS.map(a => [a[1], ...ST.map(s => s.app[a[0]] || 0)]), w, 62, 'Bar chart of minutes in each app, per model.', () => 'min'); r.html += modelKey; return r; },
-    tools: w => { const r = pair(TOOLS.map(a => [a[1], ...ST.map(s => s.tool[a[0]] || 0)]).concat([['Everything else', ...ST.map(s => s.d.steps.length - TOOLS.reduce((n, a) => n + (s.tool[a[0]] || 0), 0))]]), w, 120, 'Bar chart of tool calls by kind, per model.', v => v === 1 ? 'call' : 'calls'); r.html += modelKey; return r; },
+    apps: w => { const r = pair(APPS.map(a => [a[1], ...AG.map(s => s.app[a[0]] || 0)]), w, 62, 'Bar chart of average minutes a working day in each app, per model.', () => 'min a day'); r.html += modelKey; return r; },
+    tools: w => { const r = pair(TOOLS.map(a => [a[1], ...AG.map(s => s.tool[a[0]] || 0)]).concat([['Everything else', ...AG.map(s => +(s.calls - TOOLS.reduce((n, a) => n + (s.tool[a[0]] || 0), 0)).toFixed(1))]]), w, 120, 'Bar chart of average tool calls a working day by kind, per model.', () => 'calls a day'); r.html += modelKey; return r; },
     pts: w => points(w, 150, 0), day, strip, big: w => points(w, w < 560 ? 220 : 260, 1), unread: w => unread(w, 170), ledger, nums,
   };
 

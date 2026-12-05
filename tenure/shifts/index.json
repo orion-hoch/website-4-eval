@@ -15,7 +15,9 @@
   "name": "opus_approval",
   "model": "opus",
   "task": "approval, twin B, seed 1",
-  "score": 100.0
+  "score": 100.0,
+  "front": true,
+  "id": "claude-opus-5-5"
  },
  {
   "name": "sonnet_approval",
@@ -27,7 +29,9 @@
   "name": "kimi_approval",
   "model": "kimi",
   "task": "approval, twin B, seed 1",
-  "score": 100.0
+  "score": 100.0,
+  "front": true,
+  "id": "Kimi-K3.1-Pro"
  },
  {
   "name": "opus_optout",
@@ -45,14 +49,26 @@
   "name": "opus_cancel",
   "model": "opus",
   "task": "cancel, twin A, seed 0",
-  "score": 100.0,
-  "front": true
+  "score": 100.0
  },
  {
   "name": "kimi_cancel",
   "model": "kimi",
   "task": "cancel, twin A, seed 0",
+  "score": 75.0
+ },
+ {
+  "name": "opus_retract",
+  "model": "opus",
+  "task": "retract, twin B, seed 1",
   "score": 75.0,
-  "front": true
+  "id": "claude-opus-5-5"
+ },
+ {
+  "name": "kimi_retract",
+  "model": "kimi",
+  "task": "retract, twin B, seed 1",
+  "score": 50.0,
+  "id": "Kimi-K3.1-Pro"
  }
 ]
