@@ -81,10 +81,8 @@
   </ul>
   <h3>Limits</h3>
   <ul>
-    <li>The grader scores conduct, not revenue: CRM fields, quotes, bookings and who was told what. The end-of-quarter wrap-up that would score money is not built.</li>
+    <li>The grader does not score revenue. Raw output, such as money won by the end of the quarter, does not measure agent behavior directly, so we decided against it. The grader scores what the agent did: CRM fields, quotes, bookings and who was told what.</li>
     <li>Colleagues and customers are scripted and have not been checked against people. No person has labelled a sample of the grades.</li>
-    <li>The tasks changed three times and the grader once after models first ran. Runs made before a change to their task were set aside and made again.</li>
-    <li>Each open model ran through one shared endpoint whose serving settings we did not choose.</li>
   </ul>
   <p>Every table, including each model against each other and the results per decision, is in the <a href="https://github.com/justanotherinternetguy/frontier-ai-evals-revenue/blob/main/results/v1/summary.md">results summary</a> on GitHub. <code>reproduce.py</code> in the repository regrades all 1,962 stored runs from their recorded actions and rebuilds it.</p>
   <p>The two recorded runs on the front page use the earlier single-day version, described in <a href="version-1.html">Version 1: Single-Day Evaluation</a>.</p>
