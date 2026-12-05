@@ -1,4 +1,4 @@
-# SalesmanBench site: design rules
+# SalesmenBench site: design rules
 
 ## Fixed by the owner
 
@@ -133,3 +133,26 @@ Choices in the build that are mine, not the owner's:
 - Below 1280 it is an ordinary column: headline, machine, then the sheets in two columns, one on a phone. No leader lines there, and the small points chart is dropped because the large one says the same.
 - Two controls tie the charts to the machine: buttons that choose whose day it replays, and the times in the points table, which jump the replay to three minutes before that moment.
 - The footer credits the photo the walking man is traced from, which its licence requires.
+
+## Name, copy and footer (owner)
+
+- The name is SalesmenBench, matching salesmen.dev. It replaces SalesmanBench.
+- Explanatory text is earnest and human. Clever one-line captions ("The clock is what runs out") were turned down. A caption says plainly what the chart shows and how it connects to the screen.
+- No footer lines on the page: the run settings line and the photo credit were removed. My note: the walking man is traced from a CC BY 3.0 photo, and that licence asks for credit somewhere. Not decided where.
+
+## Round 7: the build, tidied (open)
+
+The owner found the built 6c a little messy. Three arrangements on the real page, switched with `?v=`:
+- 7a (`?v=a`, the default): the pieces on three columns around the machine, wide charts in full rows underneath. My pick, because it keeps the lines from the charts to the screen.
+- 7b (`?v=b`): a large machine beside the headline, then rows of charts.
+- `?v=loose`: 6c as built, for comparison.
+
+Changes in all three, from the design review: line ends sit on the edge of the screen part they point at (read from the replay's own layout, not fixed numbers); the duplicate small points chart is gone; the tool chart has an "Everything else" row so its bars add up to the total; text is larger; below 1280 wide the sheets sit in pairs on a grid; on a phone the full-size link is a large button.
+
+## How it works page
+
+`how-it-works.html`, linked from the top of the front page. It covers why the test exists, the seat, the day and its seven real messages, the time costs, every scoring rule with its points, the scripted checks behind the number, what the two recordings do and do not show, and what is being built next. Facts come from the eval's code and notes, and the scripted check table is from my own rerun of the eval's `run.py` on day version 1.1 (10 seeds, loads 0 1 2 4 6).
+
+## Hosting
+
+`Dockerfile`, `Caddyfile` and `railway.json` in this folder serve the site with Caddy on Railway's port. The image holds only the front page, the How it works page, `bench.css`, `bench.js`, the logo and `tenure/`. Sketches, the board, the green page and these notes do not ship.

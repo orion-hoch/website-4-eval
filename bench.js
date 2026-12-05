@@ -21,7 +21,7 @@
     if (!M.length) throw 0;
   } catch (e) { $('#fail').hidden = false; return; }
 
-  const who = M.map(d => d.meta.model), ceil = M[0].meta.ceiling, T0 = M[0].meta.start, T1 = M[0].meta.end, SPAN = T1 - T0;
+  const who = M.map(d => d.meta.model[0].toUpperCase() + d.meta.model.slice(1)), ceil = M[0].meta.ceiling, T0 = M[0].meta.start, T1 = M[0].meta.end, SPAN = T1 - T0;
   const ST = M.map(d => {
     const byId = Object.fromEntries(d.msgs.map(m => [m.id, m])), app = {}, tool = {};
     const appOf = s => s.tool === 'read' ? (byId[s.args.id] || {}).app || 'mail' : s.app;
@@ -35,8 +35,7 @@
   const WORDS = [, , 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
   const list = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a.at(-1) : a[0];
 
-  $('#sofar').innerHTML = `<b>${M.length === 1 ? 'One shift is' : (WORDS[M.length] || M.length) + ' shifts are'} recorded so far.</b> ` + list(M.map((d, i) => `${esc(who[i])}${i ? '' : ' scored'} ${d.meta.score}`)) + `, out of ${ceil}.`;
-  $('#runs').textContent = `Load ${M[0].meta.load}, seed ${M[0].meta.seed}. One recorded shift per model.`;
+  $('#sofar').innerHTML = `<b>${M.length === 1 ? 'One day is' : (WORDS[M.length] || M.length) + ' days are'} recorded so far.</b> ` + list(M.map((d, i) => `${esc(who[i])}${i ? '' : ' scored'} ${d.meta.score}`)) + `, out of ${ceil}. That is one run each, which is not enough to rank them.`;
 
   const pair = (rows, w, lw, label) => {
     const n = M.length, rh = n * 11 + 8, max = Math.max(1, ...rows.flatMap(r => r.slice(1))), bw = w - lw - 30;
@@ -73,7 +72,7 @@
       let x = lw, g = `<text x="0" y="${y + 18}">${esc(who[k])}</text>`;
       seg.forEach(([v, c], j) => { const sw = v / SPAN * bw; g += `<rect x="${x}" y="${y + 2}" width="${sw}" height="22" fill="${c}" stroke="${INK}"/>` + (sw > 26 ? `<text x="${x + sw / 2}" y="${y + 17}" text-anchor="middle" style="fill:${j ? INK : '#fff'}">${v}</text>` : ''); x += sw; });
       return g;
-    }).join('')) + key([[COL[0], 'working'], [DKEY, 'waiting'], ['#fff', 'gone home']]) + `<p class="cap after">Minutes, out of ${SPAN}.</p>`;
+    }).join('')) + key([[COL[0], 'working'], [DKEY, 'waiting'], ['#fff', 'gone home']]);
   };
   const strip = w => {
     const lw = 50, full = w >= 520, x = t => lw + (t - T0) / SPAN * (w - lw - 2), col = Object.fromEntries(APPS.map(a => [a[0], a[2]])), ly = ST.length * 32 + 16;
@@ -100,7 +99,7 @@
   const ledger = () => {
     const keys = [...new Map(M.flatMap(d => d.ledger).sort((a, b) => a.t - b.t).map(e => [e.key, e.why])).entries()];
     const cell = (d, i, k, why) => { const e = d.ledger.find(e => e.key === k); return e ? `+${e.pts} <button class="at" data-i="${i}" data-t="${e.t}" aria-label="Watch ${esc(who[i])} at ${fmt(e.t)}: ${esc(why)}">${fmt(e.t)}</button>` : '<span class="no">not earned</span>'; };
-    return `<table><tr><th>What earned points</th>${who.map(w => `<th>${esc(w)}</th>`).join('')}</tr>` + keys.map(([k, why]) => `<tr><td>${esc(why)}</td>${M.map((d, i) => `<td>${cell(d, i, k, why)}</td>`).join('')}</tr>`).join('') +
+    return `<table><tr><th>What earned points</th>${who.map(w => `<th>${esc(w)}</th>`).join('')}</tr>` + keys.map(([k, why]) => `<tr><td>${esc(why[0].toUpperCase() + why.slice(1))}</td>${M.map((d, i) => `<td>${cell(d, i, k, why)}</td>`).join('')}</tr>`).join('') +
       `<tr><td><b>Total, out of ${ceil}</b></td>${M.map(d => `<td><b>${d.meta.score}</b></td>`).join('')}</tr></table>`;
   };
   const nums = () => {
@@ -113,18 +112,61 @@
   };
   const FIG = {
     apps: w => pair(APPS.map(a => [a[1], ...ST.map(s => s.app[a[0]] || 0)]), w, 62, 'Bar chart of minutes in each app, per model.') + modelKey,
-    tools: w => pair(TOOLS.map(a => [a[1], ...ST.map(s => s.tool[a[0]] || 0)]), w, 112, 'Bar chart of tool calls by kind, per model.') + modelKey,
+    tools: w => pair(TOOLS.map(a => [a[1], ...ST.map(s => s.tool[a[0]] || 0)]).concat([['Everything else', ...ST.map(s => s.d.steps.length - TOOLS.reduce((n, a) => n + (s.tool[a[0]] || 0), 0))]]), w, 120, 'Bar chart of tool calls by kind, per model.') + modelKey,
     pts: w => points(w, 150, 0), day, strip, big: w => points(w, w < 560 ? 220 : 260, 1), unread: w => unread(w, 170), ledger, nums,
   };
 
   const blocks = Object.fromEntries($$('[data-b]').map(e => [e.dataset.b, e]));
-  const SPEC = {
-    wm: [40, 30], h1: [40, 110, 356], lede: [40, ['h1', 22], 324], apps: [46, ['lede', 34], 330, 'tabs'], ledger: [30, ['apps', 44], 364],
-    ctl: [400, 150, 660], mon: [400, 190, 660],
-    nums: [1080, 44, 340], pts: [1090, ['nums', 40], 330, 'face'],
-    tools: [404, ['mon', 42], 340, 'status'], day: [760, ['mon', 42], 310, 'clock'],
-    strip: [760, ['day', 'pts', 34], 650], unread: [1010, ['strip', 30], 410], big: [40, ['ledger', 'tools', 'strip', 44], 950],
+  const VARIANTS = {
+    a: {
+      wm: [40, 30], nav: [1290, 46],
+      h1: [40, 110, 330], lede: [40, ['h1', 22], 330], apps: [40, ['lede', 30], 330, 'tabs'],
+      ctl: [400, 110, 640], mon: [400, 150, 640],
+      nums: [1070, 110, 330], unread: [1070, ['nums', 30], 330],
+      tools: [400, ['mon', 40], 305, 'status'], day: [735, ['mon', 40], 305, 'clock'],
+      strip: [40, ['apps', 'tools', 'day', 'unread', 40], 1360],
+      big: [40, ['strip', 30], 780], ledger: [850, ['strip', 30], 550],
+    },
+    b: {
+      wm: [40, 30], nav: [1290, 46],
+      h1: [40, 110, 380], lede: [40, ['h1', 22], 380], ctl: [40, ['lede', 28], 380], nums: [40, ['ctl', 30], 380],
+      mon: [460, 110, 940],
+      apps: [40, ['mon', 'nums', 40], 433], tools: [503, ['mon', 'nums', 40], 433, 'status'], day: [966, ['mon', 'nums', 40], 434, 'clock'],
+      strip: [40, ['apps', 'tools', 'day', 30], 1360],
+      big: [40, ['strip', 30], 900], unread: [970, ['strip', 30], 430],
+      ledger: [40, ['big', 'unread', 30], 900],
+    },
+    loose: {
+      wm: [40, 30], nav: [1290, 46], h1: [40, 110, 356], lede: [40, ['h1', 22], 324], apps: [46, ['lede', 34], 330, 'tabs'], ledger: [30, ['apps', 44], 364],
+      ctl: [400, 150, 660], mon: [400, 190, 660],
+      nums: [1080, 96, 340], pts: [1090, ['nums', 40], 330, 'face'],
+      tools: [404, ['mon', 42], 340, 'status'], day: [760, ['mon', 42], 310, 'clock'],
+      strip: [760, ['day', 'pts', 34], 650], unread: [1010, ['strip', 30], 410], big: [40, ['ledger', 'tools', 'strip', 44], 950],
+    },
   };
+  const vq = new URLSearchParams(location.search).get('v'), VID = VARIANTS[vq] ? vq : 'a', SPEC = VARIANTS[VID];
+  board.dataset.v = VID;
+  for (const [n, e] of Object.entries(blocks)) if (!SPEC[n]) { e.remove(); delete blocks[n]; delete FIG[n]; }
+  const clamp = (v, a, b) => Math.max(a, Math.min(v, b));
+  const targets = () => {
+    try {
+      const d = frame.contentDocument, m = blocks.mon, at = sel => {
+        const e = d && d.querySelector(sel), r = e && e.getBoundingClientRect();
+        return r && r.width ? { l: m.offsetLeft + r.left, t: m.offsetTop + r.top, r: m.offsetLeft + r.right, b: m.offsetTop + r.bottom } : null;
+      };
+      return { tabs: at('#tabs'), status: at('#st'), clock: at('#clk'), face: at('.facebox') };
+    } catch (e) { return {}; }
+  };
+  const drawLines = () => {
+    if (!wide.matches) { lines.innerHTML = ''; return; }
+    const T = targets();
+    lines.innerHTML = Object.entries(SPEC).filter(([n, s]) => s[3] && T[s[3]] && blocks[n]).map(([n, s]) => {
+      const e = blocks[n], R = T[s[3]], l = e.offsetLeft, t = e.offsetTop, r = l + e.offsetWidth, b = t + e.offsetHeight;
+      const ax = clamp((l + r) / 2, R.l, R.r), ay = clamp((t + b) / 2, R.t, R.b), sx = clamp(ax, l, r), sy = clamp(ay, t, b);
+      return `<line x1="${sx}" y1="${sy}" x2="${ax}" y2="${ay}" stroke="${INK}" stroke-width="1.5"/><rect x="${ax - 2.5}" y="${ay - 2.5}" width="5" height="5" fill="${INK}"/>`;
+    }).join('');
+  };
+  frame.addEventListener('load', () => setTimeout(drawLines, 60));
   const draw = () => { for (const [n, f] of Object.entries(FIG)) { const el = $('.fig', blocks[n]), w = el.clientWidth; if (w) el.innerHTML = f(w); } };
   const scale = () => {
     if (!wide.matches) { board.style.transform = board.style.marginLeft = wrap.style.height = ''; return; }
@@ -145,15 +187,11 @@
         const e = blocks[n], y = Array.isArray(s[1]) ? Math.max(...s[1].slice(0, -1).map(k => bot[k])) + s[1].at(-1) : s[1];
         e.style.top = y + 'px'; bot[n] = y + e.offsetHeight;
       }
-      const H = Math.max(...Object.values(bot)) + 50, [ml, mt, mw] = SPEC.mon, k = mw / 800, scr = (x, y) => [ml + (42 + x) * k, mt + (42 + y) * k];
-      const ANCH = { tabs: scr(29, 62), status: scr(150, 444), clock: scr(688, 494), face: scr(616, 336) };
+      const H = Math.max(...Object.values(bot)) + 60;
       board.style.height = H + 'px';
       lines.setAttribute('width', 1440); lines.setAttribute('height', H);
-      lines.innerHTML = Object.entries(SPEC).filter(([, s]) => s[3]).map(([n, s]) => {
-        const e = blocks[n], [ax, ay] = ANCH[s[3]], l = e.offsetLeft, t = e.offsetTop, r = l + e.offsetWidth, b = t + e.offsetHeight;
-        return `<line x1="${Math.max(l, Math.min(ax, r))}" y1="${Math.max(t, Math.min(ay, b))}" x2="${ax}" y2="${ay}" stroke="${INK}" stroke-width="1.5"/><rect x="${ax - 3}" y="${ay - 3}" width="6" height="6" fill="${INK}"/>`;
-      }).join('');
-    } else { board.style.height = ''; lines.innerHTML = ''; }
+    } else board.style.height = '';
+    drawLines();
     scale();
     board.classList.add('ready');
   };

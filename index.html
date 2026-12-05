@@ -3,50 +3,47 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SalesmanBench</title>
-<meta name="description" content="Watch a model work a simulated office day on a clock, and see where its points came from.">
+<title>SalesmenBench</title>
+<meta name="description" content="Watch a language model work a simulated office day on a clock, and see where its points came from.">
 <link rel="canonical" href="https://salesmen.dev/">
-<meta property="og:title" content="SalesmanBench">
-<meta property="og:description" content="Watch a model work a simulated office day on a clock, and see where its points came from.">
+<meta property="og:title" content="SalesmenBench">
+<meta property="og:description" content="Watch a language model work a simulated office day on a clock, and see where its points came from.">
 <meta property="og:url" content="https://salesmen.dev/">
 <link rel="icon" href="assets/man-pixel.svg">
-<link rel="stylesheet" href="bench.css?v=3">
+<link rel="stylesheet" href="bench.css?v=4">
 </head>
 <body>
 <div id="wrap">
 <main id="board">
-  <a class="wm" data-b="wm" href="./"><img src="assets/man-pixel.svg" alt="" width="31" height="36">SalesmanBench</a>
+  <a class="wm" data-b="wm" href="./"><img src="assets/man-pixel.svg" alt="" width="31" height="36">SalesmenBench</a>
+  <nav data-b="nav"><a href="how-it-works.html">How it works</a></nav>
   <h1 data-b="h1">Watch a model work a day.</h1>
   <div class="lede" data-b="lede">
-    <p>One model sits at one desk for a simulated work day: mail, chat, a CRM, a calendar, files. Every action costs minutes on the clock. Points come from coded checks on the office, with no judge model.</p>
+    <p>A model sits at one desk for a simulated work day, with mail, chat, a CRM, a calendar and files. Every action costs minutes on the clock, and the day ends at 6 PM whether the work is done or not. Points come from checks written in code against the state of the office. No language model grades the work.</p>
     <p id="sofar"></p>
   </div>
   <div class="ctl" data-b="ctl">
-    <span id="ctl-l">On the machine</span>
+    <span id="ctl-l">On the screen</span>
     <span id="who" role="group" aria-labelledby="ctl-l"></span>
-    <a id="full" href="tenure/index.html">Open it full screen</a>
+    <a id="full" href="tenure/index.html">Open the screen full size</a>
   </div>
   <div class="mon" data-b="mon"><iframe title="Replay of a recorded work day" src="about:blank"></iframe></div>
   <div class="sheets">
-    <section class="sheet span" data-b="big"><h2>Points earned through the day</h2><div class="fig"></div></section>
-    <section class="sheet" data-b="ledger"><div class="fig"></div><p class="cap after">Pick a time to watch that moment.</p></section>
-    <section class="sheet" data-b="pts"><h2>Points so far</h2><p class="cap">The face smiles when points land.</p><div class="fig"></div></section>
-    <section class="sheet" data-b="day"><h2>Where the day went</h2><p class="cap">The clock is what runs out.</p><div class="fig"></div></section>
-    <section class="sheet" data-b="apps"><h2>Minutes in each app</h2><p class="cap">The raised tab is the app it is in.</p><div class="fig"></div></section>
-    <section class="sheet" data-b="tools"><h2>Tool calls</h2><p class="cap">The status line names each call and its cost.</p><div class="fig"></div></section>
-    <section class="sheet span" data-b="strip"><h2>The day, minute by minute</h2><div class="fig"></div></section>
-    <section class="sheet" data-b="unread"><h2>Unread messages through the day</h2><div class="fig"></div></section>
+    <section class="sheet span" data-b="big"><h2>Points earned through the day</h2><p class="cap">Each step up is a check that passed. The dashed line is the most a model can earn.</p><div class="fig"></div></section>
+    <section class="sheet span" data-b="ledger"><p class="cap">Every check that awarded points, with the time it passed. Click a time to watch that moment on the screen.</p><div class="fig"></div></section>
+    <section class="sheet" data-b="pts"><h2>Points so far</h2><p class="cap">The face on the screen smiles when points come in.</p><div class="fig"></div></section>
+    <section class="sheet" data-b="apps"><h2>Minutes in each app</h2><p class="cap">The tab in bold on the screen is the app the model is using.</p><div class="fig"></div></section>
+    <section class="sheet" data-b="unread"><h2>Unread messages through the day</h2><p class="cap">Messages that had arrived but had not been opened yet.</p><div class="fig"></div></section>
+    <section class="sheet" data-b="tools"><h2>Tool calls</h2><p class="cap">How many times each tool was called. The line along the bottom of the screen names each call and the minutes it took.</p><div class="fig"></div></section>
     <section class="sheet" data-b="nums"><div class="fig"></div></section>
+    <section class="sheet span" data-b="day"><h2>Where the day went</h2><p class="cap">Minutes spent working, waiting, and after going home, out of the 600-minute day. The clock on the screen shows the time.</p><div class="fig"></div></section>
+    <section class="sheet span" data-b="strip"><h2>The day, minute by minute</h2><p class="cap">Each sliver is one tool call, coloured by the app it used.</p><div class="fig"></div></section>
   </div>
   <svg id="lines" aria-hidden="true"></svg>
 </main>
 </div>
 <p id="fail" hidden>The recordings did not load. Reload the page to try again.</p>
 <noscript><p id="nojs">The replay and the charts on this page need JavaScript.</p></noscript>
-<footer>
-  <p id="runs"></p>
-  <p>The walking man is traced from <a href="https://commons.wikimedia.org/wiki/File:DDR_Ampelm%C3%A4nnchen_-_gr%C3%BCn.JPG">a photo by High Contrast</a>, CC BY 3.0 de.</p>
-</footer>
-<script src="bench.js?v=3"></script>
+<script src="bench.js?v=4"></script>
 </body>
 </html>
