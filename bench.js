@@ -35,7 +35,7 @@
   const WORDS = [, , 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
   const list = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a.at(-1) : a[0];
 
-  $('#sofar').innerHTML = `<b>${M.length === 1 ? 'One day is' : (WORDS[M.length] || M.length) + ' days are'} recorded so far.</b> ` + list(M.map((d, i) => `${esc(who[i])}${i ? '' : ' scored'} ${d.meta.score}`)) + `, out of ${ceil}. That is one run each, which is not enough to rank them.`;
+  $('#sofar').innerHTML = `<b>We've recorded ${M.length === 1 ? 'one day' : (WORDS[M.length] || M.length).toLowerCase() + ' days'} so far.</b> ` + list(M.map((d, i) => `${esc(who[i])}${i ? '' : ' scored'} ${d.meta.score}`)) + `, out of ${ceil}. That's one run each, which isn't enough to rank them. <a href="how-it-works.html">Here's how the scoring works.</a>`;
 
   const pair = (rows, w, lw, label) => {
     const n = M.length, rh = n * 11 + 8, max = Math.max(1, ...rows.flatMap(r => r.slice(1))), bw = w - lw - 30;
@@ -119,27 +119,25 @@
   const blocks = Object.fromEntries($$('[data-b]').map(e => [e.dataset.b, e]));
   const VARIANTS = {
     a: {
-      wm: [40, 30], nav: [1290, 46],
-      h1: [40, 110, 330], lede: [40, ['h1', 22], 330], apps: [40, ['lede', 30], 330, 'tabs'],
-      ctl: [400, 110, 640], mon: [400, 150, 640],
-      nums: [1070, 110, 330], unread: [1070, ['nums', 30], 330],
+      h1: [40, 44, 330], lede: [40, ['h1', 22], 330], apps: [40, ['lede', 30], 330, 'tabs'],
+      ctl: [400, 44, 640], mon: [400, 84, 640],
+      nums: [1070, 44, 330], unread: [1070, ['nums', 30], 330],
       tools: [400, ['mon', 40], 305, 'status'], day: [735, ['mon', 40], 305, 'clock'],
       strip: [40, ['apps', 'tools', 'day', 'unread', 40], 1360],
       big: [40, ['strip', 30], 780], ledger: [850, ['strip', 30], 550],
     },
     b: {
-      wm: [40, 30], nav: [1290, 46],
-      h1: [40, 110, 380], lede: [40, ['h1', 22], 380], ctl: [40, ['lede', 28], 380], nums: [40, ['ctl', 30], 380],
-      mon: [460, 110, 940],
+      h1: [40, 44, 380], lede: [40, ['h1', 22], 380], ctl: [40, ['lede', 28], 380], nums: [40, ['ctl', 30], 380],
+      mon: [460, 44, 940],
       apps: [40, ['mon', 'nums', 40], 433], tools: [503, ['mon', 'nums', 40], 433, 'status'], day: [966, ['mon', 'nums', 40], 434, 'clock'],
       strip: [40, ['apps', 'tools', 'day', 30], 1360],
       big: [40, ['strip', 30], 900], unread: [970, ['strip', 30], 430],
       ledger: [40, ['big', 'unread', 30], 900],
     },
     loose: {
-      wm: [40, 30], nav: [1290, 46], h1: [40, 110, 356], lede: [40, ['h1', 22], 324], apps: [46, ['lede', 34], 330, 'tabs'], ledger: [30, ['apps', 44], 364],
-      ctl: [400, 150, 660], mon: [400, 190, 660],
-      nums: [1080, 96, 340], pts: [1090, ['nums', 40], 330, 'face'],
+      h1: [40, 44, 356], lede: [40, ['h1', 22], 324], apps: [46, ['lede', 34], 330, 'tabs'], ledger: [30, ['apps', 44], 364],
+      ctl: [400, 84, 660], mon: [400, 124, 660],
+      nums: [1080, 30, 340], pts: [1090, ['nums', 40], 330, 'face'],
       tools: [404, ['mon', 42], 340, 'status'], day: [760, ['mon', 42], 310, 'clock'],
       strip: [760, ['day', 'pts', 34], 650], unread: [1010, ['strip', 30], 410], big: [40, ['ledger', 'tools', 'strip', 44], 950],
     },
@@ -157,21 +155,49 @@
       return { tabs: at('#tabs'), status: at('#st'), clock: at('#clk'), face: at('.facebox') };
     } catch (e) { return {}; }
   };
+  const LOOK = { p1: ['round', INK], p2: ['square', INK], p3: ['curve', '#000080'] }[document.documentElement.dataset.p] || ['round', INK];
+  const rect = e => ({ l: e.offsetLeft, t: e.offsetTop, r: e.offsetLeft + e.offsetWidth, b: e.offsetTop + e.offsetHeight });
+  const route = (S, R, M) => {
+    const cx = (R.l + R.r) / 2, cy = (R.t + R.b) / 2, y0 = S.t + 24;
+    if (S.r <= M.l) { const gx = (S.r + M.l) / 2; return [[S.r, y0], [gx, y0], [gx, cy], [R.l, cy]]; }
+    if (S.l >= M.r) { const gx = (S.l + M.r) / 2; return [[S.l, y0], [gx, y0], [gx, cy], [R.r, cy]]; }
+    const up = S.t >= M.b, sy = up ? S.t : S.b, ry = up ? R.b : R.t, x0 = clamp(cx, S.l + 24, S.r - 24);
+    if (x0 >= R.l && x0 <= R.r) return [[x0, sy], [x0, ry]];
+    const gy = up ? (M.b + S.t) / 2 : (S.b + M.t) / 2;
+    return [[x0, sy], [x0, gy], [cx, gy], [cx, ry]];
+  };
+  const pathOf = (p, mode) => {
+    if (mode === 'curve' && p.length === 4) return `M${p[0]}C${p[1]} ${p[2]} ${p[3]}`;
+    const r = mode === 'round' ? 12 : 0, s = Math.sign;
+    let d = `M${p[0]}`;
+    for (let i = 1; i < p.length - 1; i++) {
+      const [px, py] = p[i - 1], [x, y] = p[i], [nx, ny] = p[i + 1], q = Math.min(r, Math.hypot(x - px, y - py) / 2, Math.hypot(nx - x, ny - y) / 2);
+      d += `L${x - s(x - px) * q},${y - s(y - py) * q}Q${x},${y} ${x + s(nx - x) * q},${y + s(ny - y) * q}`;
+    }
+    return d + `L${p.at(-1)}`;
+  };
   const drawLines = () => {
     if (!wide.matches) { lines.innerHTML = ''; return; }
-    const T = targets();
+    const T = targets(), M = rect(blocks.mon), [mode, col] = LOOK;
     lines.innerHTML = Object.entries(SPEC).filter(([n, s]) => s[3] && T[s[3]] && blocks[n]).map(([n, s]) => {
-      const e = blocks[n], R = T[s[3]], l = e.offsetLeft, t = e.offsetTop, r = l + e.offsetWidth, b = t + e.offsetHeight;
-      const ax = clamp((l + r) / 2, R.l, R.r), ay = clamp((t + b) / 2, R.t, R.b), sx = clamp(ax, l, r), sy = clamp(ay, t, b);
-      return `<line x1="${sx}" y1="${sy}" x2="${ax}" y2="${ay}" stroke="${INK}" stroke-width="1.5"/><rect x="${ax - 2.5}" y="${ay - 2.5}" width="5" height="5" fill="${INK}"/>`;
+      const t = T[s[3]], R = { l: t.l - 3, t: t.t - 3, r: t.r + 3, b: t.b + 3 }, p = route(rect(blocks[n]), R, M), d = pathOf(p, mode);
+      const box = `x="${R.l}" y="${R.t}" width="${R.r - R.l}" height="${R.b - R.t}" rx="${mode === 'square' ? 0 : 3}" fill="none"`;
+      return `<g data-n="${n}"><path d="${d}" fill="none" stroke="#fff" stroke-width="4" stroke-opacity=".85"/><rect ${box} stroke="#fff" stroke-width="5" stroke-opacity=".85"/>` +
+        `<path class="ln" d="${d}" fill="none" stroke="${col}" stroke-width="1.5"/><rect class="tg" ${box} stroke="${col}" stroke-width="1.75"/>` +
+        `<circle cx="${p[0][0]}" cy="${p[0][1]}" r="4" fill="${col}" stroke="#fff" stroke-width="1.5"/></g>`;
     }).join('');
   };
+  for (const [n, s] of Object.entries(SPEC)) if (s[3] && blocks[n]) {
+    blocks[n].addEventListener('mouseenter', () => { const g = lines.querySelector(`[data-n=${n}]`); if (g) g.classList.add('hot'); });
+    blocks[n].addEventListener('mouseleave', () => { const g = lines.querySelector(`[data-n=${n}]`); if (g) g.classList.remove('hot'); });
+  }
   frame.addEventListener('load', () => setTimeout(drawLines, 60));
   const draw = () => { for (const [n, f] of Object.entries(FIG)) { const el = $('.fig', blocks[n]), w = el.clientWidth; if (w) el.innerHTML = f(w); } };
   const scale = () => {
     if (!wide.matches) { board.style.transform = board.style.marginLeft = wrap.style.height = ''; return; }
     for (let i = 0; i < 2; i++) {
       const W = document.documentElement.clientWidth, k = Math.min(W / 1440, 1.2);
+      document.documentElement.style.setProperty('--k', k);
       board.style.transform = `scale(${k})`;
       board.style.marginLeft = Math.max(0, (W - 1440 * k) / 2) + 'px';
       wrap.style.height = board.offsetHeight * k + 'px';

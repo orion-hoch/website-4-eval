@@ -149,6 +149,21 @@ The owner found the built 6c a little messy. Three arrangements on the real page
 
 Changes in all three, from the design review: line ends sit on the edge of the screen part they point at (read from the replay's own layout, not fixed numbers); the duplicate small points chart is gone; the tool chart has an "Everything else" row so its bars add up to the total; text is larger; below 1280 wide the sheets sit in pairs on a grid; on a phone the full-size link is a large button.
 
+## Round 8: header, footer and lines (open)
+
+The owner asked for a nicer banner and nicer lines to the boxes, the usual parts of a website, a note at the bottom that this is for the hackathon, and a much more human voice in the explanation.
+
+In all versions:
+- A real site header and footer sit outside the canvas, the same on every page. Header: logo, Replays, How it works, GitHub. Footer: the hackathon note (entry to the Revenue track of the Frontier AI Evals hackathon at Cornell, December 5, 2026, a first version with early numbers) and links.
+- Lines run through the gaps between columns instead of across the page, end in a dot on the chart, and outline the part of the screen they mean. Pointing at a chart thickens its line.
+- The explainer and the front page text are in the first person plural ("we"), with the same facts and numbers.
+- Also added: a 404 page, a share image (a screenshot of the real page, `assets/og.png`), and a skip link.
+
+Three looks, switched with `?p=` (remembered for the next page):
+- p1 Plain (the default): paper header and footer with a black rule, rounded line corners. My pick, because it reads as an ordinary site and leaves the machine as the only bevelled thing.
+- p2 Taskbar: the machine's grey bevel bar as header and footer, square line corners.
+- p3 Title bar: navy header and footer, navy curved lines.
+
 ## How it works page
 
 `how-it-works.html`, linked from the top of the front page. It covers why the test exists, the seat, the day and its seven real messages, the time costs, every scoring rule with its points, the scripted checks behind the number, what the two recordings do and do not show, and what is being built next. Facts come from the eval's code and notes, and the scripted check table is from my own rerun of the eval's `run.py` on day version 1.1 (10 seeds, loads 0 1 2 4 6).

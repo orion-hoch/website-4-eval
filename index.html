@@ -6,20 +6,31 @@
 <title>SalesmenBench</title>
 <meta name="description" content="Watch a language model work a simulated office day on a clock, and see where its points came from.">
 <link rel="canonical" href="https://salesmen.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SalesmenBench">
 <meta property="og:title" content="SalesmenBench">
 <meta property="og:description" content="Watch a language model work a simulated office day on a clock, and see where its points came from.">
 <meta property="og:url" content="https://salesmen.dev/">
+<meta property="og:image" content="https://salesmen.dev/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#efece5">
 <link rel="icon" href="assets/man-pixel.svg">
-<link rel="stylesheet" href="bench.css?v=4">
+<link rel="stylesheet" href="bench.css?v=5">
+<script src="chrome.js?v=5"></script>
 </head>
 <body>
+<a class="skip" href="#board">Skip to the replay</a>
+<header class="site">
+  <div class="bar">
+    <a class="wm" href="./"><img src="assets/man-pixel.svg" alt="" width="31" height="36">SalesmenBench</a>
+    <nav aria-label="Site"><a href="./" aria-current="page">Replays</a><a href="how-it-works.html">How it works</a><a href="https://github.com/orion-hoch/website-4-eval">GitHub</a></nav>
+  </div>
+</header>
 <div id="wrap">
 <main id="board">
-  <a class="wm" data-b="wm" href="./"><img src="assets/man-pixel.svg" alt="" width="31" height="36">SalesmenBench</a>
-  <nav data-b="nav"><a href="how-it-works.html">How it works</a></nav>
   <h1 data-b="h1">Watch a model work a day.</h1>
   <div class="lede" data-b="lede">
-    <p>A model sits at one desk for a simulated work day, with mail, chat, a CRM, a calendar and files. Every action costs minutes on the clock, and the day ends at 6 PM whether the work is done or not. Points come from checks written in code against the state of the office. No language model grades the work.</p>
+    <p>We give a language model one desk and one simulated work day, with mail, chat, a CRM, a calendar and some files. Everything it does costs minutes, and at 6 PM the day ends whether the work is finished or not. Points come from checks written in code against the state of the office. No language model does the grading.</p>
     <p id="sofar"></p>
   </div>
   <div class="ctl" data-b="ctl">
@@ -44,6 +55,16 @@
 </div>
 <p id="fail" hidden>The recordings did not load. Reload the page to try again.</p>
 <noscript><p id="nojs">The replay and the charts on this page need JavaScript.</p></noscript>
-<script src="bench.js?v=4"></script>
+<footer class="site">
+  <div class="in">
+    <div class="about">
+      <a class="wm" href="./"><img src="assets/man-pixel.svg" alt="" width="31" height="36">SalesmenBench</a>
+      <p>SalesmenBench is our entry to the <a href="https://frontieraievals.com/tracks/revenue/">Revenue track</a> of the <a href="https://frontieraievals.com/">Frontier AI Evals hackathon</a>, held at Cornell on December 5, 2026. It is a first version, and the numbers on this site are early.</p>
+    </div>
+    <nav aria-label="This site"><h2>This site</h2><a href="./">Replays</a><a href="how-it-works.html">How it works</a></nav>
+    <nav aria-label="Elsewhere"><h2>Elsewhere</h2><a href="https://frontieraievals.com/tracks/revenue/">The Revenue track</a><a href="https://frontieraievals.com/">Frontier AI Evals</a><a href="https://github.com/orion-hoch/website-4-eval">This site on GitHub</a></nav>
+  </div>
+</footer>
+<script src="bench.js?v=5"></script>
 </body>
 </html>
