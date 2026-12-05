@@ -37,7 +37,7 @@
   const WORDS = [, , 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
   const list = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a.at(-1) : a[0];
 
-  $('#sofar').innerHTML = `<b>Recorded runs.</b> ` + list(M.map((d, i) => `${esc(who[i])}${i ? '' : ' scored'} ${d.meta.score}`)) + `, out of ${ceil}. One run per model is not enough to rank them. <a href="version-1.html">Scoring for these runs</a>.`;
+  $('#sofar').innerHTML = `<b>Recorded runs.</b> ` + list(M.map((d, i) => `${esc(who[i])}${i ? '' : ' scored'} ${d.meta.score}`)) + `, out of ${ceil}. One run per model is not enough to rank them. <a href="version-1.html">Scoring for these runs</a>. <a href="how-it-works.html#results">Results for seven models over the quarter</a>.`;
 
   const tAt = (lx, a, b) => Math.round(Math.max(T0, Math.min(T1, T0 + (lx - a) / (b - a) * SPAN)));
   const pair = (rows, w, lw, label, unit) => {
