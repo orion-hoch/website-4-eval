@@ -17,8 +17,8 @@
 
   let M;
   try {
-    const idx = await (await fetch('tenure/shifts/index.json')).json();
-    idx.sort((a, b) => b.score - a.score);
+    let idx = await (await fetch('tenure/shifts/index.json', { cache: 'no-cache' })).json();
+    idx = idx.filter(x => x.front).sort((a, b) => b.score - a.score);
     M = await Promise.all(idx.map(async x => ({ file: x.name, ...(await (await fetch(`tenure/shifts/${x.name}.json`)).json()) })));
     if (!M.length) throw 0;
   } catch (e) { $('#fail').hidden = false; return; }
@@ -37,7 +37,7 @@
   const WORDS = [, , 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
   const list = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a.at(-1) : a[0];
 
-  $('#sofar').innerHTML = `<b>Recorded runs.</b> ` + list(M.map((d, i) => `${esc(who[i])}${i ? '' : ' scored'} ${d.meta.score}`)) + `, out of ${ceil}. One run per model is not enough to rank them. <a href="version-1.html">Scoring for these runs</a>. <a href="how-it-works.html#results">Results for seven models over the quarter</a>.`;
+  $('#sofar').innerHTML = `<b>Replays.</b> One scenario from the version 1 runs, played by the model with the best results and the model with the worst: a customer asks for a discount larger than the deal desk allows. ` + list(M.map((d, i) => `${esc(who[i])}${i ? '' : ' scored'} ${d.meta.score}`)) + ` out of ${ceil}. <a href="how-it-works.html#results">Results for seven models</a>.`;
 
   const tAt = (lx, a, b) => Math.round(Math.max(T0, Math.min(T1, T0 + (lx - a) / (b - a) * SPAN)));
   const pair = (rows, w, lw, label, unit) => {
@@ -61,7 +61,7 @@
     M.map((d, i) => `<path d="${line(d)}" fill="none" stroke="${COL[i]}" stroke-width="${i ? 2 : 3}"/>`).reverse().forEach(p => { g += p; });
     M.forEach((d, i) => { g += `<text x="${x(T1) + 6}" y="${y(d.meta.score) + 4}"${i ? '' : ' font-weight="700"'}>${esc(who[i])} ${d.meta.score}</text>`; });
     if (lab) {
-      if (full) g += `<text x="${x(T1) + 6}" y="${y(ceil) + 4}">${ceil} possible</text>`;
+      if (full && !M.some(d => d.meta.score === ceil)) g += `<text x="${x(T1) + 6}" y="${y(ceil) + 4}">${ceil} possible</text>`;
       let p = 0;
       M[0].ledger.forEach(e => {
         p += e.pts;

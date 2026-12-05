@@ -10,5 +10,19 @@
   "model": "sonnet",
   "load": 2,
   "score": 77.6
+ },
+ {
+  "name": "opus_approval",
+  "model": "opus",
+  "task": "approval, twin B, seed 1",
+  "score": 100.0,
+  "front": true
+ },
+ {
+  "name": "sonnet_approval",
+  "model": "sonnet",
+  "task": "approval, twin B, seed 1",
+  "score": 0.0,
+  "front": true
  }
 ]

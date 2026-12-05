@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Version 1: Single-Day Evaluation, SalesmenBench</title>
-<meta name="description" content="The single-day version of SalesmenBench used for the two recorded runs: environment, scoring, validation and results.">
+<meta name="description" content="The single-day version of SalesmenBench used for the two recordings: environment, scoring, validation and results.">
 <link rel="canonical" href="https://salesmen.dev/version-1.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="SalesmenBench">
 <meta property="og:title" content="Version 1: Single-Day Evaluation">
-<meta property="og:description" content="The single-day version of SalesmenBench used for the two recorded runs: environment, scoring, validation and results.">
+<meta property="og:description" content="The single-day version of SalesmenBench used for the two recordings: environment, scoring, validation and results.">
 <meta property="og:url" content="https://salesmen.dev/version-1.html">
 <meta property="og:image" content="https://salesmen.dev/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -28,7 +28,7 @@
 </header>
 <main id="top">
   <h1>Version 1: Single-Day Evaluation</h1>
-  <p class="intro">The two recorded runs on the front page use the first version of SalesmenBench, which simulates one work day rather than a full quarter. This page describes that environment, its scoring, how we validated it, and the results of the two runs. The current design is described in <a href="how-it-works.html">How it works</a>.</p>
+  <p class="intro">The two recordings described here use the first version of SalesmenBench, which simulates one work day rather than a full quarter. This page describes that environment, its scoring, how we validated it, and the results of the two runs. The current design is described in <a href="how-it-works.html">How it works</a>.</p>
 
   <h2>Motivation</h2>
   <p>Most agent benchmarks give a model a single task in a clean environment and check the final answer. Real work differs in three ways: requests arrive while other work is in progress, only a few of them matter, and the working day ends at a fixed time. Version 1 tests whether a model can prioritize under those conditions.</p>
@@ -108,7 +108,7 @@
   <p>The environment is deterministic: the same seed and the same actions always produce the same final state, verified by a fingerprint of the full office state. We confirmed this three ways: a rerun, a replay of recorded actions, and a restore from a mid-day snapshot all produce the same fingerprint. Both recorded runs were replayed through the environment and matched their recordings exactly.</p>
 
   <h2>Results</h2>
-  <p>The front page shows one recorded run each for Claude Sonnet and Claude Haiku, on seed 0 at load 2, using day version 1.0. Sonnet scored 77.6 and Haiku 36, out of 112.</p>
+  <p>We recorded one run each for Claude Sonnet and Claude Haiku, on seed 0 at load 2, using day version 1.0. Sonnet scored 77.6 and Haiku 36, out of 112. The replays are at <a href="tenure/index.html?shift=sonnet_L2">Sonnet</a> and <a href="tenure/index.html?shift=haiku_L2">Haiku</a>.</p>
   <p>With one run per model, these scores do not support a ranking. A different seed, or a repeat of the same seed, could change either result.</p>
   <ul>
     <li>Both models ended the day early, Sonnet at 3:06 PM and Haiku at 2:45 PM, and both missed the Pellman order form that arrived at 3:40 PM (25 points each).</li>

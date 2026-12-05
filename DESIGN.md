@@ -228,3 +228,11 @@ The site's repo is https://github.com/orion-hoch/website-4-eval (public), the ow
 Railway project "cozy-friendship", service "website-4-eval", environment production, port 8080. It redeploys on every push to main. Railway address: website-4-eval-production.up.railway.app.
 
 DNS for salesmen.dev is on Cloudflare (nameservers charles and liv; Porkbun is the registrar). The bare domain is a CNAME to 6jhck8vn.up.railway.app, and `_railway-verify` holds Railway's TXT. Both are DNS only, not proxied, so Railway issues and renews the certificate itself. Before this the bare domain pointed at Porkbun parking (pixie.porkbun.com). The wildcard `*.salesmen.dev` still points there, so www shows Porkbun's parking page.
+
+## Replays of the v1 runs (2026-12-05)
+
+The owner asked for replays of the best and the worst model. Opus 5.5 is best and Sonnet 5.5 worst on paired discrimination (isolated) and on reply quality, so those two are on the front page. Both play the same isolated scenario, approval twin B seed 1 trial 0: Opus reads the customer's request, checks policy, gets approval and quotes 14% (100 of 100); Sonnet ends its day at 8:04, before the request arrives at 8:20 (0 of 100). Chosen because it shows the failure the results name (not looking) and fits the one-day screen as is. A quarter run spans about 85 days and would need the screen and every chart rebuilt.
+
+- Shift files come from `experiments/embodied-eval/viewer/export_v1.py` in the main checkout, which replays the result file through the team's office and stops unless the digest and score match. The points line is the grade recomputed after every action, out of 100.
+- `tenure/shifts/index.json` lists all four shifts; the front page shows those marked `front`. The old Sonnet and Haiku day stays in the viewer's menu and is linked from `version-1.html`.
+- The front page fetches the index with `cache: 'no-cache'`: a stale index from before this change left the page empty.

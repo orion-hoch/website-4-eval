@@ -508,12 +508,12 @@ function over(){
 function about(){
   const m=D.meta,n=D.notes;
   dialog('About this shift',
-    `Model: ${esc(who())}<br>Load ${m.load}, seed ${m.seed}, day version ${esc(m.world)}<br>Score: ${m.score} of ${m.ceiling}<br>`+
+    `Model: ${esc(who())}<br>`+(m.task?`Task ${esc(m.task)}, trial ${m.trial}, version ${esc(m.world)}`:`Load ${m.load}, seed ${m.seed}, day version ${esc(m.world)}`)+`<br>Score: ${m.score} of ${m.ceiling}<br>`+
     (n?(n.source==='hand'?'Sticky note: written by hand from the recording. It is a stand-in until recordings hold the agent\'s own list.':'Sticky note: the agent\'s own list.'):'Sticky note: this recording holds no priorities.'),
     'OK',null);
 }
 function menu(){
-  $('start').innerHTML=INDEX.map(x=>`<div data-shift="${esc(x.name)}" class="${x.name===D.meta.name?'on':''}">${esc(x.model||x.name)}, load ${x.load}</div>`).join('')+'<hr>'+
+  $('start').innerHTML=INDEX.map(x=>`<div data-shift="${esc(x.name)}" class="${x.name===D.meta.name?'on':''}">${esc(x.model||x.name)}, ${x.task?esc(x.task):'load '+x.load}</div>`).join('')+'<hr>'+
     SPEEDS.map(([l,v])=>`<div data-speed="${v}" class="${v===speed?'on':''}">${l}</div>`).join('')+'<hr><div data-about="1">About this shift...</div>';
   $('start').hidden=false;
   $('startbtn').classList.add('dn');
