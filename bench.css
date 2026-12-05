@@ -107,6 +107,8 @@ body.doc ul { margin: 0 0 14px; padding-left: 20px; }
 body.doc li { margin-bottom: 8px; }
 body.doc .sheet { margin: 18px 0 22px; overflow-x: auto; }
 body.doc td:last-child, body.doc th:last-child { padding-left: 16px; }
+body.doc table.words td, body.doc table.words th { text-align: left; white-space: normal; }
+body.doc table.words td:first-child { white-space: nowrap; }
 body.doc table:not(.num) td + td:not(:last-child), body.doc table:not(.num) th + th:not(:last-child) { padding-left: 16px; text-align: left; white-space: normal; }
 body.doc .sum td { font-weight: 700; border-top: 1px solid var(--ink); }
 

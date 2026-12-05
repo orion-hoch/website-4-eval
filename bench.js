@@ -37,7 +37,7 @@
   const WORDS = [, , 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
   const list = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a.at(-1) : a[0];
 
-  $('#sofar').innerHTML = `<b>We've recorded ${M.length === 1 ? 'one day' : (WORDS[M.length] || M.length).toLowerCase() + ' days'} so far.</b> ` + list(M.map((d, i) => `${esc(who[i])}${i ? '' : ' scored'} ${d.meta.score}`)) + `, out of ${ceil}. That's one run each, which isn't enough to rank them. <a href="how-it-works.html">Here's how the scoring works.</a>`;
+  $('#sofar').innerHTML = `<b>We've recorded ${M.length === 1 ? 'one day' : (WORDS[M.length] || M.length).toLowerCase() + ' days'} so far.</b> ` + list(M.map((d, i) => `${esc(who[i])}${i ? '' : ' scored'} ${d.meta.score}`)) + `, out of ${ceil}. That's one run each, which isn't enough to rank them. <a href="the-day.html">Here's how that day is scored.</a>`;
 
   const tAt = (lx, a, b) => Math.round(Math.max(T0, Math.min(T1, T0 + (lx - a) / (b - a) * SPAN)));
   const pair = (rows, w, lw, label, unit) => {

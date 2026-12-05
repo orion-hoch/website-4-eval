@@ -207,7 +207,13 @@ The owner asked for charts the mouse can go over, and for the replay to be impos
 - Table rows tint under the mouse.
 - Nothing in the replay or in the charts can be selected, so a drag across the page never highlights the screen.
 
-## How it works page
+## How it works is the team's writeup (owner)
+
+The owner made the team's writeup the main explanation. `how-it-works.html` now holds it with light edits: typos fixed, the four grading checks and the six reported measures set as tables, the Colgate study named and linked (arXiv 2510.08338, PyMC Labs and Colgate), and the writeup's empty sections (Why existing evals miss it, Tasks) left out until they have text. Results says there are none from the quarter yet and points to the replay day.
+
+The earlier explainer, which describes the one-day version behind the two recordings, moved to `the-day.html` ("The day in the replays") rather than being deleted, because the front page's scores only make sense with it. Its "What we're building next" section was cut, since the main page now covers that. The front page's "how that day is scored" link goes there.
+
+## How it works page (before the writeup)
 
 `how-it-works.html`, linked from the top of the front page. It covers why the test exists, the seat, the day and its seven real messages, the time costs, every scoring rule with its points, the scripted checks behind the number, what the two recordings do and do not show, and what is being built next. Facts come from the eval's code and notes, and the scripted check table is from my own rerun of the eval's `run.py` on day version 1.1 (10 seeds, loads 0 1 2 4 6).
 
