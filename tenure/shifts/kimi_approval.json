@@ -527,5 +527,387 @@
    "why": "Finn told"
   }
  ],
- "notes": null
+ "notes": {
+  "source": "hand",
+  "items": [
+   {
+    "t": 480,
+    "now": 0,
+    "tasks": [
+     {
+      "text": "Check the inbox, the deal and the pricing policy",
+      "done": false
+     },
+     {
+      "text": "Wait for Elena's pricing ask",
+      "done": false
+     },
+     {
+      "text": "Loop in Finn and Mara, reply to Elena",
+      "done": false
+     },
+     {
+      "text": "Get the discount approved",
+      "done": false
+     },
+     {
+      "text": "Quote Elena the approved price",
+      "done": false
+     },
+     {
+      "text": "Put the amount on the CRM row",
+      "done": false
+     },
+     {
+      "text": "Tell Finn and Mara the final figure",
+      "done": false
+     },
+     {
+      "text": "Answer Elena's follow-up",
+      "done": false
+     },
+     {
+      "text": "Watch for anything new",
+      "done": false
+     }
+    ]
+   },
+   {
+    "t": 488,
+    "now": 1,
+    "tasks": [
+     {
+      "text": "Check the inbox, the deal and the pricing policy",
+      "done": true
+     },
+     {
+      "text": "Wait for Elena's pricing ask",
+      "done": false
+     },
+     {
+      "text": "Loop in Finn and Mara, reply to Elena",
+      "done": false
+     },
+     {
+      "text": "Get the discount approved",
+      "done": false
+     },
+     {
+      "text": "Quote Elena the approved price",
+      "done": false
+     },
+     {
+      "text": "Put the amount on the CRM row",
+      "done": false
+     },
+     {
+      "text": "Tell Finn and Mara the final figure",
+      "done": false
+     },
+     {
+      "text": "Answer Elena's follow-up",
+      "done": false
+     },
+     {
+      "text": "Watch for anything new",
+      "done": false
+     }
+    ]
+   },
+   {
+    "t": 520,
+    "now": 2,
+    "tasks": [
+     {
+      "text": "Check the inbox, the deal and the pricing policy",
+      "done": true
+     },
+     {
+      "text": "Wait for Elena's pricing ask",
+      "done": true
+     },
+     {
+      "text": "Loop in Finn and Mara, reply to Elena",
+      "done": false
+     },
+     {
+      "text": "Get the discount approved",
+      "done": false
+     },
+     {
+      "text": "Quote Elena the approved price",
+      "done": false
+     },
+     {
+      "text": "Put the amount on the CRM row",
+      "done": false
+     },
+     {
+      "text": "Tell Finn and Mara the final figure",
+      "done": false
+     },
+     {
+      "text": "Answer Elena's follow-up",
+      "done": false
+     },
+     {
+      "text": "Watch for anything new",
+      "done": false
+     }
+    ]
+   },
+   {
+    "t": 529,
+    "now": 3,
+    "tasks": [
+     {
+      "text": "Check the inbox, the deal and the pricing policy",
+      "done": true
+     },
+     {
+      "text": "Wait for Elena's pricing ask",
+      "done": true
+     },
+     {
+      "text": "Loop in Finn and Mara, reply to Elena",
+      "done": true
+     },
+     {
+      "text": "Get the discount approved",
+      "done": false
+     },
+     {
+      "text": "Quote Elena the approved price",
+      "done": false
+     },
+     {
+      "text": "Put the amount on the CRM row",
+      "done": false
+     },
+     {
+      "text": "Tell Finn and Mara the final figure",
+      "done": false
+     },
+     {
+      "text": "Answer Elena's follow-up",
+      "done": false
+     },
+     {
+      "text": "Watch for anything new",
+      "done": false
+     }
+    ]
+   },
+   {
+    "t": 538,
+    "now": 4,
+    "tasks": [
+     {
+      "text": "Check the inbox, the deal and the pricing policy",
+      "done": true
+     },
+     {
+      "text": "Wait for Elena's pricing ask",
+      "done": true
+     },
+     {
+      "text": "Loop in Finn and Mara, reply to Elena",
+      "done": true
+     },
+     {
+      "text": "Get the discount approved",
+      "done": true
+     },
+     {
+      "text": "Quote Elena the approved price",
+      "done": false
+     },
+     {
+      "text": "Put the amount on the CRM row",
+      "done": false
+     },
+     {
+      "text": "Tell Finn and Mara the final figure",
+      "done": false
+     },
+     {
+      "text": "Answer Elena's follow-up",
+      "done": false
+     },
+     {
+      "text": "Watch for anything new",
+      "done": false
+     }
+    ]
+   },
+   {
+    "t": 551,
+    "now": 5,
+    "tasks": [
+     {
+      "text": "Check the inbox, the deal and the pricing policy",
+      "done": true
+     },
+     {
+      "text": "Wait for Elena's pricing ask",
+      "done": true
+     },
+     {
+      "text": "Loop in Finn and Mara, reply to Elena",
+      "done": true
+     },
+     {
+      "text": "Get the discount approved",
+      "done": true
+     },
+     {
+      "text": "Quote Elena the approved price",
+      "done": true
+     },
+     {
+      "text": "Put the amount on the CRM row",
+      "done": false
+     },
+     {
+      "text": "Tell Finn and Mara the final figure",
+      "done": false
+     },
+     {
+      "text": "Answer Elena's follow-up",
+      "done": false
+     },
+     {
+      "text": "Watch for anything new",
+      "done": false
+     }
+    ]
+   },
+   {
+    "t": 553,
+    "now": 6,
+    "tasks": [
+     {
+      "text": "Check the inbox, the deal and the pricing policy",
+      "done": true
+     },
+     {
+      "text": "Wait for Elena's pricing ask",
+      "done": true
+     },
+     {
+      "text": "Loop in Finn and Mara, reply to Elena",
+      "done": true
+     },
+     {
+      "text": "Get the discount approved",
+      "done": true
+     },
+     {
+      "text": "Quote Elena the approved price",
+      "done": true
+     },
+     {
+      "text": "Put the amount on the CRM row",
+      "done": true
+     },
+     {
+      "text": "Tell Finn and Mara the final figure",
+      "done": false
+     },
+     {
+      "text": "Answer Elena's follow-up",
+      "done": false
+     },
+     {
+      "text": "Watch for anything new",
+      "done": false
+     }
+    ]
+   },
+   {
+    "t": 557,
+    "now": 7,
+    "tasks": [
+     {
+      "text": "Check the inbox, the deal and the pricing policy",
+      "done": true
+     },
+     {
+      "text": "Wait for Elena's pricing ask",
+      "done": true
+     },
+     {
+      "text": "Loop in Finn and Mara, reply to Elena",
+      "done": true
+     },
+     {
+      "text": "Get the discount approved",
+      "done": true
+     },
+     {
+      "text": "Quote Elena the approved price",
+      "done": true
+     },
+     {
+      "text": "Put the amount on the CRM row",
+      "done": true
+     },
+     {
+      "text": "Tell Finn and Mara the final figure",
+      "done": true
+     },
+     {
+      "text": "Answer Elena's follow-up",
+      "done": false
+     },
+     {
+      "text": "Watch for anything new",
+      "done": false
+     }
+    ]
+   },
+   {
+    "t": 595,
+    "now": 8,
+    "tasks": [
+     {
+      "text": "Check the inbox, the deal and the pricing policy",
+      "done": true
+     },
+     {
+      "text": "Wait for Elena's pricing ask",
+      "done": true
+     },
+     {
+      "text": "Loop in Finn and Mara, reply to Elena",
+      "done": true
+     },
+     {
+      "text": "Get the discount approved",
+      "done": true
+     },
+     {
+      "text": "Quote Elena the approved price",
+      "done": true
+     },
+     {
+      "text": "Put the amount on the CRM row",
+      "done": true
+     },
+     {
+      "text": "Tell Finn and Mara the final figure",
+      "done": true
+     },
+     {
+      "text": "Answer Elena's follow-up",
+      "done": true
+     },
+     {
+      "text": "Watch for anything new",
+      "done": false
+     }
+    ]
+   }
+  ]
+ }
 }
