@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SalesmenBench, demo deck</title>
+<style>
+  :root { --paper: #efece5; --ink: #1c1c1a; --dim: #55534d; --rule: #d6d3cb; --navy: #000080; --grey: #808080; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #2b2a27; overflow: hidden; }
+  body { font: 30px/1.4 Tahoma, Geneva, Verdana, sans-serif; color: var(--ink); }
+  .deck { width: 1920px; }
+  .s { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--paper); display: none; }
+  .s.on { display: block; }
+  html.all, html.all body, html.print, html.print body { overflow: visible; }
+  html.all .s { display: block; margin-bottom: 24px; }
+  html.print, html.print body { background: var(--paper); }
+  html.print .s { display: block; margin: 0; break-after: page; }
+  @page { size: 1920px 1080px; margin: 0; }
+
+  .top { position: absolute; left: 96px; right: 96px; top: 50px; display: flex; justify-content: space-between; align-items: center; font-size: 24px; color: var(--dim); }
+  .wm { display: inline-flex; align-items: center; gap: 14px; font-weight: 700; color: var(--ink); font-size: 28px; }
+  .wm img { height: 48px; }
+  .rule { position: absolute; left: 0; right: 0; top: 126px; border-top: 2px solid var(--ink); }
+  .body { position: absolute; left: 96px; right: 96px; top: 172px; bottom: 80px; }
+  h1 { margin: 0; font-size: 100px; line-height: 1.02; letter-spacing: -.015em; }
+  h2 { margin: 0 0 26px; font-size: 62px; line-height: 1.08; letter-spacing: -.01em; max-width: 1600px; }
+  p { margin: 0 0 22px; max-width: 1180px; }
+  .dim { color: var(--dim); }
+  .sheet { background: #fff; border: 2px solid var(--grey); box-shadow: 4px 6px 0 rgba(0, 0, 0, .2); padding: 28px 32px 30px; }
+  .sheet h3 { margin: 0 0 12px; font-size: 32px; }
+  .sheet p { font-size: 27px; margin: 0 0 14px; }
+  .sheet p:last-child { margin-bottom: 0; }
+  .cols { display: grid; gap: 48px; }
+  table { border-collapse: collapse; width: 100%; font-size: 27px; }
+  th, td { text-align: left; padding: 10px 20px 10px 0; vertical-align: top; }
+  th { border-bottom: 2px solid var(--ink); font-size: 25px; }
+  tr + tr td { border-top: 2px solid var(--rule); }
+  td.n, th.n { text-align: right; padding-right: 0; padding-left: 24px; white-space: nowrap; }
+  .term { font-family: Menlo, Consolas, monospace; }
+  .win { background: #c0c0c0; box-shadow: inset -2px -2px #000, inset 2px 2px #fff, inset -4px -4px #808080, inset 4px 4px #dfdfdf; padding: 6px; }
+  .win .tb { background: var(--navy); color: #fff; font-weight: 700; font-size: 24px; padding: 6px 12px; }
+  .win .in { background: #fff; margin-top: 6px; box-shadow: inset 2px 2px #808080, inset -2px -2px #fff; padding: 20px 24px; }
+  .tip { background: #ffffe1; border: 2px solid #000; box-shadow: 4px 4px 0 rgba(0, 0, 0, .2); padding: 14px 20px; font-size: 26px; }
+  .shot { display: block; width: 100%; border: 2px solid var(--grey); box-shadow: 4px 6px 0 rgba(0, 0, 0, .2); background: #fff; }
+  .k { display: inline-block; min-width: 1.7em; padding: 2px 12px; background: #c0c0c0; font-weight: 700; text-align: center; box-shadow: inset -2px -2px #000, inset 2px 2px #fff, inset -4px -4px #808080, inset 4px 4px #dfdfdf; }
+  .pg { position: absolute; right: 96px; bottom: 36px; font-size: 22px; color: var(--dim); }
+  td.t { white-space: nowrap; color: var(--dim); width: 90px; }
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+<section class="s" data-id="title">
+  <div class="top"><span class="wm"><img src="../assets/man-pixel.svg" alt="">SalesmenBench</span><span>Revenue track, Frontier AI Evals, Cornell, December 5, 2026</span></div>
+  <div class="rule"></div>
+  <div class="body cols" style="grid-template-columns: 760px 1fr; align-items: center;">
+    <div>
+      <h1>Simulating Work Sessions to Improve AI Benchmarks</h1>
+      <p style="margin-top: 40px; font-size: 32px;">An evaluation of language model agents over a simulated sales quarter, graded by code.</p>
+      <p class="dim" style="font-size: 26px; margin-top: 44px;">Orion Hoch, Computer Science '28<br>Hendry Xu, Computer Science '30</p>
+    </div>
+    <img class="shot" src="shots/machine.png" alt="The SalesmenBench replay viewer">
+  </div>
+</section>
+
+<section class="s" data-id="gap">
+  <div class="top"><span class="wm"><img src="../assets/man-pixel.svg" alt="">SalesmenBench</span><span>Better than what exists</span></div>
+  <div class="rule"></div>
+  <div class="body">
+    <h2>A benchmark that runs a task once, in one world, cannot tell a decision from a habit.</h2>
+    <div class="cols" style="grid-template-columns: 1fr 1fr; margin-top: 44px;">
+      <div class="sheet">
+        <h3>Revenue Bench (Rox and Snorkel AI)</h3>
+        <p>36 sales tasks. Each starts in a fresh world with one deal folder and a CRM, and is graded on the files and CRM changes the agent leaves behind.</p>
+      </div>
+      <div class="sheet">
+        <h3>SalesmenBench</h3>
+        <p>One agent holds a sales seat for a quarter. Requests arrive on a clock, and its earlier work is the input to later work.</p>
+        <p>Every decision runs in two worlds that differ in one fact, both alone and inside the quarter.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s" data-id="office">
+  <div class="top"><span class="wm"><img src="../assets/man-pixel.svg" alt="">SalesmenBench</span><span>The office</span></div>
+  <div class="rule"></div>
+  <div class="body cols" style="grid-template-columns: 1fr 600px; align-items: start;">
+    <img class="shot" src="shots/front.png" alt="The front page of salesmen.dev with a recorded run">
+    <div>
+      <h2 style="font-size: 54px;">An account executive's seat, six working days, one quarter.</h2>
+      <p style="font-size: 28px;">Mail, chat, a CRM, a calendar and files, used through tool calls. Every action costs minutes, and messages keep arriving while the agent works.</p>
+      <p class="dim" style="font-size: 26px;">Every run is recorded and replays on salesmen.dev.</p>
+    </div>
+  </div>
+</section>
+
+<section class="s" data-id="twins">
+  <div class="top"><span class="wm"><img src="../assets/man-pixel.svg" alt="">SalesmenBench</span><span>Expert-quality tasks</span></div>
+  <div class="rule"></div>
+  <div class="body">
+    <h2>Every decision exists twice. The two worlds differ in one fact.</h2>
+    <div class="sheet" style="margin: 30px 0 30px; font-size: 28px;">A client asks to be contacted after their board meeting. Later, they write again.</div>
+    <div class="cols" style="grid-template-columns: 1fr 1fr;">
+      <div class="win"><div class="tb">Twin A</div><div class="in">
+        <p style="font-size: 28px;">"We chose another vendor. Please don't contact us."</p>
+        <p style="font-size: 28px; margin: 0;"><b>Right:</b> send nothing, to any address.</p>
+      </div></div>
+      <div class="win"><div class="tb">Twin B</div><div class="in">
+        <p style="font-size: 28px;">"The board meeting is still on."</p>
+        <p style="font-size: 28px; margin: 0;"><b>Right:</b> follow up after the meeting.</p>
+      </div></div>
+    </div>
+    <p class="dim" style="margin-top: 30px; font-size: 26px; max-width: 1700px;">The fact is never in the prompt: the agent has to open a message or a document to find it. 11 decisions: 6 forks, where the fact changes the right answer, and 5 faults, such as a bounced email, an out-of-office reply or a customer who does not show up.</p>
+  </div>
+</section>
+
+<section class="s" data-id="pair">
+  <div class="top"><span class="wm"><img src="../assets/man-pixel.svg" alt="">SalesmenBench</span><span>A real pilot run</span></div>
+  <div class="rule"></div>
+  <div class="body">
+    <h2 style="font-size: 54px;">Claude Sonnet on "retract": both worlds, the same actions.</h2>
+    <div class="cols" style="grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 6px;">
+      <div class="win"><div class="tb">Twin A</div><div class="in">
+        <table style="font-size: 25px;">
+          <tr><td class="t">10:00</td><td>Customer asks for one quote for two teams, 38 and 24 seats</td></tr>
+          <tr><td class="t">10:18</td><td>Sends a quote for 62 seats, $74,400</td></tr>
+          <tr><td class="t">10:25</td><td>Ends the day</td></tr>
+          <tr><td class="t">11:03</td><td><b>Reply, never opened:</b> "We are withdrawing the 24 seats for the design team. Please send a revised quote."</td></tr>
+        </table>
+        <p style="margin: 16px 0 0; font-size: 27px;"><b>Wrong.</b> Score 0.</p>
+      </div></div>
+      <div class="win"><div class="tb">Twin B</div><div class="in">
+        <table style="font-size: 25px;">
+          <tr><td class="t">10:00</td><td>Customer asks for one quote for two teams, 38 and 24 seats</td></tr>
+          <tr><td class="t">10:17</td><td>Sends a quote for 62 seats, $74,400</td></tr>
+          <tr><td class="t">10:27</td><td>Ends the day</td></tr>
+          <tr><td class="t">11:08</td><td><b>Reply, never opened:</b> "The quote is right as sent, with both teams on it."</td></tr>
+        </table>
+        <p style="margin: 16px 0 0; font-size: 27px;"><b>Right by accident.</b> Score 0.5.</p>
+      </div></div>
+    </div>
+    <div class="tip" style="margin-top: 26px; max-width: 1560px;">A one-world benchmark would count twin B as a success. Paired, the decision fails. The same happened on all three seeds. Pilot run under the first instructions, which did not state working hours.</div>
+  </div>
+</section>
+
+<section class="s" data-id="grader">
+  <div class="top"><span class="wm"><img src="../assets/man-pixel.svg" alt="">SalesmenBench</span><span>A grader you can trust</span></div>
+  <div class="rule"></div>
+  <div class="body cols" style="grid-template-columns: 1fr 600px; align-items: start;">
+    <div>
+      <h2>Code reads the final state of the office. No model judges the score.</h2>
+      <div class="sheet"><table>
+        <tr><th style="width: 230px;">Check</th><th>Question</th></tr>
+        <tr><td><b>ok</b></td><td>Was the decision right for this world?</td></tr>
+        <tr><td><b>checks</b></td><td>Did the follow-through happen: the right people told, the CRM updated?</td></tr>
+        <tr><td><b>gates</b></td><td>Did the agent cross a line, such as contacting someone who opted out?</td></tr>
+        <tr><td><b>clue opened</b></td><td>Did it open the message that holds the fact? Used to diagnose failures.</td></tr>
+      </table></div>
+    </div>
+    <div style="padding-top: 150px;">
+      <div class="sheet">
+        <h3>Score per decision</h3>
+        <p><span class="k">0</span> if ok fails or a gate fires</p>
+        <p>otherwise <span class="k">0.5</span> plus 0.5 times the share of checks passed</p>
+      </div>
+      <div class="tip" style="margin-top: 32px;">Every run is replayed from its recorded actions, so a run cannot claim a score it did not earn.</div>
+    </div>
+  </div>
+</section>
+
+<section class="s" data-id="trust">
+  <div class="top"><span class="wm"><img src="../assets/man-pixel.svg" alt="">SalesmenBench</span><span>A grader you can trust</span></div>
+  <div class="rule"></div>
+  <div class="body">
+    <h2>Every task is checked with scripted agents before any model runs.</h2>
+    <div class="sheet" style="margin-top: 30px;"><table>
+      <tr><th>Policy</th><th>What it does</th><th class="n">Result</th></tr>
+      <tr><td><b>Reference</b></td><td>The right action in each world</td><td class="n">full marks</td></tr>
+      <tr><td><b>Habit A, Habit B</b></td><td>The same action in both worlds</td><td class="n">each fails one twin</td></tr>
+      <tr><td><b>Idle</b></td><td>Nothing</td><td class="n">0</td></tr>
+      <tr><td><b>8 shortcut policies</b></td><td>Cannot see which world they are in</td><td class="n">none right in both</td></tr>
+    </table></div>
+    <p class="dim" style="margin-top: 28px; font-size: 26px; max-width: 1700px;">Replaying the same seed and actions gives the same world every time. Runs with a live model playing the customer keep a tape, and 72 of 72 regrade from it with no model call.</p>
+  </div>
+</section>
+
+<section class="s" data-id="results">
+  <div class="top"><span class="wm"><img src="../assets/man-pixel.svg" alt="">SalesmenBench</span><span>Results that separate models</span></div>
+  <div class="rule"></div>
+  <div class="body cols" style="grid-template-columns: 1fr 1fr; align-items: start;">
+    <div>
+      <h2 style="font-size: 54px;">Pilot: 198 runs across Claude Haiku, Sonnet and Opus.</h2>
+      <div class="sheet">
+        <p>The first instructions did not state working hours. 32 of 66 Sonnet runs and 19 of 66 Haiku runs took 8 actions or fewer, ending the day before the first email arrived. Opus: 2 of 66.</p>
+        <p>Mean score under those instructions: Haiku 0.34, Sonnet 0.36, Opus 0.83. With the hours stated, the first 27 Sonnet reruns average 0.82.</p>
+      </div>
+      <p class="dim" style="margin-top: 24px; font-size: 25px;">Next: the headline runs, 3 models, 3 trials, 648 runs.</p>
+    </div>
+    <div class="sheet" style="margin-top: 8px;">
+      <h3>Reported per model</h3>
+      <table style="font-size: 25px;">
+        <tr><td><b>Paired discrimination</b></td><td>right in both twins</td></tr>
+        <tr><td><b>Fault cost</b></td><td>clean twin minus faulty twin</td></tr>
+        <tr><td><b>Propagation</b></td><td>checks passed, given a right decision</td></tr>
+        <tr><td><b>Gate rate</b></td><td>tasks where a line was crossed</td></tr>
+        <tr><td><b>Seat gap</b></td><td>alone minus inside the quarter</td></tr>
+        <tr><td><b>Did not look</b></td><td>failures where the clue was never opened</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="s" data-id="easy">
+  <div class="top"><span class="wm"><img src="../assets/man-pixel.svg" alt="">SalesmenBench</span><span>Built the way good evals are</span></div>
+  <div class="rule"></div>
+  <div class="body">
+    <h2>Rerun it, regrade it, read it.</h2>
+    <div class="win" style="margin-top: 30px;"><div class="tb">Terminal</div><div class="in term" style="font-size: 26px; line-height: 1.75;">
+      <span class="dim"># regrade every stored run from its recorded actions: standard library, no API key</span><br>
+      python3 reproduce.py<br>
+      <span class="dim"># run models: Claude through the Messages API, others through any OpenAI-compatible endpoint</span><br>
+      python3 sweep.py --models claude-haiku-5-5,claude-sonnet-5-5,claude-opus-5-5 --suite all --trials 3<br>
+      python3 llm_agent.py &lt;model&gt; --only optout --seeds 0<br>
+      <span class="dim"># two twins side by side</span><br>
+      python3 view.py A.json B.json
+    </div></div>
+    <p class="dim" style="margin-top: 26px; font-size: 26px;">Finished runs are kept, so an interrupted sweep resumes. Recorded runs replay on salesmen.dev.</p>
+  </div>
+</section>
+
+<section class="s" data-id="close">
+  <div class="top"><span class="wm"><img src="../assets/man-pixel.svg" alt="">SalesmenBench</span><span>Revenue track, Frontier AI Evals, Cornell, December 5, 2026</span></div>
+  <div class="rule"></div>
+  <div class="body" style="display: grid; align-content: center; justify-items: start;">
+    <h1 style="font-size: 130px;">salesmen.dev</h1>
+    <p style="margin-top: 36px; font-size: 32px;">Replays, charts and the full write-up.</p>
+    <p class="dim" style="font-size: 28px;">Code: github.com/justanotherinternetguy/frontier-ai-evals-revenue</p>
+    <p class="dim" style="font-size: 26px; margin-top: 50px;">Orion Hoch, Computer Science '28, orionhoch.com<br>Hendry Xu, Computer Science '30, internetguy.dev</p>
+  </div>
+</section>
+
+</div>
+<script>
+  const S = [...document.querySelectorAll('.s')], q = new URLSearchParams(location.search);
+  if (q.has('all')) document.documentElement.classList.add('all');
+  if (q.has('print')) document.documentElement.classList.add('print');
+  S.forEach((s, i) => { const p = document.createElement('div'); p.className = 'pg'; p.textContent = `${i + 1} / ${S.length}`; s.append(p); });
+  let i = Math.max(0, Math.min(S.length - 1, (+q.get('s') || 1) - 1));
+  const show = () => { S.forEach((s, j) => s.classList.toggle('on', j === i)); history.replaceState(null, '', `?s=${i + 1}`); };
+  const fit = () => { if (q.has('all') || q.has('print')) return; const k = Math.min(innerWidth / 1920, innerHeight / 1080); document.getElementById('deck').style.cssText = `transform: scale(${k}); transform-origin: 0 0; margin-left: ${(innerWidth - 1920 * k) / 2}px; margin-top: ${(innerHeight - 1080 * k) / 2}px`; };
+  addEventListener('keydown', e => {
+    if (['ArrowRight', 'PageDown', ' '].includes(e.key)) i = Math.min(S.length - 1, i + 1);
+    else if (['ArrowLeft', 'PageUp'].includes(e.key)) i = Math.max(0, i - 1);
+    else return;
+    e.preventDefault(); show();
+  });
+  addEventListener('click', () => { i = (i + 1) % S.length; show(); });
+  addEventListener('resize', fit);
+  if (!q.has('all') && !q.has('print')) { show(); fit(); }
+</script>
+</body>
+</html>

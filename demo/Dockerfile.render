@@ -1,0 +1,6 @@
+FROM mcr.microsoft.com/playwright:v1.49.0-noble
+RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg fontconfig && rm -rf /var/lib/apt/lists/*
+COPY fonts/ /usr/share/fonts/truetype/mac/
+RUN fc-cache -f
+WORKDIR /opt/cap
+RUN npm init -y >/dev/null && npm i playwright@1.49.0 >/dev/null

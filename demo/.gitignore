@@ -1,0 +1,7 @@
+private/
+clips/
+slides/
+voice/
+*.mp4
+*.webm
+*.wav
