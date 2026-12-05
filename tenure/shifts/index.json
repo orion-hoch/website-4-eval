@@ -22,7 +22,13 @@
   "name": "sonnet_approval",
   "model": "sonnet",
   "task": "approval, twin B, seed 1",
-  "score": 0.0,
+  "score": 0.0
+ },
+ {
+  "name": "kimi_approval",
+  "model": "kimi",
+  "task": "approval, twin B, seed 1",
+  "score": 100.0,
   "front": true
  }
 ]

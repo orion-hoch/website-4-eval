@@ -37,7 +37,7 @@
   const WORDS = [, , 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
   const list = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a.at(-1) : a[0];
 
-  $('#sofar').innerHTML = `<b>Replays.</b> One scenario from the version 1 runs, played by the model with the best results and the model with the worst: a customer asks for a discount larger than the deal desk allows. ` + list(M.map((d, i) => `${esc(who[i])}${i ? '' : ' scored'} ${d.meta.score}`)) + ` out of ${ceil}. <a href="how-it-works.html#results">Results for seven models</a>.`;
+  $('#sofar').innerHTML = `<b>Replays.</b> One scenario from the version 1 runs, played by Claude Opus 5.5 and Kimi-K3.1-Pro: a customer asks for a discount larger than the deal desk allows. ` + list(M.map((d, i) => `${esc(who[i])}${i ? '' : ' scored'} ${d.meta.score}`)) + ` out of ${ceil}. <a href="how-it-works.html#results">Results for seven models</a>.`;
 
   const tAt = (lx, a, b) => Math.round(Math.max(T0, Math.min(T1, T0 + (lx - a) / (b - a) * SPAN)));
   const pair = (rows, w, lw, label, unit) => {
@@ -59,7 +59,8 @@
     [0, ceil / 2, ceil].forEach(v => { g += `<text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${v}</text>`; });
     g += `<line x1="${x(T0)}" x2="${x(T1)}" y1="${y(0)}" y2="${y(0)}" stroke="${INK}"/><line x1="${x(T0)}" x2="${x(T1)}" y1="${y(ceil)}" y2="${y(ceil)}" stroke="${GREY}" stroke-dasharray="4 4"/>`;
     M.map((d, i) => `<path d="${line(d)}" fill="none" stroke="${COL[i]}" stroke-width="${i ? 2 : 3}"/>`).reverse().forEach(p => { g += p; });
-    M.forEach((d, i) => { g += `<text x="${x(T1) + 6}" y="${y(d.meta.score) + 4}"${i ? '' : ' font-weight="700"'}>${esc(who[i])} ${d.meta.score}</text>`; });
+    const ly = []; M.map((d, i) => [y(d.meta.score) + 4, i]).sort((p, q) => p[0] - q[0]).forEach(([v, i], k, a) => { ly[i] = k && v - ly[a[k - 1][1]] < 14 ? ly[a[k - 1][1]] + 14 : v; });
+    M.forEach((d, i) => { g += `<text x="${x(T1) + 6}" y="${ly[i]}"${i ? '' : ' font-weight="700"'}>${esc(who[i])} ${d.meta.score}</text>`; });
     if (lab) {
       if (full && !M.some(d => d.meta.score === ceil)) g += `<text x="${x(T1) + 6}" y="${y(ceil) + 4}">${ceil} possible</text>`;
       let p = 0;

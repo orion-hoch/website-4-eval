@@ -236,3 +236,5 @@ The owner asked for replays of the best and the worst model. Opus 5.5 is best an
 - Shift files come from `experiments/embodied-eval/viewer/export_v1.py` in the main checkout, which replays the result file through the team's office and stops unless the digest and score match. The points line is the grade recomputed after every action, out of 100.
 - `tenure/shifts/index.json` lists all four shifts; the front page shows those marked `front`. The old Sonnet and Haiku day stays in the viewer's menu and is linked from `version-1.html`.
 - The front page fetches the index with `cache: 'no-cache'`: a stale index from before this change left the page empty.
+
+- The owner then replaced Sonnet with Kimi-K3.1-Pro on the front page. Kimi also scores 100 on this scenario, so the page shows two right runs and the line no longer says best and worst. Sonnet's shift stays in the viewer's menu.
