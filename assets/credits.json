@@ -44,5 +44,12 @@
   "license": "CC BY 3.0 de",
   "source": "https://commons.wikimedia.org/wiki/File:DDR_Ampelm%C3%A4nnchen_-_gr%C3%BCn.JPG",
   "note": "the lit lens cut as a circle from the one-bit copy xerox-black.png, edges re-thresholded at twice the size"
+ },
+ "man-pixel.svg": {
+  "title": "File:DDR Ampelmännchen - grün.JPG",
+  "author": "High Contrast",
+  "license": "CC BY 3.0 de",
+  "source": "https://commons.wikimedia.org/wiki/File:DDR_Ampelm%C3%A4nnchen_-_gr%C3%BCn.JPG",
+  "note": "the walking man's silhouette (xerox-man.png, traced from the photo) reduced to a 31 by 36 one-bit pixel icon"
  }
 }

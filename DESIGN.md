@@ -72,7 +72,7 @@ Everything above this line describes the green and black signal look. The owner 
 - The primary thing on the site is the work sandbox: the replay of a model working a simulated office day (the Tenure viewer). It is meant as a core way for people to understand a model doing tasks.
 - The creative direction comes from that viewer. Its own rules are in `experiments/embodied-eval/viewer/DESIGN.md` in the main checkout: a grey bevel office PC, dark monitor case, teal desktop, navy title bars, Tahoma, a canary sticky note in Gochi Hand, a small face box.
 - The site still needs style and substance of its own.
-- The walking man stays as the logo. He switches to the new look: `assets/man-pixel.svg`, the real silhouette reduced to a 19 by 22 one-bit pixel icon.
+- The walking man stays as the logo. He switches to the new look: `assets/man-pixel.svg`, the real silhouette reduced to a one-bit pixel icon (19 by 22 in round 5, 31 by 36 from round 6).
 - Dropped with the old look: the green field, the black sheets, Jost capitals, the photocopy disc as hero.
 
 What carries over as rules: minimal, plain charts, no themed props. A desktop part is allowed only when it shows something real from the run.
@@ -82,6 +82,29 @@ Facts the site can now use:
 - The sticky note for sonnet is written by hand from the trace, not by the model. Anything that calls it the model's own list is wrong until recordings hold one.
 - `tenure/` here is a copy of the viewer taken on 2026-12-05. The source is still being changed in the main checkout.
 
-## Round 5 (open)
+## Round 5: picked and turned down (owner)
 
-Five ways to put the site around the machine, each with the real viewer running: 5a the site lives inside the machine, 5b the annotated machine, 5c two desks, 5d the machine and the day chart, 5e sticky notes. No pick yet.
+Five ways to put the site around the machine, each with the real viewer running: 5a the site lives inside the machine, 5b the annotated machine, 5c two desks, 5d the machine and the day chart, 5e sticky notes.
+
+- Kept: the disjointed layout of 5b. Separate pieces placed around the machine, each tied to the part it explains.
+- Kept: the charts of 5d, and more of them. The page should carry more charts and stats than 5d did.
+- Turned down: handwriting anywhere except on sticky notes.
+- The name is SalesmanBench.
+- The logo is the walking man at a higher resolution and slightly bigger than in round 5.
+
+Rules from that:
+- Gochi Hand appears only on a yellow sticky note. Callouts, captions, labels and numbers are Tahoma.
+- The page is a set of loose pieces around the machine, not a column or a grid of equal cards.
+- Every chart and stat is computed from the recorded shifts. With two shifts there are two series.
+- The wordmark reads SalesmanBench. The viewer still calls itself Tenure inside the machine (my note: not yet decided whether that changes).
+- The logo is `assets/man-pixel.svg` at 31 by 36 pixels, shown at 54px high in round 6 (the size is my choice).
+
+## Round 6 (open)
+
+Three riffs on 5b's layout with 5d's charts, all in `sketches/6.html`. Each has the live replay, seven charts (minutes in each app, tool calls, where the day went, the day minute by minute, points earned through the day, points so far, unread messages) and two tables (what earned points, by the numbers). One sticky note says the on-screen note is hand-written from the recording.
+
+- 6a: charts in grey bevel windows around a centred machine.
+- 6b: charts as bare ink on the paper, machine flush right, text column on the left.
+- 6c: charts on white printed sheets pinned around a smaller machine.
+
+No pick yet. My pick is 6b: the machine is the only bevelled thing on the page, so it stays the subject.

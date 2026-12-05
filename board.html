@@ -1,6 +1,6 @@
 <!doctype html>
 <meta charset="utf-8">
-<title>TravelingSalesmanBench · directions</title>
+<title>SalesmanBench directions</title>
 <style>
   body { margin: 0; padding: 36px 44px 80px; background: #111113; color: #e9e6df; font: 15px/1.45 'Helvetica Neue', Helvetica, sans-serif; }
   h1 { font-size: 22px; margin: 0 0 4px; }
@@ -16,6 +16,11 @@
 <div id="g"></div>
 <script>
   const ROUNDS = [
+    ['Round 6: loose pieces around the machine, with more charts', 'From your notes on round 5: the layout of 5b, the charts of 5d and more of them, the name SalesmanBench, a bigger sharper walking man, handwriting only on the sticky note. All three hold the same live replay, seven charts and two tables, every number from the two recorded shifts. What changes is what the charts are made of and where the machine sits. Open one and scroll.', '6b', [
+      ['6a', 'sketches/6.html?v=a', 'Windows', 'The machine in the middle. Each chart is a grey window like the ones on its desktop, with a line to the part it explains.', 'The whole page speaks the machine\'s language. A lot of grey bevel, and the windows compete with the machine.'],
+      ['6b', 'sketches/6.html?v=b', 'Bare ink', 'The machine flush right, a text column on the left, charts drawn straight on the paper under a rule.', 'The machine is the only bevelled thing, so it stays the subject. The plainest of the three.'],
+      ['6c', 'sketches/6.html?v=c', 'Pinned sheets', 'A smaller machine with white printed sheets pinned around it at loose positions.', 'The most disjointed. The machine is smallest here, so the replay is harder to read.'],
+    ]],
     ['Round 5: the site built on the work sandbox', 'New direction. The replay in each one is the real viewer running a recorded shift, and the scores are real (sonnet 77.6, haiku 36, out of 112). The walking man is redrawn as a pixel icon. What changes is how the site sits around the machine.', '5d', [
       ['5a', 'sketches/5.html?v=a', 'The site lives inside the machine', 'The monitor fills the window. Leaderboard and method are windows on its desktop, opened from the Tenure menu. The name is the badge on the bezel.', 'The most committed. Everything has to be a window, which is fiddly on a phone.'],
       ['5b', 'sketches/5.html?v=b', 'The annotated machine', 'One monitor on a plain page, with handwritten notes pointing at each part and saying how to read it.', 'Teaches a first-time visitor to read a shift. The handwriting carries a lot, so it leans cute.'],
@@ -46,7 +51,7 @@
       ['2e', 'sketches/2e.html', 'Green block', 'Flat green field with the walker in black beside a plain list.', ''],
     ]],
   ];
-  g.innerHTML = ROUNDS.map(([title, lead, fav, S]) => `<h1>${title}</h1><p class="lead">${lead}</p><div class="grid">` + S.map(([id, src, name, what, trade]) => `<div><a class="frame" href="${src}" target="_blank"><iframe src="${src}"></iframe></a><h2>${id} · ${name}${id === fav ? '<mark>my pick</mark>' : ''}</h2><p>${what}</p><p class="t">${trade}</p></div>`).join('') + '</div>').join('');
+  g.innerHTML = ROUNDS.map(([title, lead, fav, S]) => `<h1>${title}</h1><p class="lead">${lead}</p><div class="grid">` + S.map(([id, src, name, what, trade]) => `<div><a class="frame" href="${src}" target="_blank"><iframe src="${src}"></iframe></a><h2>${id} ${name}${id === fav ? '<mark>my pick</mark>' : ''}</h2><p>${what}</p><p class="t">${trade}</p></div>`).join('') + '</div>').join('');
   const k = () => document.querySelectorAll('.frame').forEach(f => f.style.setProperty('--k', f.clientWidth / 1440));
   k(); addEventListener('resize', k);
 </script>

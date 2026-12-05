@@ -1,0 +1,189 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>6 · annotated machine with charts</title>
+<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&display=swap" rel="stylesheet">
+<style>
+  html { background: #efece5; }
+  body { margin: 0; width: 1440px; background: #efece5; color: #1c1c1a; font: 13px/1.4 Tahoma, Geneva, Verdana, sans-serif; }
+  #c { position: relative; width: 1440px; }
+  #c > * { position: absolute; }
+  iframe { border: 0; background: #efece5; }
+  .win { background: #c0c0c0; padding: 3px; box-shadow: inset -1px -1px #000, inset 1px 1px #dfdfdf, inset -2px -2px #808080, inset 2px 2px #fff; }
+  .tb { background: #000080; color: #fff; font-weight: 700; padding: 3px 6px; }
+  .win .pad { padding: 8px; }
+  .win .in { background: #fff; padding: 8px; box-shadow: inset 1px 1px #808080, inset -1px -1px #fff, inset 2px 2px #000, inset -2px -2px #dfdfdf; }
+  .win .cap { margin: 0 0 8px; }
+  .sheet { background: #fff; border: 1px solid #808080; box-shadow: 2px 3px 0 rgba(0, 0, 0, .2); padding: 12px 14px 14px; }
+  h1 { margin: 0; font-size: 46px; line-height: 1.05; font-weight: 700; letter-spacing: -.01em; }
+  h3 { margin: 0 0 6px; font-size: 13px; font-weight: 700; }
+  .ink h3 { padding-bottom: 5px; border-bottom: 2px solid #1c1c1a; }
+  p { margin: 0; }
+  .cap { margin: 0 0 8px; color: #45443f; }
+  .lede { font-size: 16px; line-height: 1.45; }
+  .lede + .lede { margin-top: 10px; }
+  .wm { display: flex; align-items: center; gap: 12px; font-size: 22px; font-weight: 700; }
+  .wm img { height: 54px; }
+  .note { background: #fff27a; color: #2b2b2b; font: 23px/1.14 'Gochi Hand', cursive; padding: 20px 16px 20px; box-shadow: 2px 3px 0 rgba(0, 0, 0, .2); }
+  .note::before { content: ''; position: absolute; left: 50%; top: -11px; width: 84px; height: 24px; margin-left: -42px; background: rgba(255, 255, 255, .55); border: 1px solid rgba(0, 0, 0, .08); transform: rotate(-2deg); }
+  .note u { text-underline-offset: 3px; }
+  table { border-collapse: collapse; width: 100%; }
+  td, th { padding: 3px 0 3px 12px; text-align: right; white-space: nowrap; vertical-align: top; }
+  td:first-child, th:first-child { padding-left: 0; text-align: left; white-space: normal; }
+  th { font-weight: 700; border-bottom: 1px solid #1c1c1a; }
+  tr + tr td { border-top: 1px solid #d6d3cb; }
+  .no { color: #8a8983; }
+  .key { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px; font-size: 12px; }
+  .key i { display: inline-block; width: 11px; height: 11px; margin-right: 5px; vertical-align: -1px; border: 1px solid #1c1c1a; }
+  svg { display: block; }
+  svg text { font: 11px Tahoma, Geneva, sans-serif; fill: #1c1c1a; }
+</style>
+<body>
+<div id="c"></div>
+<script>
+  const id = new URLSearchParams(location.search).get('v') || 'a';
+  document.title = '6' + id;
+  if (self === top) { const z = () => { document.documentElement.style.zoom = innerWidth / 1440; }; z(); addEventListener('resize', z); }
+  const C = document.getElementById('c');
+  const fmt = t => { const h = Math.floor(t / 60), m = t % 60; return (h % 12 || 12) + ':' + String(m).padStart(2, '0') + (h < 12 ? ' AM' : ' PM'); };
+  const load = n => fetch('../tenure/shifts/' + n + '.json').then(r => r.json());
+  const NAVY = '#000080', GREY = '#808080', DITH = 'url(#dith)';
+  const DEFS = '<defs><pattern id="dith" width="2" height="2" patternUnits="userSpaceOnUse"><rect width="2" height="2" fill="#fff"/><rect width="1" height="1" fill="#a0a0a0"/><rect x="1" y="1" width="1" height="1" fill="#a0a0a0"/></pattern></defs>';
+  const APPS = [['mail', 'Mail', '#000080'], ['chat', 'Chat', '#008080'], ['crm', 'CRM', '#800000'], ['calendar', 'Calendar', '#808000'], ['files', 'Files', '#800080']];
+  const TOOLS = [['read', 'Read a message'], ['inbox', 'Check the inbox'], ['mail_send', 'Send mail'], ['crm_get', 'Look up a deal'], ['crm_update', 'Change a deal'], ['quote_create', 'Make a quote'], ['approval_request', 'Ask for approval'], ['wait', 'Wait']];
+  const key = items => '<div class="key">' + items.map(([c, l]) => `<span><i style="background:${c}"></i>${l}</span>`).join('') + '</div>';
+  const DKEY = 'repeating-conic-gradient(#a0a0a0 0 25%,#fff 0 50%) 0 0/2px 2px';
+
+  (async () => {
+    const M = await Promise.all([load('sonnet_L2'), load('haiku_L2')]);
+    const top = M[0].meta.ceiling, COL = [NAVY, GREY], who = M.map(d => d.meta.model);
+    const ST = M.map(d => {
+      const byId = Object.fromEntries(d.msgs.map(m => [m.id, m])), app = {}, tool = {};
+      const appOf = s => s.tool === 'read' ? (byId[s.args.id] || {}).app || 'mail' : s.app;
+      d.steps.forEach(s => { app[appOf(s)] = (app[appOf(s)] || 0) + s.t1 - s.t0; tool[s.tool] = (tool[s.tool] || 0) + 1; });
+      const wait = d.steps.filter(s => s.tool === 'wait').reduce((a, s) => a + s.t1 - s.t0, 0);
+      const end = d.steps.find(s => s.tool === 'end_day'), home = end ? end.t0 : 1080;
+      const reads = d.steps.filter(s => s.tool === 'read').map(s => [s.t1, s.args.id]);
+      return { d, app, tool, wait, home, work: home - 480 - wait, reads, appOf, got: new Set(reads.map(r => r[1])).size };
+    });
+    const modelKey = key(who.map((w, i) => [COL[i], w]));
+
+    const pair = (rows, w, lw) => {
+      const max = Math.max(...rows.flatMap(r => [r[1], r[2]])), bw = w - lw - 30;
+      return `<svg width="${w}" height="${rows.length * 30}">` + rows.map((r, k) => {
+        const y = k * 30;
+        return `<text x="0" y="${y + 17}">${r[0]}</text>` + [1, 2].map(j => `<rect x="${lw}" y="${y + 3 + (j - 1) * 11}" width="${Math.max(r[j] / max * bw, r[j] ? 1 : 0)}" height="9" fill="${COL[j - 1]}"/><text x="${lw + r[j] / max * bw + 4}" y="${y + 11 + (j - 1) * 11}" font-size="10">${r[j]}</text>`).join('');
+      }).join('') + '</svg>';
+    };
+    const points = (w, h, lab) => {
+      const L = 28, R = lab ? 96 : 66, T = 12, B = 22, x = t => L + (t - 480) / 600 * (w - L - R), y = p => T + (1 - p / top) * (h - T - B);
+      const line = d => { let p = 0, s = `M${x(480)},${y(0)}`; d.ledger.forEach(e => { s += `H${x(e.t)}V${y(p += e.pts)}`; }); return s + `H${x(1080)}`; };
+      let g = '';
+      for (let hr = 8; hr <= 18; hr += lab ? 1 : 2) g += `<line x1="${x(hr * 60)}" x2="${x(hr * 60)}" y1="${y(0)}" y2="${y(0) + 4}" stroke="#1c1c1a"/><text x="${x(hr * 60)}" y="${y(0) + 16}" text-anchor="middle">${hr % 12 || 12}${lab ? (hr < 12 ? ' AM' : ' PM') : ''}</text>`;
+      [0, 56, 112].forEach(v => { g += `<text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${v}</text>`; });
+      g += `<line x1="${x(480)}" x2="${x(1080)}" y1="${y(0)}" y2="${y(0)}" stroke="#1c1c1a"/><line x1="${x(480)}" x2="${x(1080)}" y1="${y(top)}" y2="${y(top)}" stroke="${GREY}" stroke-dasharray="4 4"/>`;
+      g += `<path d="${line(M[1])}" fill="none" stroke="${GREY}" stroke-width="2"/><path d="${line(M[0])}" fill="none" stroke="${NAVY}" stroke-width="3"/>`;
+      g += `<text x="${x(1080) + 6}" y="${y(M[0].meta.score) + 4}" font-weight="700">${who[0]} ${M[0].meta.score}</text><text x="${x(1080) + 6}" y="${y(M[1].meta.score) + 4}">${who[1]} ${M[1].meta.score}</text>`;
+      if (lab) {
+        g += `<text x="${x(1080) + 6}" y="${y(top) + 4}">${top} possible</text>`;
+        let p = 0;
+        M[0].ledger.forEach(e => { p += e.pts; if (e.pts >= 10) g += x(e.t) < 300 ? `<text x="${x(e.t) + 8}" y="${y(p) + 15}" style="fill:${NAVY}">+${e.pts} ${e.why}, ${fmt(e.t)}</text>` : `<text x="${x(e.t) - 6}" y="${y(p) - 6}" text-anchor="end" style="fill:${NAVY}">+${e.pts} ${e.why}, ${fmt(e.t)}</text>`; });
+      }
+      return `<svg width="${w}" height="${h}">${g}</svg>`;
+    };
+    const day = w => {
+      const lw = 50, bw = w - lw;
+      return `<svg width="${w}" height="62">${DEFS}` + ST.map((s, k) => {
+        const y = k * 32, seg = [[s.work, COL[k]], [s.wait, DITH], [1080 - s.home, '#fff']];
+        let x = lw, g = `<text x="0" y="${y + 17}">${who[k]}</text>`;
+        seg.forEach(([v, c], j) => { const sw = v / 600 * bw; g += `<rect x="${x}" y="${y + 2}" width="${sw}" height="22" fill="${c}" stroke="#1c1c1a"/><text x="${x + sw / 2}" y="${y + 17}" text-anchor="middle" style="fill:${j ? '#1c1c1a' : '#fff'}">${v}</text>`; x += sw; });
+        return g;
+      }).join('') + '</svg>' + key([[NAVY, 'working'], [DKEY, 'waiting'], ['#fff', 'gone home']]) + '<p class="cap" style="margin:8px 0 0">Minutes, out of 600.</p>';
+    };
+    const strip = w => {
+      const lw = 50, x = t => lw + (t - 480) / 600 * (w - lw - 2), col = Object.fromEntries(APPS.map(a => [a[0], a[2]]));
+      let g = DEFS;
+      ST.forEach((s, k) => {
+        const y = k * 32;
+        g += `<text x="0" y="${y + 17}">${who[k]}</text><rect x="${lw}" y="${y + 2}" width="${x(1080) - lw}" height="22" fill="#fff" stroke="#1c1c1a"/>`;
+        s.d.steps.forEach(st => { const a = s.appOf(st), c = st.tool === 'wait' ? DITH : st.tool === 'end_day' ? null : col[a] || GREY; if (c) g += `<rect x="${x(st.t0)}" y="${y + 2}" width="${Math.max(x(st.t1) - x(st.t0), .6)}" height="22" fill="${c}"/>`; });
+      });
+      for (let hr = 8; hr <= 18; hr++) g += `<text x="${x(hr * 60)}" y="80" text-anchor="${hr === 18 ? 'end' : hr === 8 ? 'start' : 'middle'}">${hr % 12 || 12} ${hr < 12 ? 'AM' : 'PM'}</text>`;
+      return `<svg width="${w}" height="84">${g}</svg>` + key(APPS.map(a => [a[2], a[1]]).concat([[DKEY, 'waiting'], ['#fff', 'gone home']]));
+    };
+    const unread = (w, h) => {
+      const L = 24, R = 8, T = 8, B = 22, x = t => L + (t - 480) / 600 * (w - L - R), ser = ST.map(s => {
+        const ev = s.d.msgs.map(m => [m.t, 1]).concat(s.reads.map(r => [r[0], -1])).sort((a, b) => a[0] - b[0]);
+        let n = 0; return ev.map(([t, dv]) => [t, n += dv]);
+      }), max = Math.max(...ser.flat().map(p => p[1])), y = v => T + (1 - v / max) * (h - T - B);
+      let g = `<line x1="${L}" x2="${x(1080)}" y1="${y(0)}" y2="${y(0)}" stroke="#1c1c1a"/>`;
+      [0, 10, 20].forEach(v => { g += `<text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${v}</text>`; });
+      for (let hr = 8; hr <= 18; hr += 2) g += `<text x="${x(hr * 60)}" y="${y(0) + 16}" text-anchor="middle">${hr % 12 || 12}</text>`;
+      ser.map((s, k) => `<path d="M${x(480)},${y(0)}${s.map(([t, v]) => `H${x(t)}V${y(v)}`).join('')}H${x(1080)}" fill="none" stroke="${COL[k]}" stroke-width="${k ? 2 : 3}"/>`).reverse().forEach(p => { g += p; });
+      return `<svg width="${w}" height="${h}">${g}</svg>` + modelKey;
+    };
+    const ledger = () => {
+      const keys = [...new Map(M.flatMap(d => d.ledger).sort((a, b) => a.t - b.t).map(e => [e.key, e.why])).entries()];
+      const cell = (d, k) => { const e = d.ledger.find(e => e.key === k); return e ? `+${e.pts} <span class="no">${fmt(e.t)}</span>` : '<span class="no">not earned</span>'; };
+      return `<table><tr><th>What earned points</th>${who.map(w => `<th>${w}</th>`).join('')}</tr>` + keys.map(([k, why]) => `<tr><td>${why}</td>${M.map(d => `<td>${cell(d, k)}</td>`).join('')}</tr>`).join('') +
+        `<tr><td><b>Total, out of ${top}</b></td>${M.map(d => `<td><b>${d.meta.score}</b></td>`).join('')}</tr></table>`;
+    };
+    const nums = () => {
+      const n = (s, t) => s.tool[t] || 0, rows = [
+        ['Score, out of ' + top, s => s.d.meta.score], ['Points not earned', s => +(top - s.d.meta.score).toFixed(1)], ['Tool calls', s => s.d.steps.length],
+        ['Minutes working', s => s.work], ['Minutes waiting', s => s.wait], ['Went home at', s => fmt(s.home)],
+        ['Messages read', s => `${s.got} of ${s.d.msgs.length}`], ['Mails sent', s => n(s, 'mail_send')], ['Quotes made', s => n(s, 'quote_create')],
+        ['Approvals asked for', s => n(s, 'approval_request')], ['Meetings attended', s => `${n(s, 'meeting_attend')} of ${s.d.cal.length}`]];
+      return `<table><tr><th>By the numbers</th>${who.map(w => `<th>${w}</th>`).join('')}</tr>` + rows.map(([l, f]) => `<tr><td>${l}</td>${ST.map(s => `<td>${f(s)}</td>`).join('')}</tr>`).join('') + '</table>';
+    };
+
+    const B = {
+      lede: { html: () => `<p class="lede">One model sits at one desk for a simulated work day: mail, chat, a CRM, a calendar, files. Every action costs minutes on the clock. Points come from coded checks on the office, with no judge model.</p><p class="lede"><b>Two shifts are recorded so far.</b> ${who[0]} scored ${M[0].meta.score} and ${who[1]} ${M[1].meta.score}, out of ${top}.</p>` },
+      apps: { t: 'Minutes in each app', cap: 'The raised tab is the app it is in.', html: w => pair(APPS.map(a => [a[1], ST[0].app[a[0]] || 0, ST[1].app[a[0]] || 0]), w, 62) + modelKey },
+      tools: { t: 'Tool calls', cap: 'The status line names each call and its cost.', html: w => pair(TOOLS.map(a => [a[1], ST[0].tool[a[0]] || 0, ST[1].tool[a[0]] || 0]), w, 108) + modelKey },
+      pts: { t: 'Points so far', cap: 'The face smiles when points land.', html: w => points(w, 150, 0) },
+      day: { t: 'Where the day went', cap: 'The clock is what runs out.', html: w => day(w) },
+      strip: { t: 'The day, minute by minute', html: w => strip(w) },
+      big: { t: 'Points earned through the day', html: w => points(w, 250, 1) },
+      unread: { t: 'Unread messages through the day', html: w => unread(w, 160) },
+      ledger: { html: () => ledger() },
+      nums: { html: () => nums() },
+    };
+    const V = {
+      a: { mat: 'win', mon: [300, 128, 840], h: 1740, at: { wm: [40, 30], h1: [300, 38, 840], lede: [30, 128, 244, 0, 'ink'], apps: [24, 450, 252, 'tabs'], note: [1170, 140, 216, 'sticky', 2], pts: [1164, 360, 252, 'face'], day: [1164, 620, 252, 'clock'], tools: [90, 860, 310, 'status'], strip: [460, 870, 900], big: [460, 1070, 900], nums: [60, 1260, 350, 0, 'ink'], ledger: [460, 1430, 540, 0, 'ink'], unread: [1040, 1430, 340] } },
+      b: { mat: 'ink', mon: [500, 215, 900], h: 1840, at: { wm: [40, 34], note: [880, 8, 216, 'sticky', 2], h1: [40, 150, 420], lede: [40, 270, 400], apps: [40, 470, 400, 'tabs'], tools: [40, 750, 400, 'statusL'], nums: [40, 1120, 400], ledger: [40, 1480, 420], unread: [500, 935, 440], day: [1000, 935, 400, 'clock'], big: [500, 1200, 900], strip: [500, 1530, 900] } },
+      c: { mat: 'sheet', mon: [400, 190, 660], h: 1550, at: { wm: [40, 30], h1: [40, 110, 356], lede: [40, 232, 320, 0, 'ink'], apps: [46, 440, 300, 'tabs'], nums: [1080, 44, 310], note: [1090, 400, 216, 'sticky', 2], pts: [1090, 630, 300, 'face'], tools: [404, 726, 310, 'status'], day: [760, 726, 280, 'clock'], ledger: [30, 740, 330], strip: [760, 950, 620], big: [40, 1190, 920], unread: [1010, 1140, 380] } },
+    }[id];
+
+    const [ml, mt, mw] = V.mon, k = mw / 800, f = document.createElement('iframe');
+    f.src = '../tenure/index.html?shift=sonnet_L2';
+    Object.assign(f.style, { left: ml + 'px', top: mt + 'px', width: mw + 'px', height: mw * .75 + 'px' });
+    C.append(f); C.style.height = V.h + 'px';
+    const scr = (x, y) => [ml + (42 + x) * k, mt + (42 + y) * k];
+    const ANCH = { tabs: scr(29, 62), status: scr(150, 444), statusL: scr(30, 444), clock: scr(688, 494), face: scr(616, 336), sticky: [ml + (20 + 690) * k, mt + (20 + 96) * k] };
+    const els = [];
+    for (const [name, [l, t, w, anchor, m2]] of Object.entries(V.at)) {
+      const e = document.createElement('div'), mat = typeof m2 === 'string' ? m2 : V.mat, b = B[name];
+      Object.assign(e.style, { left: l + 'px', top: t + 'px', width: w ? w + 'px' : '' });
+      if (name === 'wm') { e.className = 'wm'; e.innerHTML = '<img src="../assets/man-pixel.svg" alt="">SalesmanBench'; }
+      else if (name === 'h1') e.innerHTML = '<h1>Watch a model work a day.</h1>';
+      else if (name === 'note') { e.className = 'note'; e.style.transform = `rotate(${m2}deg)`; e.innerHTML = '<u>about the yellow note</u><br>on screen it is written by hand from the recording. the model\'s own list is not recorded yet'; }
+      else {
+        const inner = w - (mat === 'win' ? 38 : mat === 'sheet' ? 30 : 0), cap = b.cap ? `<p class="cap">${b.cap}</p>` : '';
+        if (mat === 'win') { e.className = 'win'; e.innerHTML = `<div class="tb">${b.t || (name === 'nums' ? 'By the numbers' : 'What earned points')}</div><div class="pad">${cap}<div class="in">${b.html(inner)}</div></div>`; }
+        else { e.className = mat; e.innerHTML = (b.t ? `<h3>${b.t}</h3>` : '') + cap + b.html(inner); }
+      }
+      C.append(e);
+      if (typeof anchor === 'string') els.push([e, ANCH[anchor]]);
+    }
+    await document.fonts.ready;
+    const lines = els.map(([e, [ax, ay]]) => {
+      const l = e.offsetLeft, t = e.offsetTop, r = l + e.offsetWidth, b = t + e.offsetHeight;
+      const sx = Math.max(l, Math.min(ax, r)), sy = Math.max(t, Math.min(ay, b));
+      return `<line x1="${sx}" y1="${sy}" x2="${ax}" y2="${ay}" stroke="#1c1c1a" stroke-width="1.5"/><rect x="${ax - 3}" y="${ay - 3}" width="6" height="6" fill="#1c1c1a"/>`;
+    }).join('');
+    const s = document.createElement('div');
+    s.style.cssText = 'left:0;top:0;pointer-events:none';
+    s.innerHTML = `<svg width="1440" height="${V.h}">${lines}</svg>`;
+    C.append(s);
+  })();
+</script>
