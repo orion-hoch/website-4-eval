@@ -5,3 +5,6 @@ voice/
 *.mp4
 *.webm
 *.wav
+record/seg/
+record/takes/
+record/build/

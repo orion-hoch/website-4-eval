@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SalesmenBench, voice-over recorder</title>
+<style>
+  :root { --paper: #efece5; --ink: #1c1c1a; --dim: #55534d; --rule: #d6d3cb; --navy: #000080; --grey: #808080; --red: #b00000; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.45 Tahoma, Geneva, Verdana, sans-serif; }
+  header { border-bottom: 2px solid var(--ink); padding: 14px 28px; display: flex; justify-content: space-between; align-items: center; }
+  header b { font-size: 18px; }
+  header span { color: var(--dim); font-size: 14px; }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 28px; padding: 22px 28px 40px; max-width: 1500px; margin: 0 auto; }
+  .win { background: #c0c0c0; box-shadow: inset -1px -1px #000, inset 1px 1px #fff, inset -2px -2px #808080, inset 2px 2px #dfdfdf; padding: 3px; }
+  .win .tb { background: var(--navy); color: #fff; font-weight: 700; font-size: 13px; padding: 3px 8px; display: flex; justify-content: space-between; }
+  .win .in { background: #000; margin-top: 3px; }
+  video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+  .head { display: flex; justify-content: space-between; align-items: baseline; font-size: 15px; }
+  .head span { color: var(--dim); }
+  .vid { margin-top: 20px; max-width: calc(42vh * 16 / 9); }
+  .line { background: #fff; border: 1px solid var(--grey); box-shadow: 3px 4px 0 rgba(0, 0, 0, .2); padding: 18px 22px; margin-top: 8px; font-size: 27px; line-height: 1.4; }
+  .next { color: var(--dim); font-size: 14px; margin-top: 10px; }
+  .next b { color: var(--ink); }
+  .bar { position: relative; height: 26px; background: #fff; border: 1px solid var(--grey); margin-top: 16px; overflow: hidden; }
+  .bar .fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--navy); }
+  .bar .fill.over { background: var(--red); }
+  .bar .mark { position: absolute; top: 0; bottom: 0; border-left: 2px dashed #000; }
+  .bar .txt { position: absolute; left: 10px; top: 3px; font-size: 13px; color: #fff; mix-blend-mode: difference; }
+  .row { display: flex; gap: 10px; align-items: center; margin-top: 16px; flex-wrap: wrap; }
+  button { font: 700 14px Tahoma, sans-serif; padding: 7px 14px; background: #c0c0c0; border: 0; cursor: pointer; box-shadow: inset -1px -1px #000, inset 1px 1px #fff, inset -2px -2px #808080, inset 2px 2px #dfdfdf; }
+  button:active { box-shadow: inset 1px 1px #000, inset -1px -1px #fff, inset 2px 2px #808080, inset -2px -2px #dfdfdf; }
+  button:disabled { color: #808080; text-shadow: 1px 1px #fff; cursor: default; }
+  button.rec { color: var(--red); }
+  button:focus-visible { outline: 1px dotted #000; outline-offset: -5px; }
+  kbd { font: 12px Tahoma, sans-serif; color: var(--dim); }
+  .status { font-size: 15px; min-height: 22px; }
+  .tip { background: #ffffe1; border: 1px solid #000; box-shadow: 2px 2px 0 rgba(0, 0, 0, .2); padding: 8px 12px; font-size: 14px; }
+  .count { position: fixed; inset: 0; z-index: 9; display: none; align-items: center; justify-content: center; font: 700 220px Tahoma, sans-serif; color: var(--navy); background: rgba(239, 236, 229, .85); pointer-events: none; }
+  .stage { position: relative; }
+  .live { position: absolute; top: 12px; left: 12px; display: none; background: var(--red); color: #fff; font-weight: 700; padding: 3px 10px; font-size: 14px; }
+  .meter { width: 120px; height: 12px; background: #fff; border: 1px solid var(--grey); position: relative; }
+  .meter i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: #2e7d32; }
+  aside .list { background: #fff; border: 1px solid var(--grey); box-shadow: 3px 4px 0 rgba(0, 0, 0, .2); }
+  aside .sc { display: grid; grid-template-columns: 26px 1fr auto; gap: 8px; padding: 8px 12px; border-top: 1px solid var(--rule); cursor: pointer; font-size: 14px; }
+  aside .sc:first-child { border-top: 0; }
+  aside .sc.on { background: var(--navy); color: #fff; }
+  aside .sc .st { font-size: 13px; color: var(--dim); white-space: nowrap; }
+  aside .sc.on .st { color: #ddd; }
+  aside .sc .ok::before { content: '\2713 '; color: #2e7d32; font-weight: 700; }
+  aside .sc.on .ok::before { color: #9f9; }
+  aside .sc .long { color: var(--red); }
+  aside .sc.on .long { color: #faa; }
+  aside h3 { margin: 0 0 8px; font-size: 15px; }
+  .out { margin-top: 22px; }
+  .out video { margin-top: 8px; }
+  .help { color: var(--dim); font-size: 13px; margin-top: 14px; line-height: 1.6; }
+</style>
+</head>
+<body>
+<div class="count" id="count"></div>
+<header><b>SalesmenBench voice-over</b><span id="total"></span></header>
+<main>
+  <section>
+    <div class="head"><b id="title"></b><span id="target"></span></div>
+    <div class="line" id="say"></div>
+    <div class="next" id="next"></div>
+    <div class="bar"><div class="fill" id="fill"></div><div class="mark" id="mark"></div><div class="txt" id="clock"></div></div>
+    <div class="row">
+      <button id="bRec" class="rec">Record <kbd>space</kbd></button>
+      <button id="bPlay" disabled>Play take <kbd>P</kbd></button>
+      <button id="bDel" disabled>Delete take</button>
+      <span style="flex:1"></span>
+      <button id="bPrev">&larr; Previous</button>
+      <button id="bNext">Next &rarr;</button>
+      <span class="meter" title="Microphone level"><i id="lvl"></i></span>
+    </div>
+    <div class="row"><div class="status" id="status"></div></div>
+    <div class="win vid"><div class="tb"><span>On screen during this scene</span></div><div class="in stage">
+      <video id="v" muted playsinline preload="auto"></video>
+      <div class="live" id="live">REC</div>
+    </div></div>
+    <div class="out" id="out"></div>
+  </section>
+  <aside>
+    <h3>Scenes</h3>
+    <div class="list" id="list"></div>
+    <div class="row"><button id="bBuild">Build the video</button></div>
+    <div class="help">
+      Press space: three, two, one, then speak. Space again to stop.<br>
+      Record again any time to replace a take.<br>
+      If you run over the dashed line, the scene stretches to fit you.<br>
+      Scenes with no take stay silent in the build.
+    </div>
+  </aside>
+</main>
+<script>
+  const $ = id => document.getElementById(id);
+  const LEAD = 0.3, TAIL = 0.6;
+  let S = [], i = 0, state = 'idle', mic = null, rec = null, chunks = [], t0 = 0, raf = 0, cd = 0, analyser = null, takeAudio = null;
+
+  const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  const room = s => Math.max(1, s.hold - LEAD - TAIL);
+  const status = (t, tip) => { $('status').innerHTML = tip ? `<span class="tip">${t}</span>` : t; };
+
+  async function load() {
+    S = await (await fetch('/scenes')).json();
+    list(); show();
+  }
+
+  function list() {
+    $('list').innerHTML = S.map((s, j) => {
+      const st = s.take == null ? `${room(s).toFixed(0)} s` : `<span class="${s.take > room(s) ? 'long' : 'ok'}">${s.take.toFixed(1)} / ${room(s).toFixed(0)} s</span>`;
+      return `<div class="sc${j === i ? ' on' : ''}" data-j="${j}"><span>${s.n}</span><span>${s.name}</span><span class="st">${st}</span></div>`;
+    }).join('');
+    const len = S.reduce((a, s) => a + (s.take == null ? s.hold : Math.max(s.hold, LEAD + s.take + TAIL)), 0);
+    $('total').textContent = `${S.filter(s => s.take != null).length} of ${S.length} recorded, video about ${fmt(len)}`;
+  }
+
+  function show() {
+    const s = S[i];
+    $('title').textContent = `Scene ${s.n} of ${S.length}: ${s.name}`;
+    $('target').textContent = `speak for about ${room(s).toFixed(0)} s`;
+    $('say').textContent = s.say;
+    const nx = S[i + 1];
+    $('next').innerHTML = nx ? `Next: <b>${nx.name}</b>. ${nx.say.slice(0, 90)}${nx.say.length > 90 ? '...' : ''}` : 'Last scene. Build the video when you are happy.';
+    $('v').src = `/seg/${String(s.n).padStart(2, '0')}.mp4`;
+    $('v').currentTime = 0;
+    bar(s.take || 0);
+    $('bPlay').disabled = $('bDel').disabled = s.take == null;
+    $('bRec').innerHTML = s.take == null ? 'Record <kbd>space</kbd>' : 'Record again <kbd>space</kbd>';
+    status(s.take == null ? 'No take yet.' : `Take: ${s.take.toFixed(1)} s${s.take > room(s) ? `, ${(s.take - room(s)).toFixed(1)} s over: the scene will stretch to fit` : ''}.`);
+    document.querySelectorAll('.sc').forEach((e, j) => e.classList.toggle('on', j === i));
+  }
+
+  function bar(sec) {
+    const s = S[i], span = Math.max(room(s) * 1.4, sec + 1);
+    $('mark').style.left = `${room(s) / span * 100}%`;
+    $('fill').style.width = `${Math.min(100, sec / span * 100)}%`;
+    $('fill').classList.toggle('over', sec > room(s));
+    $('clock').textContent = `${sec.toFixed(1)} s of ${room(s).toFixed(0)} s`;
+  }
+
+  async function getMic() {
+    if (mic) return mic;
+    mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: true, autoGainControl: false } });
+    const ctx = new AudioContext(), src = ctx.createMediaStreamSource(mic);
+    analyser = ctx.createAnalyser(); analyser.fftSize = 1024; src.connect(analyser);
+    const buf = new Float32Array(analyser.fftSize);
+    (function meter() { analyser.getFloatTimeDomainData(buf); let p = 0; for (const x of buf) p = Math.max(p, Math.abs(x)); $('lvl').style.width = `${Math.min(100, p * 140)}%`; requestAnimationFrame(meter); })();
+    return mic;
+  }
+
+  async function startCountdown() {
+    stopTake();
+    try { await getMic(); } catch (e) { status('The browser has no microphone access. Allow it in the address bar, then press space again.', true); return; }
+    state = 'count';
+    $('v').pause(); $('v').currentTime = 0;
+    let k = 3;
+    $('count').style.display = 'flex'; $('count').textContent = k;
+    status('Get ready. Space cancels.');
+    cd = setInterval(() => {
+      k -= 1;
+      if (k > 0) { $('count').textContent = k; return; }
+      clearInterval(cd); $('count').style.display = 'none'; begin();
+    }, 800);
+  }
+
+  function cancelCountdown() { clearInterval(cd); $('count').style.display = 'none'; state = 'idle'; show(); }
+
+  function begin() {
+    const type = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4'].find(t => MediaRecorder.isTypeSupported(t)) || '';
+    rec = new MediaRecorder(mic, type ? { mimeType: type } : {});
+    chunks = [];
+    rec.ondataavailable = e => e.data.size && chunks.push(e.data);
+    rec.onstop = upload;
+    rec.start();
+    state = 'rec'; t0 = performance.now();
+    $('live').style.display = 'block';
+    $('bRec').innerHTML = 'Stop <kbd>space</kbd>';
+    status('Recording. Space to stop.');
+    $('v').currentTime = 0; $('v').play();
+    const tick = () => { if (state !== 'rec') return; bar((performance.now() - t0) / 1000); raf = requestAnimationFrame(tick); };
+    tick();
+  }
+
+  function end() {
+    if (state !== 'rec') return;
+    state = 'saving';
+    cancelAnimationFrame(raf);
+    $('live').style.display = 'none';
+    $('v').pause();
+    rec.stop();
+    status('Saving the take...');
+  }
+
+  async function upload() {
+    const n = S[i].n, blob = new Blob(chunks, { type: rec.mimeType });
+    const r = await fetch(`/take/${n}`, { method: 'POST', body: blob });
+    const j = await r.json();
+    state = 'idle';
+    if (j.error) { status(`Could not save: ${j.error}`, true); return; }
+    if (j.take < 0.3) status('That take came out silent. Check the level meter and record again.', true);
+    S.find(s => s.n === n).take = j.take;
+    list(); show();
+  }
+
+  function playTake() {
+    const s = S[i];
+    if (s.take == null) return;
+    stopTake();
+    takeAudio = new Audio(`/take/${s.n}?t=${Date.now()}`);
+    $('v').currentTime = 0; $('v').play();
+    setTimeout(() => takeAudio && takeAudio.play(), LEAD * 1000);
+    status('Playing the take over the scene. P stops.');
+    takeAudio.onended = () => { $('v').pause(); show(); };
+  }
+
+  function stopTake() { if (takeAudio) { takeAudio.pause(); takeAudio = null; $('v').pause(); } }
+
+  async function delTake() {
+    const s = S[i];
+    stopTake();
+    await fetch(`/take/${s.n}`, { method: 'DELETE' });
+    s.take = null; list(); show();
+  }
+
+  function go(d) { if (state !== 'idle' || !S.length) return; stopTake(); i = Math.max(0, Math.min(S.length - 1, i + d)); show(); }
+
+  async function buildVideo() {
+    if (state !== 'idle') return;
+    stopTake();
+    $('bBuild').disabled = true;
+    $('out').innerHTML = '<span class="tip">Building the video, about a minute...</span>';
+    const r = await fetch('/build', { method: 'POST' }), j = await r.json();
+    $('bBuild').disabled = false;
+    if (j.error) { $('out').innerHTML = `<span class="tip">Build failed: ${j.error}</span>`; return; }
+    const miss = j.missing.length ? ` Silent scenes: ${j.missing.join(', ')}.` : '';
+    const notes = j.notes.length ? ` ${j.notes.join('. ')}.` : '';
+    $('out').innerHTML = `<div class="win"><div class="tb"><span>demo_voiced.mp4, ${fmt(j.seconds)}</span><a href="${j.file}" download style="color:#fff">download</a></div><div class="in"><video controls src="${j.file}?t=${Date.now()}"></video></div></div><p class="help">Saved as demo/demo_voiced.mp4.${miss}${notes}</p>`;
+  }
+
+  $('bRec').onclick = () => state === 'rec' ? end() : state === 'count' ? cancelCountdown() : state === 'idle' && startCountdown();
+  $('bPlay').onclick = () => takeAudio ? (stopTake(), show()) : playTake();
+  $('bDel').onclick = delTake;
+  $('bPrev').onclick = () => go(-1);
+  $('bNext').onclick = () => go(1);
+  $('bBuild').onclick = buildVideo;
+  $('list').onclick = e => { const el = e.target.closest('.sc'); if (el && state === 'idle') { stopTake(); i = +el.dataset.j; show(); } };
+  addEventListener('keydown', e => {
+    if (e.target.tagName === 'BUTTON' && (e.key === ' ' || e.key === 'Enter')) e.target.blur();
+    if (e.key === ' ') { e.preventDefault(); $('bRec').onclick(); }
+    else if (e.key === 'ArrowRight') go(1);
+    else if (e.key === 'ArrowLeft') go(-1);
+    else if (e.key.toLowerCase() === 'p' && state === 'idle') $('bPlay').onclick();
+    else if (e.key.toLowerCase() === 'r' && state === 'idle') startCountdown();
+  });
+  load();
+</script>
+</body>
+</html>

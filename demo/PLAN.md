@@ -7,7 +7,7 @@ Goal (owner): a hackathon demo video with a slide deck, in the site's design, sh
 - `deck.html`: the slides, 1920x1080, arrow keys to move, in the site's look (paper, Tahoma, white sheets with the grey shadow, navy, the bevelled machine, the sticky note, the yellow tooltip). Also printed to `deck.pdf` for submission.
 - `script.md`: the voice-over the team reads, one block per scene, with the slide or clip, its start time and its hold. `timing.py` sets each hold from the words at 156 per minute plus 1.5 seconds.
 - `clips/`: screen recordings of the live site: the replay playing, and pointing at a chart then clicking to play that moment.
-- `demo.mp4`: slides and clips cut together, 1920x1080 at 30 fps, 5:17, with a silent audio track.
+- `demo.mp4`: slides and clips cut together, 1920x1080 at 30 fps, 1:54, with a silent audio track.
 
 ## The team voices it (owner)
 
@@ -15,7 +15,11 @@ No generated voice: the owner turned down the Kokoro narration of the first cut 
 
 ## Scoring and the field get the most time (owner)
 
-After the team repo's headline runs (commit 5a6d8fb), the owner asked for more on the scoring and on where business benchmarks stand. Scoring now has five slides (reward per decision, the five measures, alone and seat, the statistics, the exploratory judge pass) and the field has two (the benchmarks today, the two problems). That made the video 5:17, against the two minutes in the repo's own `writeup/video.md`; the slides carry more than is said, so scenes can be dropped from `script.md` to shorten it.
+After the team repo's headline runs (commit 5a6d8fb), the owner asked for more on the scoring and on where business benchmarks stand. Scoring now has five slides (reward per decision, the five measures, alone and seat, the statistics, the exploratory judge pass) and the field has two (the benchmarks today, the two problems). That made the video 5:17, against the two minutes in the repo's own `writeup/video.md`; the slides carry more than is said, so scenes can be dropped from `script.md` to shorten it. The owner then asked for two minutes: the video is now 10 scenes, 1:54, and the deck keeps all 16 slides.
+
+## Recording the voice-over (owner)
+
+The owner asked for a page that shows each line, the slide and the time to speak, records the take and builds the video without hand editing. `record/server.py` (port 8795, the `voiceover` launch entry) serves `record/index.html`. Each take is trimmed of silence at both ends and leveled to -16 LUFS. The build lays each take 0.3 s into its scene; a take longer than the scene stretches the scene, up to 10 s, from fade-free segments in `record/seg/` (cut with `SEG=rec EXTRA=10 NOFADE=1 cut.py`). Output is `demo_voiced.mp4`. Scenes with no take stay silent. I chose to build on the Mac with ffmpeg (about 14 s) so the team does not need the Spark.
 
 ## What the judges look for
 
