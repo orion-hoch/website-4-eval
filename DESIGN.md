@@ -211,7 +211,9 @@ The owner asked for charts the mouse can go over, and for the replay to be impos
 
 The owner made the team's writeup the main explanation. `how-it-works.html` now holds it with light edits: typos fixed, the four grading checks and the six reported measures set as tables, the Colgate study named and linked (arXiv 2510.08338, PyMC Labs and Colgate), and the writeup's empty sections (Why existing evals miss it, Tasks) left out until they have text. Results says there are none from the quarter yet and points to the replay day.
 
-The earlier explainer, which describes the one-day version behind the two recordings, moved to `the-day.html` ("The day in the replays") rather than being deleted, because the front page's scores only make sense with it. Its "What we're building next" section was cut, since the main page now covers that. The front page's "how that day is scored" link goes there.
+The earlier explainer, which describes the one-day version behind the two recordings, moved to `version-1.html` ("Version 1: Single-Day Evaluation") rather than being deleted, because the front page's scores only make sense with it. The front page's line under the lede reads "Recorded runs." and links to it as "Scoring for these runs".
+
+Rule (owner): this site is a graded project report. Explanation pages use report register: plain descriptive titles, standard section headings (Motivation, Environment, Scoring, Validation, Results, Known issues), neutral sentences, no jokes, asides or cute names. The owner rejected "The day in the replays" as contrived. The toothpaste aside in the writeup was cut for the same reason.
 
 ## How it works page (before the writeup)
 

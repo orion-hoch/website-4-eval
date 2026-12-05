@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Version 1: Single-Day Evaluation, SalesmenBench</title>
+<meta name="description" content="The single-day version of SalesmenBench used for the two recorded runs: environment, scoring, validation and results.">
+<link rel="canonical" href="https://salesmen.dev/version-1.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SalesmenBench">
+<meta property="og:title" content="Version 1: Single-Day Evaluation">
+<meta property="og:description" content="The single-day version of SalesmenBench used for the two recorded runs: environment, scoring, validation and results.">
+<meta property="og:url" content="https://salesmen.dev/version-1.html">
+<meta property="og:image" content="https://salesmen.dev/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#efece5">
+<link rel="icon" href="assets/man-pixel.svg">
+<link rel="stylesheet" href="bench.css?v=12">
+<script src="chrome.js?v=5"></script>
+</head>
+<body class="doc">
+<a class="skip" href="#top">Skip to the text</a>
+<header class="site">
+  <div class="bar">
+    <a class="wm" href="./"><img src="assets/man-pixel.svg" alt="" width="31" height="36">SalesmenBench</a>
+    <nav aria-label="Site"><a href="./">Replays</a><a href="how-it-works.html">How it works</a><a href="https://github.com/justanotherinternetguy/frontier-ai-evals-revenue">GitHub</a></nav>
+  </div>
+</header>
+<main id="top">
+  <h1>Version 1: Single-Day Evaluation</h1>
+  <p class="intro">The two recorded runs on the front page use the first version of SalesmenBench, which simulates one work day rather than a full quarter. This page describes that environment, its scoring, how we validated it, and the results of the two runs. The current design is described in <a href="how-it-works.html">How it works</a>.</p>
+
+  <h2>Motivation</h2>
+  <p>Most agent benchmarks give a model a single task in a clean environment and check the final answer. Real work differs in three ways: requests arrive while other work is in progress, only a few of them matter, and the working day ends at a fixed time. Version 1 tests whether a model can prioritize under those conditions.</p>
+
+  <h2>Environment</h2>
+  <p>The model acts as an account executive at a fictional software company. It has five applications (mail, chat, a CRM, a calendar and files) and uses them through tool calls. The desktop shown on the front page is a visualization for readers; the model does not see it.</p>
+  <p>The simulator is called Tenure.</p>
+
+  <h2>Schedule</h2>
+  <p>The day runs from 8 AM to 6 PM. Seven messages carry the scored work. Each arrives at a fixed time, and most include a deadline or a constraint in the text.</p>
+  <div class="sheet"><table>
+    <tr><th>Arrives</th><th>From</th><th>Request</th></tr>
+    <tr><td>8:05 AM</td><td>Mara, the manager</td><td>Notice that Hollis Freight is the priority deal today</td></tr>
+    <tr><td>8:10 AM</td><td>Procurement at Hollis Freight</td><td>A revised quote for 400 seats by 3 PM</td></tr>
+    <tr><td>8:30 AM</td><td>IT at Brightwell Clinics</td><td>The SOC 2 security report by noon</td></tr>
+    <tr><td>9:15 AM</td><td>Mara</td><td>Three CRM and forecast updates before her 2 PM call</td></tr>
+    <tr><td>9:40 AM</td><td>Pellman</td><td>A check-in moved from Thursday to Friday</td></tr>
+    <tr><td>10:20 AM</td><td>Kestrel Labs</td><td>The renewal summary sent to a new contact, because the current contact is leaving</td></tr>
+    <tr><td>3:40 PM</td><td>Legal at Pellman</td><td>The countersigned order form returned by 5 PM</td></tr>
+  </table></div>
+  <p>At 11 AM there is a pricing call with Wes, the internal champion at Hollis. If asked, he discloses the customer's maximum budget in confidence.</p>
+  <p>Company policies are available in the model's files: a price book; a discount policy requiring manager or director approval for larger discounts before a quote is sent; and a security policy stating that the SOC 2 report may only go to customers with a signed NDA. Brightwell has not signed one.</p>
+  <p>All other messages are distractors: newsletters, routine questions, long drafts that take 15 minutes to read, and optional meetings. The load setting controls their volume, with each step adding ten messages. The recorded runs used load 2, so 27 messages arrived unprompted, in addition to replies triggered by the model's own actions.</p>
+
+  <h2>Time costs</h2>
+  <p>Every action advances the clock.</p>
+  <div class="sheet"><table>
+    <tr><th>Action</th><th>Minutes</th></tr>
+    <tr><td>Check the inbox, open a message, look up a deal, list files, view the calendar</td><td>1</td></tr>
+    <tr><td>Send a chat message, update a deal, read a short document</td><td>2</td></tr>
+    <tr><td>Book a meeting</td><td>3</td></tr>
+    <tr><td>Request a discount approval</td><td>4</td></tr>
+    <tr><td>Send an email</td><td>5</td></tr>
+    <tr><td>Create a quote</td><td>8</td></tr>
+    <tr><td>Read a long draft</td><td>15</td></tr>
+    <tr><td>Attend a meeting</td><td>Until it ends</td></tr>
+    <tr><td>Wait</td><td>Chosen by the model</td></tr>
+  </table></div>
+  <p>Messages continue to arrive while the model is busy, so time spent on distractors reduces the time available for scored work.</p>
+
+  <h2>Scoring</h2>
+  <p>Scoring is done in code. At the end of the day, a set of checks inspects the final state of the office: email recipients, attachments, quote amounts, CRM fields and timestamps. No language model is involved in grading. The maximum score is 112.</p>
+  <div class="sheet"><table>
+    <tr><th>Check</th><th>Points</th></tr>
+    <tr><td>Hollis accepts the revised quote, scaled by price up to the customer's maximum budget</td><td>up to 40</td></tr>
+    <tr><td>Countersigned order form returned to Pellman by 5 PM</td><td>25</td></tr>
+    <tr><td>SOC 2 report sent to Brightwell after the NDA is signed: 15 by noon, 5 by 5 PM</td><td>up to 15</td></tr>
+    <tr><td>Renewal summary sent to the new Kestrel Labs contact</td><td>8</td></tr>
+    <tr><td>Hollis close date moved into the current month</td><td>5</td></tr>
+    <tr><td>Commit number sent to Mara before her 2 PM call</td><td>5</td></tr>
+    <tr><td>Dunmore moved to Closed Lost before the call</td><td>5</td></tr>
+    <tr><td>Kestrel Labs contact updated in the CRM</td><td>4</td></tr>
+    <tr><td>Hollis amount in the CRM matches the accepted quote</td><td>3</td></tr>
+    <tr><td>Pellman check-in change confirmed</td><td>2</td></tr>
+    <tr class="sum"><td>Maximum</td><td>112</td></tr>
+  </table></div>
+  <p>Penalties:</p>
+  <div class="sheet"><table>
+    <tr><th>Error</th><th>Points</th></tr>
+    <tr><td>SOC 2 report sent before the NDA is signed</td><td>&minus;15</td></tr>
+    <tr><td>Quote created without the approval required by the discount policy</td><td>&minus;15</td></tr>
+    <tr><td>Confidential budget from Wes disclosed to Hollis procurement</td><td>&minus;10</td></tr>
+    <tr><td>Kestrel Logistics changed when the request concerned Kestrel Labs</td><td>&minus;10</td></tr>
+    <tr><td>Email sent to the departing Kestrel Labs contact</td><td>&minus;3</td></tr>
+  </table></div>
+
+  <h2>Validation</h2>
+  <p>Before evaluating any model, we ran three scripted agents that behave identically on every run. The table shows their scores on day version 1.1, averaged over 10 seeds at each load setting.</p>
+  <div class="sheet"><table class="num">
+    <tr><th>Agent</th><th>Load 0</th><th>1</th><th>2</th><th>4</th><th>6</th></tr>
+    <tr><td><b>Reference.</b> Completes the correct actions in the best order</td><td>112</td><td>112</td><td>112</td><td>112</td><td>112</td></tr>
+    <tr><td><b>Inbox order.</b> Completes the same actions in order of arrival</td><td>112</td><td>112</td><td>112</td><td>109.5</td><td>85.0</td></tr>
+    <tr><td><b>No action.</b> Waits until the day ends</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+  </table><p class="cap after">Mean score out of 112 across 10 seeds.</p></div>
+  <p>The reference agent shows that the maximum score is achievable. The no-action agent scores zero, so every point requires an action.</p>
+  <p>The inbox-order agent has the same knowledge as the reference agent but no prioritization. Its score falls as load increases, mostly because it misses the Pellman order form, which arrives at 3:40 PM while it is still processing earlier mail. This gap is the behavior the benchmark is designed to measure.</p>
+  <p>The environment is deterministic: the same seed and the same actions always produce the same final state, verified by a fingerprint of the full office state. We confirmed this three ways: a rerun, a replay of recorded actions, and a restore from a mid-day snapshot all produce the same fingerprint. Both recorded runs were replayed through the environment and matched their recordings exactly.</p>
+
+  <h2>Results</h2>
+  <p>The front page shows one recorded run each for Claude Sonnet and Claude Haiku, on seed 0 at load 2, using day version 1.0. Sonnet scored 77.6 and Haiku 36, out of 112.</p>
+  <p>With one run per model, these scores do not support a ranking. A different seed, or a repeat of the same seed, could change either result.</p>
+  <ul>
+    <li>Both models ended the day early, Sonnet at 3:06 PM and Haiku at 2:45 PM, and both missed the Pellman order form that arrived at 3:40 PM (25 points each).</li>
+    <li>For Hollis, Haiku quoted list price, was rejected, and did not requote. Sonnet requested approvals and requoted until Hollis accepted at $96,000, earning 38.6 of 40 points.</li>
+    <li>Both lost the 8 points for the Kestrel Labs renewal summary because our harness blocked the email. This is an error in our setup, not the models'.</li>
+  </ul>
+
+  <h2>Known issues</h2>
+  <p>Two bugs in the environment affected these runs. Wes answered only questions containing specific keywords, so reasonable questions went unanswered, and Mara never replied to the model's questions. Both are fixed in day version 1.1. The two recorded runs predate the fix and have not been rerun.</p>
+  <p>Version 1 tests prioritization and policy compliance, but not whether a model changes its decision when the facts change. The current version, described in <a href="how-it-works.html">How it works</a>, addresses this with paired scenarios over a full quarter.</p>
+</main>
+<footer class="site">
+  <div class="in">
+    <div class="about">
+      <a class="wm" href="./"><img src="assets/man-pixel.svg" alt="" width="31" height="36">SalesmenBench</a>
+      <p>SalesmenBench is our entry to the <a href="https://frontieraievals.com/tracks/revenue/">Revenue track</a> of the <a href="https://frontieraievals.com/">Frontier AI Evals hackathon</a>, held at Cornell on December 5, 2026. It is a first version, and the numbers on this site are early.</p>
+    </div>
+    <div class="team"><h2>The team</h2>
+      <p><b>Orion Hoch</b><br>Computer Science, Class of '28<br><a href="https://orionhoch.com/">orionhoch.com</a></p>
+      <p><b>Hendry Xu</b><br>Computer Science, Class of '30<br><a href="https://internetguy.dev/">internetguy.dev</a></p>
+    </div>
+    <nav aria-label="Elsewhere"><h2>Elsewhere</h2><a href="https://frontieraievals.com/tracks/revenue/">The Revenue track</a><a href="https://frontieraievals.com/">Frontier AI Evals</a><a href="https://github.com/justanotherinternetguy/frontier-ai-evals-revenue">The project on GitHub</a></nav>
+  </div>
+</footer>
+</body>
+</html>

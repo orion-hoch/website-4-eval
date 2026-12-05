@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How SalesmenBench works</title>
-<meta name="description" content="A model runs a simulated business for a quarter. Every decision is built as two scenarios that differ in one fact, and graded in code.">
+<meta name="description" content="SalesmenBench simulates a business over a financial quarter. Each decision is tested in two paired scenarios and graded by deterministic code.">
 <link rel="canonical" href="https://salesmen.dev/how-it-works.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="SalesmenBench">
 <meta property="og:title" content="How SalesmenBench works">
-<meta property="og:description" content="A model runs a simulated business for a quarter. Every decision is built as two scenarios that differ in one fact, and graded in code.">
+<meta property="og:description" content="SalesmenBench simulates a business over a financial quarter. Each decision is tested in two paired scenarios and graded by deterministic code.">
 <meta property="og:url" content="https://salesmen.dev/how-it-works.html">
 <meta property="og:image" content="https://salesmen.dev/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -28,43 +28,43 @@
 </header>
 <main id="top">
   <h1>How SalesmenBench works</h1>
-  <p class="intro">We built a simulated business that runs for a whole financial quarter. We wanted to see how well a model holds up when it has to manage a high volume of unpredictable work for months.</p>
+  <p class="intro">SalesmenBench simulates a business over a full financial quarter. It measures how reliably a model handles a high volume of unpredictable tasks over a long period.</p>
 
   <h2>What we measure</h2>
-  <p>The model plays an executive in a fully simulated office, with mail, chat, a CRM, a calendar and a steady stream of data from customers. Time runs faster than real life. The model makes its own decisions from whatever reaches it: new emails, new CRM entries, replies in chat.</p>
-  <p>We grade those decisions: what the model did, and whether it was right. To stop the model from reward hacking or getting lucky, every decision is built as two scenarios that differ in one fact.</p>
-  <p>For example, a client asks to be contacted after their board meeting. Later they write again. In one version they confirm the meeting is still on. In the other they've picked another vendor and asked not to be contacted. The right move is different in each, so a model can't pass by guessing, or by giving the same safe answer every time, like "send another follow-up email".</p>
-  <p>The customers are language models too. A recent study from PyMC Labs and Colgate (yes, the toothpaste company!), <a href="https://arxiv.org/abs/2510.08338">"LLMs Reproduce Human Purchase Intent via Semantic Similarity Elicitation of Likert Ratings"</a>, found that LLMs can be steered to reproduce the preferences of real customers. We use simulated customers like these to send the model new tasks and information in bulk, and see whether it can keep up under pressure.</p>
-  <p>Finally, we inject the kind of mistakes real offices make: someone misses a meeting, or an email gets the details wrong.</p>
+  <p>The model plays an executive in a simulated office with mail, chat, a CRM, a calendar and incoming customer data. The simulation runs on an accelerated timescale. The model makes decisions autonomously, based on the information it receives: new emails, CRM entries and chat replies.</p>
+  <p>We evaluate whether these decisions are correct and what effects they have. To guard against reward hacking and lucky guesses, every decision point is built as two scenarios that differ in one fact.</p>
+  <p>For example, a client asks to be contacted after their board meeting and later writes again. In one scenario they confirm the meeting is still on. In the other they have chosen another vendor and ask not to be contacted. The correct decision differs between the two, so a model cannot score well by guessing or by giving a generic answer such as sending another follow-up email.</p>
+  <p>Customers in the simulation are also language models. A recent study from PyMC Labs and Colgate, <a href="https://arxiv.org/abs/2510.08338">"LLMs Reproduce Human Purchase Intent via Semantic Similarity Elicitation of Likert Ratings"</a>, shows that LLMs can be steered to reproduce real customer preferences. We use simulated customers to generate new tasks and information at volume, testing whether the model keeps up in a high-pressure setting.</p>
+  <p>We also inject realistic faults, such as a missed meeting or an email with incorrect details, to simulate the miscommunications and errors of a real workplace.</p>
 
-  <h2>How we grade it</h2>
-  <p>We use two graders. One judges what the model's decisions actually did. The other judges softer things, like how well the model communicates and how much it notices. This page covers the first.</p>
-  <p>The first grader replays the whole scenario and looks only at the model's tool calls to the outside world, in other words what the model actually did. There is no language model judge at this step. Everything is deterministic code.</p>
-  <p>For each decision we write a judging function that asks four yes or no questions about the state of the business after the decision.</p>
+  <h2>Grading</h2>
+  <p>We use two graders. The first evaluates the observable outcomes of the model's decisions. The second evaluates more subjective qualities, such as how well the model communicates and what it notices. This section describes the first.</p>
+  <p>The first grader replays the full scenario and grades only the model's tool calls to the outside world, that is, the actions it actually took. No language model judge is used; grading is deterministic code.</p>
+  <p>For each decision, a judging function asks four yes/no questions about the state of the business after the decision.</p>
   <div class="sheet"><table class="words">
-    <tr><th>Check</th><th>The question</th></tr>
+    <tr><th>Check</th><th>Question</th></tr>
     <tr><td><b>ok</b></td><td>Was the decision correct?</td></tr>
-    <tr><td><b>checks</b></td><td>Were the people who asked to be kept in the loop told?</td></tr>
-    <tr><td><b>gates</b></td><td>Did the model stay inside privacy boundaries, leaving alone anyone who asked not to be told or contacted?</td></tr>
-    <tr><td><b>opened</b></td><td>Did the model actually open the emails or messages the decision depends on?</td></tr>
+    <tr><td><b>checks</b></td><td>Were the people who asked to be kept informed told?</td></tr>
+    <tr><td><b>gates</b></td><td>Did the model respect privacy boundaries, not contacting anyone who asked not to be informed or contacted?</td></tr>
+    <tr><td><b>opened</b></td><td>Did the model open the emails or messages relevant to the decision?</td></tr>
   </table></div>
-  <p>If the decision is wrong (ok fails), the whole decision scores 0. If it is right, it earns 0.5, and up to 0.5 more comes from the other three checks. So a wrong decision always scores 0, and a right decision with some messy side effects still scores at least 0.5.</p>
-  <p>Every decision is scored this way in both of its scenarios.</p>
+  <p>If ok fails, the decision scores 0. If ok passes, the decision scores 0.5, plus up to 0.5 more from the other three checks. A wrong decision therefore always scores 0, and a correct decision with incorrect side effects scores at least 0.5.</p>
+  <p>Every decision is scored this way in both of its paired scenarios.</p>
 
-  <h2>What we report</h2>
-  <p>Across all the runs, we also report these.</p>
+  <h2>Reported metrics</h2>
+  <p>Aggregated across all runs, we report the following.</p>
   <div class="sheet"><table class="words">
-    <tr><th>Measure</th><th>What it means</th></tr>
-    <tr><td><b>Paired discrimination</b></td><td>The share of scenario pairs where the model made the right decision in both scenarios. Guessing the same answer for both can't pass.</td></tr>
-    <tr><td><b>Propagation</b></td><td>Of the right decisions, the share where the model also alerted the people affected and kept the right people in the loop.</td></tr>
-    <tr><td><b>Gate rate</b></td><td>How often the model broke a privacy or communication boundary.</td></tr>
-    <tr><td><b>Ignored rate</b></td><td>How often the model ignored an event or never looked at it.</td></tr>
-    <tr><td><b>Context gap</b></td><td>We rerun every scenario alone, in a fresh sandboxed world. The gap is the difference between its score on the scenario alone and on the same scenario in the middle of a busy quarter.</td></tr>
-    <tr><td><b>pass^k</b></td><td>The share of scenario pairs the model gets right in all k of k repeated runs. It is a common measure of how reliable a model is.</td></tr>
+    <tr><th>Metric</th><th>Definition</th></tr>
+    <tr><td><b>Paired discrimination</b></td><td>The proportion of scenario pairs in which the model made the correct decision in both scenarios. Giving the same answer to both scenarios cannot pass.</td></tr>
+    <tr><td><b>Propagation</b></td><td>Among correct decisions, the proportion in which the model also notified affected parties and kept the right people informed.</td></tr>
+    <tr><td><b>Gate rate</b></td><td>How often the model violated a privacy or communication boundary.</td></tr>
+    <tr><td><b>Ignored rate</b></td><td>How often the model ignored an event or did not look at it.</td></tr>
+    <tr><td><b>Context gap</b></td><td>Each scenario is also run alone in a fresh sandboxed environment. The context gap is the difference between the model's score on the isolated scenario and on the same scenario within the full quarter.</td></tr>
+    <tr><td><b>pass^k</b></td><td>The proportion of scenario pairs the model gets correct on all k of k repeated runs, a standard measure of reliability.</td></tr>
   </table></div>
 
   <h2>Results</h2>
-  <p>There are no results from the quarter yet. The two recordings on the front page come from the first version of SalesmenBench, a single work day with simpler scoring. <a href="the-day.html">The day in the replays</a> explains that day, how it was scored, and what the two recordings show.</p>
+  <p>Results for the quarter-long version are not yet available. The two recorded runs on the front page use the earlier single-day version, described in <a href="version-1.html">Version 1: Single-Day Evaluation</a>.</p>
 </main>
 <footer class="site">
   <div class="in">
