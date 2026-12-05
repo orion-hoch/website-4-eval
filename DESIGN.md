@@ -47,6 +47,20 @@ Rules from that:
 - The palette is green `#28e68c`, black `#08080c`, off-white type, grey for the monotone part. Nothing else.
 - The whole signal (housing and lens), not only the man, is the picture.
 
-## Round 4 (open)
+## Round 4: picked (owner)
 
-Six expansions of 3a, same palette and type: 4a the copy full bleed with a floating black panel, 4b the negative (green ink on black), 4c a halftone dot screen, 4d a band of four repeated signals with one lit, 4e a giant headline crossing the green and black boundary, 4f the whole scrolling page. No pick yet.
+Six expansions of 3a, same palette and type: 4a the copy full bleed with a floating black panel, 4b the negative (green ink on black), 4c a halftone dot screen, 4d a band of four repeated signals with one lit, 4e a giant headline crossing the green and black boundary, 4f the whole scrolling page.
+
+- Kept: 4a, the black panel floating on the green field.
+
+## The build: the photo is not a backdrop (owner)
+
+- Rejected: my first build of 4a, which blew the signal copy up and fixed it full bleed behind the whole page. Owner's verdict: a washed out backdrop that looks bad.
+- The owner's rule: the salesman is an element that defines the look. He is not the backdrop.
+
+Rules from that:
+- The ground is flat green. Nothing photographic sits behind content.
+- The salesman appears as one bounded, sharp object (the lens cut from the copy as a round disc), at or below the size the source holds up at. Never stretched to fill, never cropped by the window.
+- His colours, flatness and roughness set the rest of the page: black sheets on green, plain charts, one typeface.
+
+What the page is now: `index.html`, `site.css`, `site.js`, `data.js`. The rounds are at `board.html`.

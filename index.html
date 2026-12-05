@@ -8,13 +8,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=5">
+<link rel="stylesheet" href="site.css?v=7">
 </head>
 <body>
-<div class="signal" aria-hidden="true"></div>
-
 <main>
-  <section class="panel narrow hero">
+  <div class="first">
+  <div class="disc" role="img" aria-label="The walking man from an East German pedestrian signal"></div>
+  <section class="panel hero">
     <header class="top caps">
       <a class="wm" href="#">TravelingSalesmanBench</a>
       <nav><a href="#results">Results</a><a href="#method">Method</a></nav>
@@ -24,8 +24,9 @@
     <ol class="bars" id="bars" aria-label="Mean months on the road, out of 12"></ol>
     <p class="fine caps">Mean months out of 12, over 5 runs. Placeholder numbers.</p>
   </section>
+  </div>
 
-  <section class="panel wide" id="results">
+  <section class="panel" id="results">
     <h2>Who is still going in December</h2>
     <div class="scroll">
       <table id="board">
@@ -53,15 +54,17 @@
     </dl>
   </section>
 
-  <section class="panel mid" id="months">
-    <h2>Where the runs stop</h2>
-    <p class="lede">Runs still going at the end of each month, out of five. Pick a model.</p>
-    <div class="picks caps" id="picks" role="group" aria-label="Model"></div>
+  <section class="panel split" id="months">
+    <div>
+      <h2>Where the runs stop</h2>
+      <p class="lede">Runs still going at the end of each month, out of five. Pick a model.</p>
+      <div class="picks caps" id="picks" role="group" aria-label="Model"></div>
+      <p class="readout" id="readout" aria-live="polite"></p>
+    </div>
     <svg id="lines" role="img"></svg>
-    <p class="readout" id="readout" aria-live="polite"></p>
   </section>
 
-  <section class="panel wide" id="method">
+  <section class="panel" id="method">
     <h2>How a year is scored</h2>
     <div class="cols">
       <div>
@@ -79,10 +82,12 @@
     </div>
   </section>
 
-  <footer class="panel narrow">
+  <footer class="panel">
     <p class="wm caps">TravelingSalesmanBench</p>
-    <p>Version 0.1. The benchmark is not finished, and every number on this page is a placeholder.</p>
-    <p class="credit">Signal photo by High Contrast, <a href="https://commons.wikimedia.org/wiki/File:DDR_Ampelm%C3%A4nnchen_-_gr%C3%BCn.JPG">Wikimedia Commons</a>, CC BY 3.0 DE, copied to one bit.</p>
+    <div class="said">
+      <p>Version 0.1. The benchmark is not finished, and every number on this page is a placeholder.</p>
+      <p>Signal photo by High Contrast, <a href="https://commons.wikimedia.org/wiki/File:DDR_Ampelm%C3%A4nnchen_-_gr%C3%BCn.JPG">Wikimedia Commons</a>, CC BY 3.0 DE, copied to one bit and cut to the lens.</p>
+    </div>
   </footer>
 </main>
 
