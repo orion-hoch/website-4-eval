@@ -8,14 +8,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script>
 const NOTEF={n0:['Gochi Hand',17,1.14],n1:['Kalam',15,1.22],n2:['Nanum Pen Script',20,1],n3:['Permanent Marker',13.5,1.25],n4:['Reenie Beanie',21,.98],n5:['Patrick Hand',17,1.15],n6:['Architects Daughter',13.5,1.3],n7:['',12,1.35]};
-const NK=NOTEF[new URLSearchParams(location.search).get('note')]?new URLSearchParams(location.search).get('note'):'n1',[NF,NS,NL]=NOTEF[NK];
+const NK=NOTEF[new URLSearchParams(location.search).get('note')]?new URLSearchParams(location.search).get('note'):'n2',[NF,NS,NL]=NOTEF[NK];
 if(NF)document.write(`<link href="https://fonts.googleapis.com/css2?family=${NF.replace(/ /g,'+')}&display=swap" rel="stylesheet">`);
 document.write(`<style>.note{font:${NS}px/${NL} ${NF?`"${NF}",cursive`:'Tahoma,Geneva,Verdana,sans-serif'}}${NF?'':'.note h4{font-weight:700;text-decoration:none}'}</style>`);
 </script>
 <style>
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
-body{background:#efece5;overflow:hidden}
+body{background:#efece5;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 [hidden]{display:none!important}
 #fit{position:absolute;left:50%;top:50%;width:760px;height:560px}
 .case{position:absolute;inset:0;background:#4b4a46;border-radius:20px;padding:22px 22px 30px}

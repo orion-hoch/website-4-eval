@@ -186,7 +186,7 @@ Three versions, switched with `?face=` on the front page or the viewer:
 
 `sketches/faces.html` shows every moment in all three versions side by side. It does not ship.
 
-## Round 10: sticky note type and line ends (open)
+## Round 10: sticky note type and line ends (picked)
 
 The owner did not like the sticky note's font (Gochi Hand) and wanted another. They found the outline boxes around parts of the screen too invasive, because they cover parts of the site, but they like the lines. Rule: lines may point into the screen, but nothing larger than a small mark is drawn over it.
 
@@ -194,7 +194,18 @@ Sticky note type, switched with `?note=`: n0 Gochi Hand (before), n1 Kalam, n2 N
 
 Line ends, switched with `?e=`: e0 the box (before), e1 a small dot at the edge of the part, e2 the line stops at the machine's edge with nothing on the screen, e3 four small corner marks, e4 a dot with the box only while the reader points at the chart. e1 is my pick and the default: it still says exactly which part a chart is about, and the only thing on the screen is the dot.
 
+The owner picked n2 Nanum Pen Script and e4, the box only on hover, over my picks (n1 and e1). Both are now the defaults. The rest stay switchable.
+
 `sketches/round10.html` shows every font with the real note and every line end on the real page. It does not ship.
+
+## Charts you can point at (owner)
+
+The owner asked for charts the mouse can go over, and for the replay to be impossible to select or highlight.
+- Every chart shows a small tooltip under the mouse, in the machine's own tooltip style (pale yellow, black border, Tahoma): the row's values on the bar charts, the segment's minutes on Where the day went, and the time with each model's value on the points and unread charts, with a guide line and dots on the lines.
+- The day strip names the step under the mouse (what the model was doing, from when to when) and outlines it.
+- On any chart that runs across the day, a click plays that moment on the screen, the same as the times in the points table. The points and unread charts pick the model whose line is nearest the mouse; the strip picks the row.
+- Table rows tint under the mouse.
+- Nothing in the replay or in the charts can be selected, so a drag across the page never highlights the screen.
 
 ## How it works page
 

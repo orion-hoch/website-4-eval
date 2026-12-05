@@ -11,7 +11,9 @@
   const APPS = [['mail', 'Mail', '#000080'], ['chat', 'Chat', '#008080'], ['crm', 'CRM', '#800000'], ['calendar', 'Calendar', '#808000'], ['files', 'Files', '#800080']];
   const TOOLS = [['read', 'Read a message'], ['inbox', 'Check the inbox'], ['mail_send', 'Send mail'], ['crm_get', 'Look up a deal'], ['crm_update', 'Change a deal'], ['quote_create', 'Make a quote'], ['approval_request', 'Ask for approval'], ['wait', 'Wait']];
   const key = items => '<div class="key">' + items.map(([c, l]) => `<span><i style="background:${c}"></i>${esc(l)}</span>`).join('') + '</div>';
-  const svg = (w, h, label, g) => `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(label)}">${g}</svg>`;
+  const svg = (w, h, label, g) => `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(label)}">${g}<g class="hov"></g></svg>`;
+  const sw = c => `<i style="background:${c}"></i>`;
+  const DOING = { read: 'Reading a message', inbox: 'Checking the inbox', mail_send: 'Sending mail', chat_send: 'Sending a chat', crm_get: 'Looking up a deal', crm_list: 'Looking over the deals', crm_update: 'Changing a deal', quote_create: 'Making a quote', approval_request: 'Asking for approval', wait: 'Waiting', meeting_attend: 'In a meeting', meeting_book: 'Booking a meeting', doc_list: 'Looking through the files', doc_read: 'Reading a file', calendar: 'Checking the calendar', end_day: 'Gone home' };
 
   let M;
   try {
@@ -37,12 +39,17 @@
 
   $('#sofar').innerHTML = `<b>We've recorded ${M.length === 1 ? 'one day' : (WORDS[M.length] || M.length).toLowerCase() + ' days'} so far.</b> ` + list(M.map((d, i) => `${esc(who[i])}${i ? '' : ' scored'} ${d.meta.score}`)) + `, out of ${ceil}. That's one run each, which isn't enough to rank them. <a href="how-it-works.html">Here's how the scoring works.</a>`;
 
-  const pair = (rows, w, lw, label) => {
+  const tAt = (lx, a, b) => Math.round(Math.max(T0, Math.min(T1, T0 + (lx - a) / (b - a) * SPAN)));
+  const pair = (rows, w, lw, label, unit) => {
     const n = M.length, rh = n * 11 + 8, max = Math.max(1, ...rows.flatMap(r => r.slice(1))), bw = w - lw - 30;
-    return svg(w, rows.length * rh, label, rows.map((r, k) => {
+    const hover = (lx, ly) => {
+      const k = Math.floor(ly / rh), r = rows[k];
+      return r && { tip: `<b>${r[0]}</b>` + r.slice(1).map((v, j) => `<span>${sw(COL[j])}${esc(who[j])}: ${v} ${unit(v)}</span>`).join(''), g: `<rect x="0" y="${k * rh}" width="${w}" height="${rh}" fill="rgba(0,0,128,.08)"/>` };
+    };
+    return { hover, html: svg(w, rows.length * rh, label, rows.map((r, k) => {
       const y = k * rh;
       return `<text x="0" y="${y + rh / 2 + 2}">${r[0]}</text>` + r.slice(1).map((v, j) => `<rect x="${lw}" y="${y + 3 + j * 11}" width="${Math.max(v / max * bw, v ? 1 : 0)}" height="9" fill="${COL[j]}"/><text x="${lw + v / max * bw + 4}" y="${y + 11 + j * 11}" style="font-size:11px">${v}</text>`).join('');
-    }).join(''));
+    }).join('')) };
   };
   const points = (w, h, lab) => {
     const full = lab && w >= 560, L = 28, R = full ? 100 : 74, T = 12, B = 22, x = t => L + (t - T0) / SPAN * (w - L - R), y = p => T + (1 - p / ceil) * (h - T - B);
@@ -63,16 +70,30 @@
         g += x(e.t) < (full ? 300 : 60) ? `<text x="${x(e.t) + 8}" y="${y(p) + 15}" style="fill:${COL[0]}">${txt}</text>` : `<text x="${x(e.t) - 6}" y="${y(p) - 6}" text-anchor="end" style="fill:${COL[0]}">${txt}</text>`;
       });
     }
-    return svg(w, h, 'Step chart of points earned through the day. ' + M.map((d, i) => `${who[i]} ends on ${d.meta.score}`).join(', ') + ` of ${ceil}.`, g);
+    const hover = (lx, ly) => {
+      const t = tAt(lx, L, w - R), got = M.map(d => d.ledger.filter(e => e.t <= t)), v = got.map(a => +a.reduce((s, e) => s + e.pts, 0).toFixed(1));
+      let i = 0; v.forEach((p, j) => { if (Math.abs(y(p) - ly) < Math.abs(y(v[i]) - ly)) i = j; });
+      const last = got[i].at(-1);
+      return { t, i, tip: `<b>${fmt(t)}</b>` + v.map((p, j) => `<span>${sw(COL[j])}${esc(who[j])}: ${p} points</span>`).join('') + (last ? `<em>${esc(who[i])}'s last points: +${last.pts}, ${esc(last.why)}, ${fmt(last.t)}</em>` : ''),
+        g: `<line x1="${x(t)}" x2="${x(t)}" y1="${y(ceil)}" y2="${y(0)}" stroke="${INK}" stroke-dasharray="2 2"/>` + v.map((p, j) => `<circle cx="${x(t)}" cy="${y(p)}" r="${j === i ? 5 : 3.5}" fill="${COL[j]}" stroke="#fff" stroke-width="1.5"/>`).join('') };
+    };
+    return { hover, html: svg(w, h, 'Step chart of points earned through the day. ' + M.map((d, i) => `${who[i]} ends on ${d.meta.score}`).join(', ') + ` of ${ceil}.`, g) };
   };
   const day = w => {
     const lw = 50, bw = w - lw - 1;
-    return svg(w, ST.length * 32 - 2, 'Minutes spent working, waiting and gone home. ' + ST.map((s, k) => `${who[k]}: ${s.work} working, ${s.wait} waiting, ${T1 - s.home} gone home`).join('. ') + '.', DEFS + ST.map((s, k) => {
+    const hover = (lx, ly) => {
+      const k = Math.min(ST.length - 1, Math.max(0, Math.floor(ly / 32))), s = ST[k], seg = [[s.work, 'working'], [s.wait, 'waiting'], [T1 - s.home, 'gone home']];
+      let x = lw, j = 0;
+      while (j < 2 && lx > x + seg[j][0] / SPAN * bw) x += seg[j++][0] / SPAN * bw;
+      const [v, what] = seg[j];
+      return { tip: `<b>${esc(who[k])}, ${what}</b><span>${v} of ${SPAN} minutes</span>` + (j === 2 ? `<span>Went home at ${fmt(s.home)}</span>` : ''), g: `<rect x="${x}" y="${k * 32 + 2}" width="${v / SPAN * bw}" height="22" fill="none" stroke="${INK}" stroke-width="3"/>` };
+    };
+    return { hover, html: svg(w, ST.length * 32 - 2, 'Minutes spent working, waiting and gone home. ' + ST.map((s, k) => `${who[k]}: ${s.work} working, ${s.wait} waiting, ${T1 - s.home} gone home`).join('. ') + '.', DEFS + ST.map((s, k) => {
       const y = k * 32, seg = [[s.work, COL[k]], [s.wait, DITH], [T1 - s.home, '#fff']];
       let x = lw, g = `<text x="0" y="${y + 18}">${esc(who[k])}</text>`;
       seg.forEach(([v, c], j) => { const sw = v / SPAN * bw; g += `<rect x="${x}" y="${y + 2}" width="${sw}" height="22" fill="${c}" stroke="${INK}"/>` + (sw > 26 ? `<text x="${x + sw / 2}" y="${y + 17}" text-anchor="middle" style="fill:${j ? INK : '#fff'}">${v}</text>` : ''); x += sw; });
       return g;
-    }).join('')) + key([[COL[0], 'working'], [DKEY, 'waiting'], ['#fff', 'gone home']]);
+    }).join('')) + key([[COL[0], 'working'], [DKEY, 'waiting'], ['#fff', 'gone home']]) };
   };
   const strip = w => {
     const lw = 50, full = w >= 520, x = t => lw + (t - T0) / SPAN * (w - lw - 2), col = Object.fromEntries(APPS.map(a => [a[0], a[2]])), ly = ST.length * 32 + 16;
@@ -83,7 +104,15 @@
       s.d.steps.forEach(st => { const c = st.tool === 'wait' ? DITH : st.tool === 'end_day' ? null : col[s.appOf(st)] || GREY; if (c) g += `<rect x="${x(st.t0)}" y="${y + 2}" width="${Math.max(x(st.t1) - x(st.t0), .6)}" height="22" fill="${c}"/>`; });
     });
     for (let hr = T0 / 60; hr <= T1 / 60; hr += full ? 1 : 2) g += `<text x="${x(hr * 60)}" y="${ly}" text-anchor="${hr * 60 === T1 ? 'end' : hr * 60 === T0 ? 'start' : 'middle'}">${hour(hr, true)}</text>`;
-    return svg(w, ly + 4, 'Each model\'s day as a strip of time, coloured by the app it was in, with waiting and time after going home.', g) + key(APPS.map(a => [a[2], a[1]]).concat([[DKEY, 'waiting'], ['#fff', 'gone home']]));
+    const hover = (lx, ly) => {
+      const i = Math.min(ST.length - 1, Math.max(0, Math.floor(ly / 32))), s = ST[i], t = tAt(lx, lw, w - 2);
+      const st = s.d.steps.find(z => z.t0 <= t && t < z.t1) || (t >= s.home ? s.d.steps.find(z => z.tool === 'end_day') : null);
+      if (!st) return null;
+      const app = (APPS.find(a => a[0] === s.appOf(st)) || [])[1], home = st.tool === 'end_day', x0 = x(st.t0), bw2 = Math.max(x(Math.min(st.t1, T1)) - x0, 2);
+      return { t: home ? s.home : st.t0, i, tip: `<b>${esc(who[i])}, ${fmt(t)}</b><span>${esc(DOING[st.tool] || st.tool.replace(/_/g, ' '))}${app && st.tool === 'read' ? ' in ' + app : ''}</span>` + (home ? '' : `<span>${fmt(st.t0)} to ${fmt(st.t1)}, ${Math.round(st.t1 - st.t0)} min</span>`),
+        g: `<rect x="${x0}" y="${i * 32 + 2}" width="${bw2}" height="22" fill="none" stroke="#fff" stroke-width="3"/><rect x="${x0}" y="${i * 32 + 2}" width="${bw2}" height="22" fill="none" stroke="${INK}" stroke-width="1.5"/><line x1="${x(t)}" x2="${x(t)}" y1="${i * 32 - 2}" y2="${i * 32 + 28}" stroke="${INK}"/>` };
+    };
+    return { hover, html: svg(w, ly + 4, 'Each model\'s day as a strip of time, coloured by the app it was in, with waiting and time after going home.', g) + key(APPS.map(a => [a[2], a[1]]).concat([[DKEY, 'waiting'], ['#fff', 'gone home']])) };
   };
   const unread = (w, h) => {
     const L = 24, R = 8, T = 8, B = 22, x = t => L + (t - T0) / SPAN * (w - L - R), ser = ST.map(s => {
@@ -94,7 +123,13 @@
     for (let v = 0; v <= max; v += 10) g += `<text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${v}</text>`;
     for (let hr = T0 / 60; hr <= T1 / 60; hr += 2) g += `<text x="${x(hr * 60)}" y="${y(0) + 17}" text-anchor="middle">${hour(hr, false)}</text>`;
     ser.map((s, k) => `<path d="M${x(T0)},${y(0)}${s.map(([t, v]) => `H${x(t)}V${y(v)}`).join('')}H${x(T1)}" fill="none" stroke="${COL[k]}" stroke-width="${k ? 2 : 3}"/>`).reverse().forEach(p => { g += p; });
-    return svg(w, h, 'Step chart of unread messages through the day. ' + ser.map((s, k) => `${who[k]} ends with ${s.length ? s.at(-1)[1] : 0} unread`).join(', ') + '.', g) + modelKey;
+    const hover = (lx, ly) => {
+      const t = tAt(lx, L, w - R), v = ser.map(s => { let n = 0; for (const [u, c] of s) if (u <= t) n = c; return n; });
+      let i = 0; v.forEach((p, j) => { if (Math.abs(y(p) - ly) < Math.abs(y(v[i]) - ly)) i = j; });
+      return { t, i, tip: `<b>${fmt(t)}</b>` + v.map((p, j) => `<span>${sw(COL[j])}${esc(who[j])}: ${p} unread</span>`).join(''),
+        g: `<line x1="${x(t)}" x2="${x(t)}" y1="${T}" y2="${y(0)}" stroke="${INK}" stroke-dasharray="2 2"/>` + v.map((p, j) => `<circle cx="${x(t)}" cy="${y(p)}" r="${j === i ? 5 : 3.5}" fill="${COL[j]}" stroke="#fff" stroke-width="1.5"/>`).join('') };
+    };
+    return { hover, html: svg(w, h, 'Step chart of unread messages through the day. ' + ser.map((s, k) => `${who[k]} ends with ${s.length ? s.at(-1)[1] : 0} unread`).join(', ') + '.', g) + modelKey };
   };
   const ledger = () => {
     const keys = [...new Map(M.flatMap(d => d.ledger).sort((a, b) => a.t - b.t).map(e => [e.key, e.why])).entries()];
@@ -111,8 +146,8 @@
     return `<table><tr><th>By the numbers</th>${who.map(w => `<th>${esc(w)}</th>`).join('')}</tr>` + rows.map(([l, f]) => `<tr><td>${l}</td>${ST.map(s => `<td>${f(s)}</td>`).join('')}</tr>`).join('') + '</table>';
   };
   const FIG = {
-    apps: w => pair(APPS.map(a => [a[1], ...ST.map(s => s.app[a[0]] || 0)]), w, 62, 'Bar chart of minutes in each app, per model.') + modelKey,
-    tools: w => pair(TOOLS.map(a => [a[1], ...ST.map(s => s.tool[a[0]] || 0)]).concat([['Everything else', ...ST.map(s => s.d.steps.length - TOOLS.reduce((n, a) => n + (s.tool[a[0]] || 0), 0))]]), w, 120, 'Bar chart of tool calls by kind, per model.') + modelKey,
+    apps: w => { const r = pair(APPS.map(a => [a[1], ...ST.map(s => s.app[a[0]] || 0)]), w, 62, 'Bar chart of minutes in each app, per model.', () => 'min'); r.html += modelKey; return r; },
+    tools: w => { const r = pair(TOOLS.map(a => [a[1], ...ST.map(s => s.tool[a[0]] || 0)]).concat([['Everything else', ...ST.map(s => s.d.steps.length - TOOLS.reduce((n, a) => n + (s.tool[a[0]] || 0), 0))]]), w, 120, 'Bar chart of tool calls by kind, per model.', v => v === 1 ? 'call' : 'calls'); r.html += modelKey; return r; },
     pts: w => points(w, 150, 0), day, strip, big: w => points(w, w < 560 ? 220 : 260, 1), unread: w => unread(w, 170), ledger, nums,
   };
 
@@ -143,7 +178,7 @@
     },
   };
   const QS = new URLSearchParams(location.search), FP = ['face', 'note'].filter(k => QS.get(k)).map(k => `&${k}=${encodeURIComponent(QS.get(k))}`).join('');
-  const END = /^e[0-4]$/.test(QS.get('e')) ? QS.get('e') : 'e1';
+  const END = /^e[0-4]$/.test(QS.get('e')) ? QS.get('e') : 'e4';
   const vq = new URLSearchParams(location.search).get('v'), VID = VARIANTS[vq] ? vq : 'a', SPEC = VARIANTS[VID];
   board.dataset.v = VID;
   for (const [n, e] of Object.entries(blocks)) if (!SPEC[n]) { e.remove(); delete blocks[n]; delete FIG[n]; }
@@ -210,7 +245,8 @@
     try { frame.contentDocument.fonts.ready.then(() => drawLines()); } catch (e) {}
   });
   setInterval(drawLines, 700);
-  const draw = () => { for (const [n, f] of Object.entries(FIG)) { const el = $('.fig', blocks[n]), w = el.clientWidth; if (w) el.innerHTML = f(w); } };
+  const HOV = {};
+  const draw = () => { for (const [n, f] of Object.entries(FIG)) { const el = $('.fig', blocks[n]), w = el.clientWidth; if (!w) continue; const r = f(w); el.innerHTML = typeof r === 'string' ? r : r.html; HOV[n] = r.hover; } };
   const scale = () => {
     if (!wide.matches) { board.style.transform = board.style.marginLeft = wrap.style.height = ''; return; }
     for (let i = 0; i < 2; i++) {
@@ -248,12 +284,42 @@
     if (!done) frame.src = `tenure/index.html?shift=${encodeURIComponent(name)}` + FP + (t != null ? `&t=${t}` : still ? '&play=0' : '');
     btns.forEach((b, j) => b.setAttribute('aria-pressed', j === i));
   };
-  board.addEventListener('click', e => {
-    const b = e.target.closest('.at');
-    if (!b) return;
-    play(+b.dataset.i, Math.max(T0, +b.dataset.t - 3));
+  const watch = (i, t) => {
+    play(i, Math.max(T0, t));
     const r = frame.getBoundingClientRect();
     if (r.top < 0 || r.bottom > innerHeight) frame.scrollIntoView({ block: 'center', behavior: still ? 'auto' : 'smooth' });
+  };
+  const tip = document.createElement('div');
+  tip.id = 'tip'; tip.hidden = true; tip.setAttribute('role', 'tooltip');
+  document.body.append(tip);
+  let hv = null;
+  const hit = e => {
+    const sv = e.target.closest && e.target.closest('.fig svg'), b = sv && sv.closest('[data-b]'), f = b && HOV[b.dataset.b];
+    if (!f) return null;
+    const r = sv.getBoundingClientRect(), h = f((e.clientX - r.left) * sv.getAttribute('width') / r.width, (e.clientY - r.top) * sv.getAttribute('height') / r.height);
+    return h && { ...h, sv };
+  };
+  const unhover = () => { tip.hidden = true; if (hv) { $('.hov', hv.sv).innerHTML = ''; hv.sv.style.cursor = ''; } hv = null; };
+  board.addEventListener('pointermove', e => {
+    const h = hit(e);
+    if (!h) return unhover();
+    if (hv && hv.sv !== h.sv) unhover();
+    hv = h;
+    $('.hov', h.sv).innerHTML = h.g || '';
+    h.sv.style.cursor = h.t != null ? 'pointer' : 'default';
+    tip.innerHTML = h.tip + (h.t != null ? `<small>Click to watch ${esc(who[h.i])} at ${fmt(h.t)}</small>` : '');
+    tip.hidden = false;
+    const tw = tip.offsetWidth, th = tip.offsetHeight;
+    tip.style.left = (e.clientX + 16 + tw > innerWidth - 8 ? e.clientX - 16 - tw : e.clientX + 16) + 'px';
+    tip.style.top = (e.clientY + 18 + th > innerHeight - 8 ? e.clientY - 12 - th : e.clientY + 18) + 'px';
+  });
+  board.addEventListener('pointerleave', unhover);
+  addEventListener('scroll', unhover, { passive: true });
+  board.addEventListener('click', e => {
+    const b = e.target.closest('.at');
+    if (b) return watch(+b.dataset.i, +b.dataset.t - 3);
+    const h = hit(e);
+    if (h && h.t != null) { unhover(); watch(h.i, h.t); }
   });
 
   layout();
