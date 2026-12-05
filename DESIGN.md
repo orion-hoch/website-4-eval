@@ -156,3 +156,5 @@ Changes in all three, from the design review: line ends sit on the edge of the s
 ## Hosting
 
 `Dockerfile`, `Caddyfile` and `railway.json` in this folder serve the site with Caddy on Railway's port. The image holds only the front page, the How it works page, `bench.css`, `bench.js`, the logo and `tenure/`. Sketches, the board, the green page and these notes do not ship.
+
+The site's repo is https://github.com/orion-hoch/website-4-eval (public), the owner's choice for everything about the site. Its root is this folder: in hack-ai it is pushed with `git subtree split --prefix=tsbench-site -b site-main` and `git push site site-main:main`, so no other hack-ai work goes into the public repo. Railway deploys from that repo's main. The team repo stays watch-only.
