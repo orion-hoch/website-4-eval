@@ -1,4 +1,4 @@
-# TravelingSalesmanBench site: design rules
+# SalesmanBench site: design rules
 
 ## Fixed by the owner
 
@@ -63,7 +63,7 @@ Rules from that:
 - The salesman appears as one bounded, sharp object (the lens cut from the copy as a round disc), at or below the size the source holds up at. Never stretched to fill, never cropped by the window.
 - His colours, flatness and roughness set the rest of the page: black sheets on green, plain charts, one typeface.
 
-What the page is now: `index.html`, `site.css`, `site.js`, `data.js`. The rounds are at `board.html`.
+What that page was: now kept as `green.html`, with `site.css`, `site.js`, `data.js`. The rounds are at `board.html`.
 
 ## Pivot: the site is built on the work sandbox (owner)
 
@@ -99,12 +99,30 @@ Rules from that:
 - The wordmark reads SalesmanBench. The viewer still calls itself Tenure inside the machine (my note: not yet decided whether that changes).
 - The logo is `assets/man-pixel.svg` at 31 by 36 pixels, shown at 54px high in round 6 (the size is my choice).
 
-## Round 6 (open)
+## Round 6: picked (owner)
 
-Three riffs on 5b's layout with 5d's charts, all in `sketches/6.html`. Each has the live replay, seven charts (minutes in each app, tool calls, where the day went, the day minute by minute, points earned through the day, points so far, unread messages) and two tables (what earned points, by the numbers). One sticky note says the on-screen note is hand-written from the recording.
+Three riffs on 5b's layout with 5d's charts, all in `sketches/6.html`: 6a charts in grey bevel windows around a centred machine, 6b charts as bare ink with the machine flush right, 6c charts on white printed sheets pinned around a smaller machine.
 
-- 6a: charts in grey bevel windows around a centred machine.
-- 6b: charts as bare ink on the paper, machine flush right, text column on the left.
-- 6c: charts on white printed sheets pinned around a smaller machine.
+- Kept: 6c, the pinned sheets.
+- Not taken up: 6a and 6b. (6b was my pick.)
 
-No pick yet. My pick is 6b: the machine is the only bevelled thing on the page, so it stays the subject.
+Rules from that:
+- Charts and tables sit on white sheets with a thin grey edge and a hard offset shadow, on the paper ground `#efece5`.
+- The machine is the only bevelled object. The one exception is the pair of buttons that switch the machine, because they are controls for it (my choice).
+- Thin leader lines run from a sheet to the part of the machine it explains.
+
+## The site address (owner)
+
+The site will live at salesmen.dev. The page's canonical link and share address point there.
+
+## The build of 6c
+
+`index.html`, `bench.css`, `bench.js`. The old green page is kept as `green.html` with `site.css`, `site.js`, `data.js`.
+
+What it holds: the live replay, seven charts, two tables, one sticky note, all computed in the browser from `tenure/shifts/*.json`. A new recorded shift listed in `tenure/shifts/index.json` shows up as another series without code changes.
+
+Choices in the build that are mine, not the owner's:
+- At 1280 wide and up the page is a 1440 canvas scaled to the window. Each sheet has a fixed left edge and width, and sits a fixed gap below the sheets above it, so a sheet that grows pushes its neighbours down and nothing overlaps.
+- Below 1280 it is an ordinary column: headline, machine, note, then the sheets in two columns, one on a phone. No leader lines there, and the small points chart is dropped because the large one says the same.
+- Two controls tie the charts to the machine: buttons that choose whose day it replays, and the times in the points table, which jump the replay to three minutes before that moment.
+- The footer credits the photo the walking man is traced from, which its licence requires.

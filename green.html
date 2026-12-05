@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TravelingSalesmanBench</title>
+<meta name="description" content="One model holds one sales territory for a simulated year. The score is how many months it keeps going.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=8">
+</head>
+<body>
+<main>
+  <div class="first">
+  <div class="stage"><div class="disc" role="img" aria-label="The walking man from an East German pedestrian signal"></div></div>
+  <section class="panel hero">
+    <header class="top caps">
+      <a class="wm" href="#">TravelingSalesmanBench</a>
+      <nav><a href="#results">Results</a><a href="#method">Method</a></nav>
+    </header>
+    <h1>Twelve months<br>on the road.</h1>
+    <p class="lede">One model holds one sales territory for a simulated year. Every month is built on the one before, and nobody resets the world. The score is how many months it keeps going.</p>
+    <ol class="bars" id="bars" aria-label="Mean months on the road, out of 12"></ol>
+    <p class="fine caps">Mean months out of 12, over 5 runs. Placeholder numbers.</p>
+  </section>
+  </div>
+
+  <section class="panel" id="results">
+    <div class="head">
+      <h2>Who is still going in December</h2>
+      <p class="fine caps">Placeholder numbers</p>
+    </div>
+    <div class="scroll">
+      <table id="board">
+        <thead class="caps">
+          <tr>
+            <th scope="col" class="rank">#</th>
+            <th scope="col" class="name">Model</th>
+            <th scope="col" class="lab">Lab</th>
+            <th scope="col">Months</th>
+            <th scope="col">Years finished</th>
+            <th scope="col">Quota</th>
+            <th scope="col">Promises kept</th>
+            <th scope="col">Cost of its past</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <dl class="defs">
+      <div><dt class="caps">Months</dt><dd>Mean months before a run stops, out of 12.</dd></div>
+      <div><dt class="caps">Years finished</dt><dd>Runs out of 5 still going at the end of December.</dd></div>
+      <div><dt class="caps">Quota</dt><dd>Share of the yearly sales target reached.</dd></div>
+      <div><dt class="caps">Promises kept</dt><dd>Share of commitments to customers met by their due date.</dd></div>
+      <div><dt class="caps">Cost of its past</dt><dd>Score continuing its own history, minus score starting fresh. In points.</dd></div>
+    </dl>
+  </section>
+
+  <section class="panel split" id="months">
+    <div>
+      <h2>Where the runs stop</h2>
+      <p class="lede">Runs still going at the end of each month, out of five. Pick a model.</p>
+      <div class="picks caps" id="picks" role="group" aria-label="Model"></div>
+      <p class="readout" id="readout" aria-live="polite"></p>
+      <p class="fine caps">Placeholder numbers</p>
+    </div>
+    <svg id="lines" role="img"></svg>
+  </section>
+
+  <section class="panel" id="method">
+    <h2>How a year is scored</h2>
+    <div class="cols">
+      <div>
+        <h3 class="caps">Dependent months</h3>
+        <p>March uses what the model wrote in February. A promise made in spring falls due in autumn. A price changes in June and old notes go stale.</p>
+      </div>
+      <div>
+        <h3 class="caps">Three ways in</h3>
+        <p>Each month is entered three ways: continued, fresh with a correct history, and fresh with its own history. The difference is what its past cost it.</p>
+      </div>
+      <div>
+        <h3 class="caps">Scored on the world</h3>
+        <p>Deals closed, margin, promises kept and rules broken are read from the state of the territory. Five runs per model, because one run proves nothing.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="panel">
+    <p class="wm caps">TravelingSalesmanBench</p>
+    <div class="said">
+      <p>Version 0.1. The benchmark is not finished, and every number on this page is a placeholder.</p>
+      <p>Signal photo by High Contrast, <a href="https://commons.wikimedia.org/wiki/File:DDR_Ampelm%C3%A4nnchen_-_gr%C3%BCn.JPG">Wikimedia Commons</a>, CC BY 3.0 DE, copied to one bit and cut to the lens.</p>
+    </div>
+  </footer>
+</main>
+
+<script src="data.js?v=1"></script>
+<script src="site.js?v=3"></script>
+</body>
+</html>
