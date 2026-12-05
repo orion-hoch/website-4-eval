@@ -164,6 +164,10 @@ Three looks, switched with `?p=` (remembered for the next page):
 - p2 Taskbar: the machine's grey bevel bar as header and footer, square line corners.
 - p3 Title bar: navy header and footer, navy curved lines.
 
+Later owner changes in this round:
+- GitHub links (header and footer) go to the project repo, https://github.com/justanotherinternetguy/frontier-ai-evals-revenue, not the site's repo. The project repo is private for now and will be public later, so the link shows GitHub's 404 to visitors until then.
+- The "Open the screen full size" link is gone, on every screen size. The full viewer still exists at `tenure/index.html` for anyone who goes there directly.
+
 ## How it works page
 
 `how-it-works.html`, linked from the top of the front page. It covers why the test exists, the seat, the day and its seven real messages, the time costs, every scoring rule with its points, the scripted checks behind the number, what the two recordings do and do not show, and what is being built next. Facts come from the eval's code and notes, and the scripted check table is from my own rerun of the eval's `run.py` on day version 1.1 (10 seeds, loads 0 1 2 4 6).

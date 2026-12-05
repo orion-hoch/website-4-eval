@@ -236,7 +236,6 @@
     try { if (t != null && typeof w.load === 'function' && typeof w.seek === 'function') { w.load(name, t); done = true; } } catch (e) {}
     if (!done) frame.src = `tenure/index.html?shift=${encodeURIComponent(name)}` + (t != null ? `&t=${t}` : still ? '&play=0' : '');
     btns.forEach((b, j) => b.setAttribute('aria-pressed', j === i));
-    $('#full').href = `tenure/index.html?shift=${encodeURIComponent(name)}`;
   };
   board.addEventListener('click', e => {
     const b = e.target.closest('.at');
