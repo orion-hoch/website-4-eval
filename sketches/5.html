@@ -1,0 +1,125 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>5 · built on the work sandbox</title>
+<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&display=swap" rel="stylesheet">
+<style>
+  html { background: #0b0b0b; }
+  body { margin: 0; width: 1440px; height: 900px; position: relative; overflow: hidden; background: #efece5; color: #1c1c1a; font: 15px/1.4 Tahoma, Geneva, Verdana, sans-serif; }
+  body > * { position: absolute; }
+  iframe { border: 0; background: #efece5; }
+  .win { background: #c0c0c0; padding: 3px; box-shadow: inset -1px -1px #000, inset 1px 1px #dfdfdf, inset -2px -2px #808080, inset 2px 2px #fff; }
+  .tb { background: #000080; color: #fff; font-weight: 700; padding: 3px 6px; }
+  .in { background: #fff; box-shadow: inset 1px 1px #808080, inset -1px -1px #fff, inset 2px 2px #000, inset -2px -2px #dfdfdf; }
+  .up { background: #c0c0c0; box-shadow: inset -1px -1px #000, inset 1px 1px #fff, inset -2px -2px #808080, inset 2px 2px #dfdfdf; }
+  .hd span { background: #c0c0c0; padding: 2px 6px; box-shadow: inset -1px -1px #000, inset 1px 1px #fff, inset -2px -2px #808080; }
+  .g { display: grid; grid-template-columns: 1fr 50px 70px; }
+  .g span { padding: 2px 6px; }
+  .g .n { text-align: right; }
+  h1 { margin: 0; font-size: 46px; line-height: 1.05; font-weight: 700; letter-spacing: -.01em; }
+  p { margin: 0; }
+  .wm { font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 10px; }
+  .wm img { height: 33px; image-rendering: pixelated; }
+  .hand { font: 27px/1.1 'Gochi Hand', cursive; color: #2b2b2b; }
+  .note { background: #fff27a; color: #2b2b2b; font: 25px/1.14 'Gochi Hand', cursive; padding: 20px 18px 22px; box-shadow: 2px 3px 0 rgba(0, 0, 0, .2); }
+  .note::before { content: ''; position: absolute; left: 50%; top: -11px; width: 84px; height: 24px; margin-left: -42px; background: rgba(255, 255, 255, .55); border: 1px solid rgba(0, 0, 0, .08); transform: rotate(-2deg); }
+  .note u { text-underline-offset: 3px; }
+  .score { font-size: 40px; font-weight: 700; line-height: 1.1; }
+  .score small { font-size: 15px; font-weight: 400; }
+  .dim { color: #6b6a64; }
+  svg text { font: 11px Tahoma, Geneva, sans-serif; fill: #000; }
+</style>
+<body>
+<script>
+  const id = new URLSearchParams(location.search).get('v') || 'a';
+  document.title = '5' + id;
+  if (self === top) { const z = () => { document.documentElement.style.zoom = Math.min(innerWidth / 1440, innerHeight / 900) || 1; }; z(); addEventListener('resize', z); }
+  const add = (cls, html, l, t, w, h) => {
+    const e = document.createElement('div');
+    e.className = cls; e.innerHTML = html || '';
+    Object.assign(e.style, { left: l + 'px', top: t + 'px', width: w ? w + 'px' : '', height: h ? h + 'px' : '' });
+    document.body.append(e); return e;
+  };
+  const mon = (l, t, w, qs) => {
+    const f = document.createElement('iframe');
+    f.src = '../tenure/index.html?' + qs;
+    Object.assign(f.style, { left: l + 'px', top: t + 'px', width: w + 'px', height: w * .75 + 'px' });
+    document.body.append(f); return f;
+  };
+  const load = n => fetch('../tenure/shifts/' + n + '.json').then(r => r.json());
+  const NAME = 'TravelingSalesmanBench', MAN = '<img src="../assets/man-pixel.svg" alt="">', MARK = MAN + NAME;
+
+  (async () => {
+    const [S, H] = await Promise.all([load('sonnet_L2'), load('haiku_L2')]);
+    const top12 = S.meta.ceiling;
+    const rows = [S, H].map(d => `<div class="g"><span>${d.meta.model}</span><span class="n">${d.meta.load}</span><span class="n">${d.meta.score}</span></div>`).join('');
+
+    if (id === 'a') {
+      mon(0, 0, 1440, 'shift=sonnet_L2').style.height = '900px';
+      const o = add('', '', 150, 30, 760, 560);
+      Object.assign(o.style, { transform: 'scale(1.5)', transformOrigin: '0 0', font: '12px/1.35 Tahoma, Geneva, sans-serif', pointerEvents: 'none' });
+      o.innerHTML = `
+        <div class="win" style="position:absolute;left:300px;top:282px;width:226px">
+          <div class="tb">Leaderboard</div>
+          <div class="in" style="margin:8px 6px 6px;padding:2px"><div class="g hd"><span>Model</span><span>Load</span><span>Score</span></div>${rows}</div>
+          <div style="padding:0 8px 8px">2 shifts recorded. Out of ${top12}.</div>
+        </div>
+        <div style="position:absolute;left:0;right:0;bottom:7px;display:flex;justify-content:center;align-items:center;gap:7px;color:#a3a199;font-size:8px;letter-spacing:.34em;text-transform:uppercase"><img src="../assets/man-pixel.svg" alt="" style="height:15px;filter:invert(.68)">${NAME}</div>`;
+    }
+
+    if (id === 'b') {
+      add('wm', MARK, 40, 42);
+      add('', '<h1>Watch a model work a day.</h1>', 302, 36, 840);
+      mon(280, 150, 880, 'shift=sonnet_L2');
+      const say = (txt, l, t, w, align) => { const e = add('hand', txt, l, t, w); e.style.textAlign = align; };
+      say('the app it is in<br>right now', 30, 222, 250, 'right');
+      say('every tool call,<br>and the minutes it cost', 10, 650, 270, 'right');
+      say('its to-do list<br>(written by hand for now)', 1170, 196, 260, 'left');
+      say('how it is going', 1170, 560, 240, 'left');
+      say('the clock.<br>time is what runs out', 1170, 716, 260, 'left');
+      const L = [[290, 250, 408, 256], [290, 682, 450, 685], [1162, 226, 1108, 240], [1162, 574, 1074, 578], [1162, 742, 1112, 740]];
+      add('', `<svg width="1440" height="900">${L.map(([a, b, c, d]) => `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="#2b2b2b" stroke-width="2" stroke-linecap="round"/>`).join('')}</svg>`, 0, 0).style.pointerEvents = 'none';
+      add('', `<b>sonnet</b> ${S.meta.score} of ${top12} &nbsp;&nbsp;&nbsp; <b>haiku</b> ${H.meta.score} of ${top12} &nbsp;&nbsp;&nbsp; <span class="dim">load 2, one recorded shift each</span>`, 302, 836, 840);
+    }
+
+    if (id === 'c') {
+      add('wm', MARK, 40, 30);
+      const h = add('', '<h1>Same day. Same inbox. Two models.</h1>', 0, 76, 1440); h.style.textAlign = 'center';
+      mon(40, 168, 670, 'shift=sonnet_L2&t=14:15&play=0');
+      mon(730, 168, 670, 'shift=haiku_L2&t=14:15&play=0');
+      [[S, 40], [H, 730]].forEach(([d, l]) => { add('score', `${d.meta.model} ${d.meta.score} <small>of ${top12}</small>`, l, 690, 670).style.textAlign = 'center'; });
+      const bar = add('win', `<div style="display:flex;align-items:center;gap:6px;padding:3px;font-size:13px">
+        <span class="up" style="width:26px;height:24px;display:grid;place-items:center"><i style="border:6px solid transparent;border-left:9px solid #000;border-right:0"></i></span>
+        <span style="flex:1;height:24px;position:relative"><i style="position:absolute;left:0;right:0;top:10px;height:4px;box-shadow:inset 1px 1px #808080,inset -1px -1px #fff"></i><i class="up" style="position:absolute;left:62%;top:1px;width:12px;height:22px"></i></span>
+        <span style="padding:3px 10px;box-shadow:inset 1px 1px #808080,inset -1px -1px #fff">2:15 PM</span></div>`, 420, 770, 600);
+      add('dim', 'One clock runs both desks.', 420, 814, 600).style.textAlign = 'center';
+    }
+
+    if (id === 'd') {
+      mon(40, 44, 770, 'shift=sonnet_L2');
+      add('wm', MARK, 860, 58);
+      add('', '<h1>One work day,<br>on a clock.</h1>', 860, 112, 540);
+      add('', '<p>A model sits at one desk for a simulated day: mail, chat, CRM, calendar, files. Every action costs minutes. Points come from coded checks on the office, so no judge model is involved.</p>', 860, 232, 500);
+      add('score', `sonnet ${S.meta.score}<br>haiku ${H.meta.score.toFixed(1)}<br><small class="dim">of ${top12}. Load 2, one recorded shift each.</small>`, 860, 368, 500);
+      const W = 1340, Hh = 178, x = t => 46 + (t - 480) / 600 * (W - 46 - 150), y = p => 150 - p / top12 * 128;
+      const line = d => { let p = 0, s = `M${x(480)},${y(0)}`; d.ledger.forEach(e => { s += `H${x(e.t)}V${y(p += e.pts)}`; }); return s + `H${x(1080)}`; };
+      let g = '';
+      for (let hr = 8; hr <= 18; hr++) g += `<line x1="${x(hr * 60)}" x2="${x(hr * 60)}" y1="${y(0)}" y2="${y(0) + 4}" stroke="#000"/><text x="${x(hr * 60)}" y="${y(0) + 17}" text-anchor="middle">${hr % 12 || 12} ${hr < 12 ? 'AM' : 'PM'}</text>`;
+      g += `<line x1="${x(480)}" x2="${x(1080)}" y1="${y(0)}" y2="${y(0)}" stroke="#000"/>`;
+      g += `<line x1="${x(480)}" x2="${x(1080)}" y1="${y(top12)}" y2="${y(top12)}" stroke="#808080" stroke-dasharray="4 4"/><text x="${x(1080) + 8}" y="${y(top12) + 4}">${top12} possible</text>`;
+      g += `<path d="${line(H)}" fill="none" stroke="#808080" stroke-width="2"/><path d="${line(S)}" fill="none" stroke="#000080" stroke-width="3"/>`;
+      g += `<text x="${x(1080) + 8}" y="${y(S.meta.score) + 4}" font-weight="700">sonnet ${S.meta.score}</text><text x="${x(1080) + 8}" y="${y(H.meta.score) + 4}">haiku ${H.meta.score}</text>`;
+      let p = 0;
+      S.ledger.forEach(e => { p += e.pts; if (e.pts >= 10) g += `<text x="${x(e.t) + 6}" y="${y(p) - 5}" fill="#000080">+${e.pts} ${e.why}</text>`; });
+      add('win', `<div class="tb">Points earned through the day</div><div class="in" style="margin:6px;padding:2px"><svg width="${W}" height="${Hh}" style="display:block">${g}</svg></div>`, 40, 646, 1360);
+    }
+
+    if (id === 'e') {
+      mon(320, 130, 800, 'shift=sonnet_L2');
+      const st = (html, l, t, w, r) => { add('note', html, l, t, w).style.transform = `rotate(${r}deg)`; };
+      st(`<img src="../assets/man-pixel.svg" alt="" style="height:66px;display:block;margin-bottom:8px"><u>${NAME}</u><br><br>one model, one desk,<br>one work day`, 80, 100, 250, -3);
+      st(`<u>scores so far</u><br>sonnet ${S.meta.score}<br>haiku ${H.meta.score}<br>out of ${top12}`, 100, 470, 220, 2);
+      st('<u>how it is scored</u><br>coded checks on the office at 6pm. no judge model', 1110, 400, 250, 3);
+      st('space pauses.<br>arrows step one tool call', 1130, 690, 230, -2);
+    }
+  })();
+</script>

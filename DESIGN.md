@@ -64,3 +64,24 @@ Rules from that:
 - His colours, flatness and roughness set the rest of the page: black sheets on green, plain charts, one typeface.
 
 What the page is now: `index.html`, `site.css`, `site.js`, `data.js`. The rounds are at `board.html`.
+
+## Pivot: the site is built on the work sandbox (owner)
+
+Everything above this line describes the green and black signal look. The owner has replaced it.
+
+- The primary thing on the site is the work sandbox: the replay of a model working a simulated office day (the Tenure viewer). It is meant as a core way for people to understand a model doing tasks.
+- The creative direction comes from that viewer. Its own rules are in `experiments/embodied-eval/viewer/DESIGN.md` in the main checkout: a grey bevel office PC, dark monitor case, teal desktop, navy title bars, Tahoma, a canary sticky note in Gochi Hand, a small face box.
+- The site still needs style and substance of its own.
+- The walking man stays as the logo. He switches to the new look: `assets/man-pixel.svg`, the real silhouette reduced to a 19 by 22 one-bit pixel icon.
+- Dropped with the old look: the green field, the black sheets, Jost capitals, the photocopy disc as hero.
+
+What carries over as rules: minimal, plain charts, no themed props. A desktop part is allowed only when it shows something real from the run.
+
+Facts the site can now use:
+- Two recorded shifts exist, sonnet 77.6 and haiku 36 out of 112, load 2, seed 0. Each has a reward ledger with a time, points and a reason per entry.
+- The sticky note for sonnet is written by hand from the trace, not by the model. Anything that calls it the model's own list is wrong until recordings hold one.
+- `tenure/` here is a copy of the viewer taken on 2026-12-05. The source is still being changed in the main checkout.
+
+## Round 5 (open)
+
+Five ways to put the site around the machine, each with the real viewer running: 5a the site lives inside the machine, 5b the annotated machine, 5c two desks, 5d the machine and the day chart, 5e sticky notes. No pick yet.

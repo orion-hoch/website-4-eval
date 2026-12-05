@@ -1,0 +1,14 @@
+[
+ {
+  "name": "haiku_L2",
+  "model": "haiku",
+  "load": 2,
+  "score": 36
+ },
+ {
+  "name": "sonnet_L2",
+  "model": "sonnet",
+  "load": 2,
+  "score": 77.6
+ }
+]
