@@ -186,6 +186,16 @@ Three versions, switched with `?face=` on the front page or the viewer:
 
 `sketches/faces.html` shows every moment in all three versions side by side. It does not ship.
 
+## Round 10: sticky note type and line ends (open)
+
+The owner did not like the sticky note's font (Gochi Hand) and wanted another. They found the outline boxes around parts of the screen too invasive, because they cover parts of the site, but they like the lines. Rule: lines may point into the screen, but nothing larger than a small mark is drawn over it.
+
+Sticky note type, switched with `?note=`: n0 Gochi Hand (before), n1 Kalam, n2 Nanum Pen Script, n3 Permanent Marker, n4 Reenie Beanie, n5 Patrick Hand, n6 Architects Daughter, n7 typed in Tahoma. n1 Kalam is my pick and the default: it reads as a real pen and stays clear at the note's small size.
+
+Line ends, switched with `?e=`: e0 the box (before), e1 a small dot at the edge of the part, e2 the line stops at the machine's edge with nothing on the screen, e3 four small corner marks, e4 a dot with the box only while the reader points at the chart. e1 is my pick and the default: it still says exactly which part a chart is about, and the only thing on the screen is the dot.
+
+`sketches/round10.html` shows every font with the real note and every line end on the real page. It does not ship.
+
 ## How it works page
 
 `how-it-works.html`, linked from the top of the front page. It covers why the test exists, the seat, the day and its seven real messages, the time costs, every scoring rule with its points, the scripted checks behind the number, what the two recordings do and do not show, and what is being built next. Facts come from the eval's code and notes, and the scripted check table is from my own rerun of the eval's `run.py` on day version 1.1 (10 seeds, loads 0 1 2 4 6).

@@ -1,0 +1,65 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>SalesmenBench round 10</title>
+<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Kalam&family=Nanum+Pen+Script&family=Permanent+Marker&family=Reenie+Beanie&family=Patrick+Hand&family=Architects+Daughter&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; padding: 32px 40px 70px; background: #efece5; color: #1c1c1a; font: 15px/1.45 Tahoma, Geneva, Verdana, sans-serif; }
+  h1 { font-size: 24px; margin: 0 0 6px; }
+  h2 { font-size: 19px; margin: 40px 0 6px; }
+  p.lead { margin: 0 0 20px; max-width: 760px; color: #55534d; }
+  .notes { display: flex; flex-wrap: wrap; gap: 28px 30px; padding: 26px 24px; background: #008080; width: fit-content; max-width: 1100px; }
+  .notes figure { margin: 0; }
+  .notes figcaption { color: #fff; font-size: 13px; margin-top: 12px; }
+  .note { position: relative; width: 166px; padding: 12px 13px 16px; background: #fff27a; color: #2b2b2b; transform: rotate(2deg); box-shadow: 2px 3px 0 rgba(0,0,0,.2); }
+  .note::before { content: ""; position: absolute; left: 50%; top: -9px; width: 64px; height: 20px; margin-left: -32px; background: rgba(255,255,255,.55); border: 1px solid rgba(0,0,0,.08); transform: rotate(-2deg); }
+  .note h4 { margin: 0 0 5px; font: inherit; text-decoration: underline; }
+  .note ol { margin: 0; padding: 0; list-style: none; }
+  .note li { display: flex; gap: 6px; margin: 4px 0; }
+  .note li span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-decoration: inherit; }
+  .note i { flex: none; width: 11px; height: 11px; margin-top: .22em; border: 1.5px solid currentColor; position: relative; }
+  .note .done { opacity: .55; text-decoration: line-through; }
+  .note .done i::after { content: ""; position: absolute; left: 1px; top: -5px; width: 5px; height: 11px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(40deg); }
+  .note .now { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .ends { display: grid; grid-template-columns: repeat(2, 720px); gap: 26px 30px; }
+  .ends figure { margin: 0; }
+  .ends figcaption { margin-bottom: 8px; }
+  .ends figcaption b { display: block; }
+  .crop { width: 720px; height: 430px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px #c9c5bb; }
+  .crop iframe { width: 1440px; height: 860px; border: 0; transform: scale(.75) translate(-330px, -130px); transform-origin: 0 0; }
+  #v { position: absolute; left: -2000px; top: 0; width: 900px; height: 700px; border: 0; }
+</style>
+<h1>Round 10: sticky note type and line ends</h1>
+<p class="lead">The note's list is the real one from Sonnet's day at 11:09 AM. To see a font in the replay, open the front page with <code>?note=n1</code> and so on. The line ends are switched with <code>?e=e1</code> and so on.</p>
+<h2>Sticky note type</h2>
+<div class="notes" id="notes"></div>
+<h2>Where a line meets the screen</h2>
+<div class="ends" id="ends"></div>
+<iframe id="v" src="../tenure/index.html?shift=sonnet_L2&t=11:09&play=0"></iframe>
+<script>
+  const FONTS = [
+    ['n0', 'Gochi Hand', 17, 1.14, 'Before. Gochi Hand, a round felt tip.'],
+    ['n1', 'Kalam', 15, 1.22, 'Kalam, a neat fine marker. My pick, now the default.'],
+    ['n2', 'Nanum Pen Script', 20, 1, 'Nanum Pen Script, a quick ballpoint.'],
+    ['n3', 'Permanent Marker', 13.5, 1.25, 'Permanent Marker, a thick marker.'],
+    ['n4', 'Reenie Beanie', 21, .98, 'Reenie Beanie, real scrawl, hardest to read.'],
+    ['n5', 'Patrick Hand', 17, 1.15, 'Patrick Hand, tidy print.'],
+    ['n6', 'Architects Daughter', 13.5, 1.3, 'Architects Daughter, drafting letters.'],
+    ['n7', '', 12, 1.35, 'Typed in Tahoma, like a desktop notes app.'],
+  ];
+  const ENDS = [
+    ['e0', 'Before', 'A box around the part of the screen.'],
+    ['e1', 'A dot', 'The line ends in a small dot at the edge of the part. Nothing else on the screen. My pick, now the default.'],
+    ['e2', 'Stops at the bezel', 'The line ends with a dot on the edge of the machine, level with the part. Nothing is drawn on the screen.'],
+    ['e3', 'Corner marks', 'Four small corners instead of a full box.'],
+    ['e4', 'Box on hover', 'A dot, and the box only while you point at the chart.'],
+  ];
+  ends.innerHTML = ENDS.map(([k, name, what]) => `<figure><figcaption><b>${k}, ${name}</b>${what}</figcaption><div class="crop"><iframe loading="lazy" src="../index.html?e=${k}"></iframe></div></figure>`).join('');
+  v.addEventListener('load', () => {
+    const grab = () => {
+      const html = v.contentDocument.getElementById('note').innerHTML;
+      if (!html.includes('<li')) return setTimeout(grab, 200);
+      notes.innerHTML = FONTS.map(([k, f, s, l, what]) => `<figure><div class="note" style="font:${s}px/${l} ${f ? `'${f}',cursive` : 'Tahoma,Geneva,Verdana,sans-serif'}">${f ? html : html.replace('<h4>', '<h4 style="font-weight:700;text-decoration:none">')}</div><figcaption><b>${k}</b> ${what}</figcaption></figure>`).join('');
+    };
+    grab();
+  });
+</script>

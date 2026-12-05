@@ -45,7 +45,10 @@ svg { display: block; }
 #lines { display: none; position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
 #lines g .ln, #lines g .tg { transition: stroke-width .12s; }
 #lines g.hot .ln { stroke-width: 2.75; }
-#lines g.hot .tg { stroke-width: 3; fill: rgba(0, 0, 128, .1); }
+#lines g.hot .tg { stroke-width: 3; }
+#lines g.e0.hot .tg { fill: rgba(0, 0, 128, .1); }
+#lines g.e4 .bx { opacity: 0; transition: opacity .12s; }
+#lines g.e4.hot .bx { opacity: 1; }
 
 header.site .bar, footer.site .in { max-width: 980px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
 header.site .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; min-height: 72px; padding-top: 10px; padding-bottom: 10px; }

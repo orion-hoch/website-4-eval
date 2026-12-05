@@ -142,7 +142,8 @@
       strip: [760, ['day', 'pts', 34], 650], unread: [1010, ['strip', 30], 410], big: [40, ['ledger', 'tools', 'strip', 44], 950],
     },
   };
-  const FQ = new URLSearchParams(location.search).get('face'), FP = FQ ? '&face=' + encodeURIComponent(FQ) : '';
+  const QS = new URLSearchParams(location.search), FP = ['face', 'note'].filter(k => QS.get(k)).map(k => `&${k}=${encodeURIComponent(QS.get(k))}`).join('');
+  const END = /^e[0-4]$/.test(QS.get('e')) ? QS.get('e') : 'e1';
   const vq = new URLSearchParams(location.search).get('v'), VID = VARIANTS[vq] ? vq : 'a', SPEC = VARIANTS[VID];
   board.dataset.v = VID;
   for (const [n, e] of Object.entries(blocks)) if (!SPEC[n]) { e.remove(); delete blocks[n]; delete FIG[n]; }
@@ -153,7 +154,7 @@
         const e = d && d.querySelector(sel), r = e && e.getBoundingClientRect();
         return r && r.width ? { l: m.offsetLeft + r.left, t: m.offsetTop + r.top, r: m.offsetLeft + r.right, b: m.offsetTop + r.bottom } : null;
       };
-      return { tabs: at('#tabs'), status: at('#st'), clock: at('#clk'), face: at('.facebox') };
+      return { tabs: at('#tabs'), status: at('#st'), clock: at('#clk'), face: at('.facebox'), case: at('.case') };
     } catch (e) { return {}; }
   };
   const LOOK = { p1: ['round', INK], p2: ['square', INK], p3: ['curve', '#000080'] }[document.documentElement.dataset.p] || ['round', INK];
@@ -184,10 +185,19 @@
     if (force !== true && now === seen) return;
     seen = now;
     lines.innerHTML = Object.entries(SPEC).filter(([n, s]) => s[3] && T[s[3]] && blocks[n]).map(([n, s]) => {
-      const t = T[s[3]], R = { l: t.l - 3, t: t.t - 3, r: t.r + 3, b: t.b + 3 }, p = route(rect(blocks[n]), R, M), d = pathOf(p, mode);
-      const box = `x="${R.l}" y="${R.t}" width="${R.r - R.l}" height="${R.b - R.t}" rx="${mode === 'square' ? 0 : 3}" fill="none"`;
-      return `<g data-n="${n}"><path d="${d}" fill="none" stroke="#fff" stroke-width="4" stroke-opacity=".85"/><rect ${box} stroke="#fff" stroke-width="5" stroke-opacity=".85"/>` +
-        `<path class="ln" d="${d}" fill="none" stroke="${col}" stroke-width="1.5"/><rect class="tg" ${box} stroke="${col}" stroke-width="1.75"/>` +
+      const t = T[s[3]], R = { l: t.l - 3, t: t.t - 3, r: t.r + 3, b: t.b + 3 }, p = route(rect(blocks[n]), R, M);
+      const [a, z] = p.slice(-2), C = T.case;
+      if (END === 'e2' && C) { if (a[1] === z[1]) z[0] = z[0] < a[0] ? C.r : C.l; else z[1] = z[1] < a[1] ? C.b : C.t; }
+      const d = pathOf(p, mode), box = `x="${R.l}" y="${R.t}" width="${R.r - R.l}" height="${R.b - R.t}" rx="${mode === 'square' ? 0 : 3}" fill="none"`;
+      let under = '', over = '';
+      if (END === 'e0' || END === 'e4') { under = `<rect class="bx" ${box} stroke="#fff" stroke-width="5" stroke-opacity=".85"/>`; over = `<rect class="tg bx" ${box} stroke="${col}" stroke-width="1.75"/>`; }
+      if (END === 'e3') {
+        const k = 7, c = [[R.l, R.t, 1, 1], [R.r, R.t, -1, 1], [R.l, R.b, 1, -1], [R.r, R.b, -1, -1]].map(([x, y, i, j]) => `M${x + i * k},${y}H${x}V${y + j * k}`).join('');
+        under = `<path d="${c}" fill="none" stroke="#fff" stroke-width="5" stroke-opacity=".85"/>`; over = `<path class="tg" d="${c}" fill="none" stroke="${col}" stroke-width="2"/>`;
+      }
+      const tip = END === 'e3' || END === 'e0' ? '' : `<circle cx="${z[0]}" cy="${z[1]}" r="3" fill="${col}" stroke="#fff" stroke-width="1.5"/>`;
+      return `<g data-n="${n}" class="${END}"><path d="${d}" fill="none" stroke="#fff" stroke-width="4" stroke-opacity=".85"/>${under}` +
+        `<path class="ln" d="${d}" fill="none" stroke="${col}" stroke-width="1.5"/>${over}${tip}` +
         `<circle cx="${p[0][0]}" cy="${p[0][1]}" r="4" fill="${col}" stroke="#fff" stroke-width="1.5"/></g>`;
     }).join('');
   };
