@@ -1,53 +1,53 @@
 # Demo video: voice-over script, two minutes
 
-The video is silent; the team reads this over it. `at` is when the scene starts in `demo.mp4` and `hold` how long it stays, set for an easy pace (`timing.py`). The deck has more slides than the video shows. Numbers are from the team repo at commit 5a6d8fb: `results/v1/summary.md`, `README.md`, `writeup/related.md`. Three versions are in `script_versions.md`; this is version A. The earlier 2:00 and 5:17 versions are in git history.
+The video is silent; the team reads this over it. `at` is when the scene starts in `demo.mp4` and `hold` how long it stays, set for an easy pace (`timing.py`). The deck has more slides than the video shows. Numbers are from the team repo at commit 5a6d8fb: `results/v1/summary.md`, `README.md`, `writeup/related.md`. Three versions are in `script_versions.md`; this is the plain version; A, B and C are alternatives. The earlier 2:00 and 5:17 versions are in git history.
 
 ## 1 title (slide 1)
 at: 0:00
 hold: 10
-say: An AI sales agent sends a seventy-four thousand dollar quote, logs off, and never reads the reply. This is SalesmenBench.
+say: This is SalesmenBench, our entry for the Revenue track. It tests AI agents doing a sales job in a simulated office.
 
 ## 2 frontier (slide 2)
 at: 0:10
-hold: 16
-say: Benchmarks like Revenue Bench and CRMArena-Pro give an agent one task in one world and grade it once. None puts it in a sales job that runs for days, where customers cancel, miss meetings and go quiet.
+hold: 14
+say: These are the existing business benchmarks. They grade single tasks or single conversations. None of them runs a sales job over time, where customers cancel, miss meetings or stop replying.
 
 ## 3 problems (slide 3)
-at: 0:26
-hold: 17
-say: Grading once can't tell judgment from habit. A script that never reads the customer's message still averages point six eight. So every decision runs twice, in two worlds that differ by one fact. Right in both, or it doesn't count.
+at: 0:24
+hold: 11
+say: Grading one task once has two problems. It can't tell a real decision from a habit, and simulated customers are easier than real ones.
 
 ## 4 office (clip office)
-at: 0:43
-hold: 9
-say: The agent works a simulated office: email, chat, a CRM and a calendar, with mail arriving while it works.
+at: 0:35
+hold: 10
+say: This is our environment. The agent has email, chat, a CRM and a calendar, and the day runs on a clock.
 
 ## 5 pair (slide 6)
-at: 0:52
-hold: 18
-say: Here's that quote. Same actions in both worlds. In one, the customer dropped a team. In the other, the quote was fine. Sonnet never opened the reply: wrong in the first world, right by luck in the second, nine runs of nine.
+at: 0:45
+hold: 16
+say: Every decision is run in two versions that differ by one fact. Here, Sonnet sent the same quote in both and never read the reply. It was right in one version and wrong in the other.
 
 ## 6 score (slide 7)
-at: 1:10
-hold: 12
-say: Code grades what the agent changed: the CRM, the quote, who it told, never the wording. A wrong call scores zero, however well it's done.
+at: 1:01
+hold: 9
+say: Scoring is done by code, based on the final state of the office. A wrong decision scores zero.
 
 ## 7 measures (slide 8)
-at: 1:22
-hold: 10
-say: The headline number is how often a model is right in both worlds. Our reference agent scores one. The habit scores zero.
+at: 1:10
+hold: 9
+say: Our main measure is how often a model is right in both versions. A habit can't pass it.
 
 ## 8 results (slide 12)
-at: 1:32
-hold: 12
-say: Seven models, two hundred sixteen runs each. Sonnet is lowest, at point six nine. With six decision types, no gap is significant yet. Harder ones come next.
+at: 1:19
+hold: 11
+say: We ran seven models, 216 runs each. Most score near the top, and Sonnet scores lowest. The differences are not yet statistically significant.
 
 ## 9 site (clip charts)
-at: 1:44
+at: 1:30
 hold: 10
-say: Every run replays at salesmen dot dev, and one command regrades them all.
+say: Every run can be replayed on our site, and the results can be reproduced with one command.
 
 ## 10 close (slide 16)
-at: 1:54
+at: 1:40
 hold: 4
-say: SalesmenBench. Salesmen dot dev.
+say: That's SalesmenBench. Thanks for watching.
