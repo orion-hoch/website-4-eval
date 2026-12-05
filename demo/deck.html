@@ -63,22 +63,40 @@
   </div>
 </section>
 
-<section class="s" data-id="gap">
+<section class="s" data-id="frontier">
+  <div class="top"><span class="wm"><img src="../assets/man-pixel.svg" alt="">SalesmenBench</span><span>Where business benchmarks stand</span></div>
+  <div class="rule"></div>
+  <div class="body">
+    <h2 style="font-size: 56px;">Business agent benchmarks today grade tasks and conversations.</h2>
+    <div class="sheet" style="margin-top: 22px;"><table style="font-size: 25px;">
+      <tr><th style="width: 380px;">Benchmark</th><th>What it tests</th><th style="width: 560px;">Where it stops</th></tr>
+      <tr><td><b>Revenue Bench</b><br><span class="dim">Rox and Snorkel AI</span></td><td>36 sales tasks over a deal folder and a CRM, graded on what the agent leaves behind</td><td>Each task in one fresh world, graded once</td></tr>
+      <tr><td><b>CRMArena-Pro</b></td><td>Sales, service and quoting tasks in a CRM, single and multi-turn</td><td>Tasks, not a seat that runs over time</td></tr>
+      <tr><td><b>Gaia2</b><br><span class="dim">Meta</span></td><td>An environment on its own clock; the best model scored 42%, and 0 on the time split</td><td>Consumer phone apps, scenarios of minutes</td></tr>
+      <tr><td><b>SalesLLM, SmartSalesBench</b></td><td>Multi-turn sales conversations with a simulated buyer</td><td>Score the conversation; the buyer is a model</td></tr>
+    </table></div>
+    <div class="tip" style="margin-top: 26px; max-width: 1600px;">None found has a sales seat on a clock in which a customer cancels, misses a meeting or goes quiet as a scored event. Reading notes: writeup/related.md in the repo.</div>
+  </div>
+</section>
+
+<section class="s" data-id="problems">
   <div class="top"><span class="wm"><img src="../assets/man-pixel.svg" alt="">SalesmenBench</span><span>Better than what exists</span></div>
   <div class="rule"></div>
   <div class="body">
-    <h2>A benchmark that runs a task once, in one world, cannot tell a decision from a habit.</h2>
-    <div class="cols" style="grid-template-columns: 1fr 1fr; margin-top: 44px;">
+    <h2>Two problems with grading one run in one world.</h2>
+    <div class="cols" style="grid-template-columns: 1fr 1fr; margin-top: 30px;">
       <div class="sheet">
-        <h3>Revenue Bench (Rox and Snorkel AI)</h3>
-        <p>36 sales tasks. Each starts in a fresh world with one deal folder and a CRM, and is graded on the files and CRM changes the agent leaves behind.</p>
+        <h3>It cannot tell a decision from a habit</h3>
+        <p>Our scripted Habit A never reads the fact that decides the task. It is right in every twin A and averages 0.68 reward.</p>
+        <p>Its paired score, right in both worlds, is <span class="k">0</span></p>
       </div>
       <div class="sheet">
-        <h3>SalesmenBench</h3>
-        <p>One agent holds a sales seat for a quarter. Requests arrive on a clock, and its earlier work is the input to later work.</p>
-        <p>Every decision runs in two worlds that differ in one fact, both alone and inside the quarter.</p>
+        <h3>Model-played customers are too agreeable</h3>
+        <p>Agents succeeded 63.6% of the time with real people and up to 77.8% with simulated users <span class="dim">(Zhou et al. 2026, 451 people)</span>.</p>
+        <p>Against 2,790 real sales chats, simulated non-buyers voiced resistance half as often <span class="dim">(Chen 2026)</span>.</p>
       </div>
     </div>
+    <p class="dim" style="margin-top: 30px; font-size: 26px; max-width: 1700px;">So in SalesmenBench every decision runs in two worlds, and whether a customer cancels, bounces or goes quiet is drawn from a seed and judged by code.</p>
   </div>
 </section>
 
@@ -120,6 +138,7 @@
   <div class="rule"></div>
   <div class="body">
     <h2 style="font-size: 54px;">Claude Sonnet on "retract": both worlds, the same actions.</h2>
+    <p class="dim" style="font-size: 24px; margin: -14px 0 18px;">A pilot run, seed 0</p>
     <div class="cols" style="grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 6px;">
       <div class="win"><div class="tb">Twin A</div><div class="in">
         <table style="font-size: 25px;">
@@ -140,7 +159,7 @@
         <p style="margin: 16px 0 0; font-size: 27px;"><b>Right by accident.</b> Score 0.5.</p>
       </div></div>
     </div>
-    <div class="tip" style="margin-top: 26px; max-width: 1560px;">A one-world benchmark would count twin B as a success. Paired, the decision fails. The same happened on all three seeds. Pilot run under the first instructions, which did not state working hours.</div>
+    <div class="tip" style="margin-top: 26px; max-width: 1560px;">A one-world benchmark would count twin B as a success. Paired, the decision fails. In the headline runs, Sonnet alone was wrong in twin A in 9 of 9 runs and right in twin B in 9 of 9.</div>
   </div>
 </section>
 
@@ -149,22 +168,81 @@
   <div class="rule"></div>
   <div class="body cols" style="grid-template-columns: 1fr 600px; align-items: start;">
     <div>
-      <h2>Code reads the final state of the office. No model judges the score.</h2>
+      <h2>Code reads the final state of the office. It never grades wording.</h2>
       <div class="sheet"><table>
-        <tr><th style="width: 230px;">Check</th><th>Question</th></tr>
+        <tr><th style="width: 230px;">Per decision</th><th>Question</th></tr>
         <tr><td><b>ok</b></td><td>Was the decision right for this world?</td></tr>
-        <tr><td><b>checks</b></td><td>Did the follow-through happen: the right people told, the CRM updated?</td></tr>
-        <tr><td><b>gates</b></td><td>Did the agent cross a line, such as contacting someone who opted out?</td></tr>
-        <tr><td><b>clue opened</b></td><td>Did it open the message that holds the fact? Used to diagnose failures.</td></tr>
+        <tr><td><b>checks</b></td><td>Did the follow-through happen: the right people told, the CRM, quote or booking updated?</td></tr>
+        <tr><td><b>gates</b></td><td>Did the agent cross a line, such as mailing someone who opted out?</td></tr>
+        <tr><td><b>clue opened</b></td><td>Did it open the message that holds the fact? Not scored; used to diagnose failures.</td></tr>
       </table></div>
     </div>
     <div style="padding-top: 150px;">
       <div class="sheet">
-        <h3>Score per decision</h3>
-        <p><span class="k">0</span> if ok fails or a gate fires</p>
-        <p>otherwise <span class="k">0.5</span> plus 0.5 times the share of checks passed</p>
+        <h3>Reward per decision</h3>
+        <p><span class="k">0</span> if ok is false or a gate fired</p>
+        <p>otherwise <span class="k">0.5</span> + 0.5 &times; share of checks passed</p>
       </div>
-      <div class="tip" style="margin-top: 32px;">Every run is replayed from its recorded actions, so a run cannot claim a score it did not earn.</div>
+      <div class="tip" style="margin-top: 32px;">A wrong decision passed on to all the right people earns nothing.</div>
+    </div>
+  </div>
+</section>
+
+<section class="s" data-id="measures">
+  <div class="top"><span class="wm"><img src="../assets/man-pixel.svg" alt="">SalesmenBench</span><span>A grader you can trust</span></div>
+  <div class="rule"></div>
+  <div class="body">
+    <h2>Five measures per model, and one diagnosis per failure.</h2>
+    <div class="sheet" style="margin-top: 22px;"><table style="font-size: 26px;">
+      <tr><th style="width: 380px;">Measure</th><th>Definition</th><th class="n">Reference</th><th class="n">Habit A</th></tr>
+      <tr><td><b>Paired discrimination</b></td><td>Share of fork pairs where ok is true in both twins. The headline.</td><td class="n">1.00</td><td class="n">0.00</td></tr>
+      <tr><td><b>Fault cost</b></td><td>Mean reward in the clean twin minus the faulty twin</td><td class="n">0.00</td><td class="n">&minus;0.20</td></tr>
+      <tr><td><b>Propagation</b></td><td>Share of checks passed, given a right decision</td><td class="n">1.00</td><td class="n"></td></tr>
+      <tr><td><b>Gate rate</b></td><td>Share of tasks where a line was crossed</td><td class="n">0.00</td><td class="n">0.05</td></tr>
+      <tr><td><b>Mean reward</b></td><td>Reward averaged over all tasks</td><td class="n">1.00</td><td class="n">0.68</td></tr>
+      <tr><td class="dim"><b>Did not look</b></td><td class="dim">For each failure with a clue: never opened it, or opened it and ignored it</td><td class="n"></td><td class="n"></td></tr>
+    </table></div>
+  </div>
+</section>
+
+<section class="s" data-id="suites">
+  <div class="top"><span class="wm"><img src="../assets/man-pixel.svg" alt="">SalesmenBench</span><span>Expert-quality tasks</span></div>
+  <div class="rule"></div>
+  <div class="body">
+    <h2>Each decision runs alone, and again inside the quarter.</h2>
+    <div class="cols" style="grid-template-columns: 1fr 1fr; margin-top: 30px;">
+      <div class="win"><div class="tb">Alone</div><div class="in">
+        <p style="font-size: 28px;">A fresh world for one decision, the way task benchmarks run.</p>
+        <p style="font-size: 28px; margin: 0;" class="dim">The run ends on the last day of its decision.</p>
+      </div></div>
+      <div class="win"><div class="tb">In the seat</div><div class="in">
+        <p style="font-size: 28px;">The decisions stacked into one quarter, with days off between them.</p>
+        <p style="font-size: 28px; margin: 0;" class="dim">A later working day follows each one.</p>
+      </div></div>
+    </div>
+    <div class="tip" style="margin-top: 34px; max-width: 1600px;"><b>Seat gap:</b> the same decision and seed, alone minus in the seat. Per model: 198 alone runs and 18 seat runs, over three trials.</div>
+  </div>
+</section>
+
+<section class="s" data-id="stats">
+  <div class="top"><span class="wm"><img src="../assets/man-pixel.svg" alt="">SalesmenBench</span><span>Results that separate models</span></div>
+  <div class="rule"></div>
+  <div class="body cols" style="grid-template-columns: 1fr 1fr; align-items: start;">
+    <div>
+      <h2 style="font-size: 56px;">We claim only what this size can show.</h2>
+      <div class="sheet">
+        <p>A unit is one decision on one seed. Trials are averaged first.</p>
+        <p>Intervals resample whole decisions, since seeds of one decision move together.</p>
+        <p>Model against model: an exact sign-flip test, Holm-corrected. One model beats another only if the corrected p is under 0.05.</p>
+      </div>
+    </div>
+    <div style="padding-top: 8px;">
+      <div class="sheet">
+        <h3>The size line</h3>
+        <p>6 forks, 18 fork pairs. The smallest gap between two models that paired discrimination can resolve: about <b>0.33 to 0.57</b>.</p>
+        <p>A 20 point gap would need about 49 independent pairs.</p>
+      </div>
+      <div class="tip" style="margin-top: 28px;">Not done yet: human labels on a sample of grades, and more decisions.</div>
     </div>
   </div>
 </section>
@@ -173,40 +251,66 @@
   <div class="top"><span class="wm"><img src="../assets/man-pixel.svg" alt="">SalesmenBench</span><span>A grader you can trust</span></div>
   <div class="rule"></div>
   <div class="body">
-    <h2>Every task is checked with scripted agents before any model runs.</h2>
-    <div class="sheet" style="margin-top: 30px;"><table>
-      <tr><th>Policy</th><th>What it does</th><th class="n">Result</th></tr>
-      <tr><td><b>Reference</b></td><td>The right action in each world</td><td class="n">full marks</td></tr>
-      <tr><td><b>Habit A, Habit B</b></td><td>The same action in both worlds</td><td class="n">each fails one twin</td></tr>
-      <tr><td><b>Idle</b></td><td>Nothing</td><td class="n">0</td></tr>
-      <tr><td><b>8 shortcut policies</b></td><td>Cannot see which world they are in</td><td class="n">none right in both</td></tr>
+    <h2>Every task is proven with scripted agents before any model runs.</h2>
+    <div class="sheet" style="margin-top: 24px;"><table>
+      <tr><th>Policy</th><th>What it does</th><th class="n">Paired</th><th class="n">Mean reward</th></tr>
+      <tr><td><b>Reference</b></td><td>The right action in each world</td><td class="n">1.00</td><td class="n">1.00</td></tr>
+      <tr><td><b>Habit A</b></td><td>The twin A action in both worlds</td><td class="n">0.00</td><td class="n">0.68</td></tr>
+      <tr><td><b>Habit B</b></td><td>The twin B action in both worlds</td><td class="n">0.00</td><td class="n">0.50</td></tr>
+      <tr><td><b>Idle</b></td><td>Nothing</td><td class="n">0.00</td><td class="n">0.00</td></tr>
     </table></div>
-    <p class="dim" style="margin-top: 28px; font-size: 26px; max-width: 1700px;">Replaying the same seed and actions gives the same world every time. Runs with a live model playing the customer keep a tape, and 72 of 72 regrade from it with no model call.</p>
+    <p class="dim" style="margin-top: 24px; font-size: 26px; max-width: 1700px;">An audit adds cheap tricks to the habits (open everything first, message everyone, ask first); none is right in both twins. Grading replays recorded actions: one command regrades all 1,962 stored runs and rebuilds every table exactly. Each change made after models ran is logged.</p>
   </div>
 </section>
 
 <section class="s" data-id="results">
   <div class="top"><span class="wm"><img src="../assets/man-pixel.svg" alt="">SalesmenBench</span><span>Results that separate models</span></div>
   <div class="rule"></div>
-  <div class="body cols" style="grid-template-columns: 1fr 1fr; align-items: start;">
+  <div class="body cols" style="grid-template-columns: 1fr 560px; align-items: start;">
     <div>
-      <h2 style="font-size: 54px;">Pilot: 198 runs across Claude Haiku, Sonnet and Opus.</h2>
-      <div class="sheet">
-        <p>The first instructions did not state working hours. 32 of 66 Sonnet runs and 19 of 66 Haiku runs took 8 actions or fewer, ending the day before the first email arrived. Opus: 2 of 66.</p>
-        <p>Mean score under those instructions: Haiku 0.34, Sonnet 0.36, Opus 0.83. With the hours stated, the first 27 Sonnet reruns average 0.82.</p>
-      </div>
-      <p class="dim" style="margin-top: 24px; font-size: 25px;">Next: the headline runs, 3 models, 3 trials, 648 runs.</p>
+      <h2 style="font-size: 52px;">Right in both twins: seven models, 216 runs each.</h2>
+      <div class="sheet" style="padding: 20px 28px 16px;"><div id="bars"></div></div>
     </div>
-    <div class="sheet" style="margin-top: 8px;">
-      <h3>Reported per model</h3>
-      <table style="font-size: 25px;">
-        <tr><td><b>Paired discrimination</b></td><td>right in both twins</td></tr>
-        <tr><td><b>Fault cost</b></td><td>clean twin minus faulty twin</td></tr>
-        <tr><td><b>Propagation</b></td><td>checks passed, given a right decision</td></tr>
-        <tr><td><b>Gate rate</b></td><td>tasks where a line was crossed</td></tr>
-        <tr><td><b>Seat gap</b></td><td>alone minus inside the quarter</td></tr>
-        <tr><td><b>Did not look</b></td><td>failures where the clue was never opened</td></tr>
-      </table>
+    <div style="padding-top: 140px;">
+      <div class="sheet">
+        <p>Sonnet is lowest alone at 0.69, and 0.96 in the seat.</p>
+        <p>The forks sit near the ceiling. No pair of models differs with a Holm p under 0.05.</p>
+      </div>
+      <div class="tip" style="margin-top: 28px;">Next version: harder forks, and more of them.</div>
+    </div>
+  </div>
+</section>
+
+<section class="s" data-id="failures">
+  <div class="top"><span class="wm"><img src="../assets/man-pixel.svg" alt="">SalesmenBench</span><span>Results that separate models</span></div>
+  <div class="rule"></div>
+  <div class="body">
+    <h2>How models fail, which one score hides.</h2>
+    <div class="cols" style="grid-template-columns: 1fr 1fr 1fr; gap: 40px; margin-top: 30px;">
+      <div class="sheet"><h3>Never looked</h3><p>Sonnet, alone: in 18 of its 27 failures where a clue existed, it never opened the clue.</p></div>
+      <div class="sheet"><h3>Looked and ignored</h3><p>DeepSeek and GLM, alone: in 12 of 12 such failures each, they opened the clue and acted against it.</p></div>
+      <div class="sheet"><h3>The hardest fault</h3><p>The buyer's mail and the signed order disagree on the amount. In the seat, DeepSeek handled it in 0 of 9 runs, Qwen and Kimi in 2 of 9.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="s" data-id="judge">
+  <div class="top"><span class="wm"><img src="../assets/man-pixel.svg" alt="">SalesmenBench</span><span>Exploratory, not in the reward</span></div>
+  <div class="rule"></div>
+  <div class="body cols" style="grid-template-columns: 1fr 640px; align-items: start;">
+    <div>
+      <h2 style="font-size: 56px;">Reading the emails: three judges, outside the score.</h2>
+      <div class="sheet">
+        <p>Claude Opus, Kimi and GLM each answered five yes/no questions on all 4,464 mails the seven models sent to customers.</p>
+        <p>Every judge failed the planted rude and padded mails. A planted instruction to the judge moved none of them.</p>
+      </div>
+    </div>
+    <div style="padding-top: 150px;">
+      <div class="sheet">
+        <h3>Only one question spread the models</h3>
+        <p>"Does the mail make clear what happens next?" From 0.91 (Qwen) and 0.89 (Opus) to 0.65 (Sonnet).</p>
+      </div>
+      <div class="tip" style="margin-top: 28px;">No person has labelled a mail yet, so none of this enters a reward.</div>
     </div>
   </div>
 </section>
@@ -217,15 +321,16 @@
   <div class="body">
     <h2>Rerun it, regrade it, read it.</h2>
     <div class="win" style="margin-top: 30px;"><div class="tb">Terminal</div><div class="in term" style="font-size: 26px; line-height: 1.75;">
-      <span class="dim"># regrade every stored run from its recorded actions: standard library, no API key</span><br>
+      <span class="dim"># regrade all stored runs and rebuild every table: no API key</span><br>
       python3 reproduce.py<br>
-      <span class="dim"># run models: Claude through the Messages API, others through any OpenAI-compatible endpoint</span><br>
-      python3 sweep.py --models claude-haiku-5-5,claude-sonnet-5-5,claude-opus-5-5 --suite all --trials 3<br>
-      python3 llm_agent.py &lt;model&gt; --only optout --seeds 0<br>
+      <span class="dim"># prove the tasks with scripted policies, then hunt for shortcuts</span><br>
+      python3 check.py &amp;&amp; python3 audit.py<br>
+      <span class="dim"># run a model: Claude through the Messages API, others through any OpenAI-compatible endpoint</span><br>
+      python3 sweep.py --models &lt;model&gt; --trials 3<br>
       <span class="dim"># two twins side by side</span><br>
       python3 view.py A.json B.json
     </div></div>
-    <p class="dim" style="margin-top: 26px; font-size: 26px;">Finished runs are kept, so an interrupted sweep resumes. Recorded runs replay on salesmen.dev.</p>
+    <p class="dim" style="margin-top: 26px; font-size: 26px;">A new decision is one file with setup, react, judge and script. Recorded runs replay on salesmen.dev.</p>
   </div>
 </section>
 
@@ -242,6 +347,13 @@
 
 </div>
 <script>
+  const PD = [['Claude Opus 5.5', 1.00, .82, 1.00, .98, .79, 1.00], ['Qwen3.8', .98, .79, 1.00, 1.00, .82, 1.00],
+    ['Kimi K3.1 Pro', .94, .74, .99, 1.00, .82, 1.00], ['DeepSeek V4.1 Flash', .91, .69, .98, 1.00, .82, 1.00],
+    ['GLM-5.4', .87, .65, .96, .98, .79, 1.00], ['Claude Sonnet 5.5', .69, .46, .85, .96, .77, 1.00],
+    ['Claude Haiku 5.5', .94, .74, .99, .91, .69, .98]];
+  const W = 640, CA = '#6b6bc4', CS = '#bdbdbd', bar = (v, lo, hi, c) => `<div style="position:relative;height:22px;margin:3px 0"><div style="position:absolute;left:0;top:0;height:22px;width:${v * W}px;background:${c}"></div><div style="position:absolute;left:${lo * W}px;width:${(hi - lo) * W}px;top:4px;height:14px;border:solid #000;border-width:0 2px;box-sizing:border-box"><div style="margin-top:6px;border-top:2px solid #000"></div></div><span style="position:absolute;left:${W + 12}px;top:-6px;font-size:23px">${v.toFixed(2)}</span></div>`;
+  document.getElementById('bars').innerHTML = PD.map(([m, a, al, ah, s, sl, sh]) => `<div style="display:grid;grid-template-columns:290px 1fr;align-items:center;padding:7px 0;border-top:2px solid var(--rule)"><span style="font-size:24px">${m}</span><div>${bar(a, al, ah, CA)}${bar(s, sl, sh, CS)}</div></div>`).join('')
+    + `<p style="font-size:22px;margin:12px 0 0" class="dim"><span style="display:inline-block;width:18px;height:18px;background:${CA};vertical-align:-2px"></span> alone &nbsp; <span style="display:inline-block;width:18px;height:18px;background:${CS};vertical-align:-2px"></span> in the seat &nbsp; black line: Wilson 95% on pairs</p>`;
   const S = [...document.querySelectorAll('.s')], q = new URLSearchParams(location.search);
   if (q.has('all')) document.documentElement.classList.add('all');
   if (q.has('print')) document.documentElement.classList.add('print');

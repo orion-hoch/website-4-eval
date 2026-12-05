@@ -5,13 +5,17 @@ Goal (owner): a hackathon demo video with a slide deck, in the site's design, sh
 ## What gets made
 
 - `deck.html`: the slides, 1920x1080, arrow keys to move, in the site's look (paper, Tahoma, white sheets with the grey shadow, navy, the bevelled machine, the sticky note, the yellow tooltip). Also printed to `deck.pdf` for submission.
-- `script.md`: the scene list. For each scene: which slide or clip, how long it holds, and the caption drawn on a clip.
+- `script.md`: the voice-over the team reads, one block per scene, with the slide or clip, its start time and its hold. `timing.py` sets each hold from the words at 156 per minute plus 1.5 seconds.
 - `clips/`: screen recordings of the live site: the replay playing, and pointing at a chart then clicking to play that moment.
-- `demo.mp4`: slides and clips cut together, 1920x1080 at 30 fps, 2:10, with a silent audio track.
+- `demo.mp4`: slides and clips cut together, 1920x1080 at 30 fps, 5:17, with a silent audio track.
 
-## No voice (owner)
+## The team voices it (owner)
 
-The video carries no voice and no voice-over. The owner turned down the Kokoro narration of the first cut. So every scene has to read with the sound off: slides hold long enough to read, and the two site clips carry a caption in the site's tooltip style. The narrated version is in git history (commit "first cut") if it is ever wanted.
+No generated voice: the owner turned down the Kokoro narration of the first cut and the team records the voice-over from `script.md`. The silent cut's holds follow that script. The narrated first cut is in git history.
+
+## Scoring and the field get the most time (owner)
+
+After the team repo's headline runs (commit 5a6d8fb), the owner asked for more on the scoring and on where business benchmarks stand. Scoring now has five slides (reward per decision, the five measures, alone and seat, the statistics, the exploratory judge pass) and the field has two (the benchmarks today, the two problems). That made the video 5:17, against the two minutes in the repo's own `writeup/video.md`; the slides carry more than is said, so scenes can be dropped from `script.md` to shorten it.
 
 ## What the judges look for
 

@@ -1,7 +1,8 @@
 import { chromium } from 'playwright';
 import fs from 'fs';
 
-const W = '/work', SITE = 'https://salesmen.dev', what = process.argv[2] || 'all';
+const W = '/work', SITE = 'https://salesmen.dev';
+const what = process.argv.slice(1).find(a => ['all', 'shots', 'slides', 'pdf', 'clips'].includes(a)) || 'all';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const browser = await chromium.launch();
 const ctx = await browser.newContext({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
@@ -65,7 +66,9 @@ if (what === 'all' || what === 'shots') {
 if (what === 'all' || what === 'slides') {
   fs.mkdirSync(`${W}/slides`, { recursive: true });
   const p = await ctx.newPage();
-  for (let i = 1; i <= 10; i++) {
+  await p.goto(`file://${W}/site/demo/deck.html`, { waitUntil: 'networkidle' });
+  const n = await p.evaluate(() => document.querySelectorAll('.s').length);
+  for (let i = 1; i <= n; i++) {
     await p.goto(`file://${W}/site/demo/deck.html?s=${i}`, { waitUntil: 'networkidle' });
     await sleep(300);
     await p.screenshot({ path: `${W}/slides/${String(i).padStart(2, '0')}.png` });
