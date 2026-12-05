@@ -176,9 +176,12 @@
     }
     return d + `L${p.at(-1)}`;
   };
-  const drawLines = () => {
-    if (!wide.matches) { lines.innerHTML = ''; return; }
-    const T = targets(), M = rect(blocks.mon), [mode, col] = LOOK;
+  let seen = '';
+  const drawLines = force => {
+    if (!wide.matches) { lines.innerHTML = ''; seen = ''; return; }
+    const T = targets(), M = rect(blocks.mon), [mode, col] = LOOK, now = JSON.stringify([T, M]);
+    if (force !== true && now === seen) return;
+    seen = now;
     lines.innerHTML = Object.entries(SPEC).filter(([n, s]) => s[3] && T[s[3]] && blocks[n]).map(([n, s]) => {
       const t = T[s[3]], R = { l: t.l - 3, t: t.t - 3, r: t.r + 3, b: t.b + 3 }, p = route(rect(blocks[n]), R, M), d = pathOf(p, mode);
       const box = `x="${R.l}" y="${R.t}" width="${R.r - R.l}" height="${R.b - R.t}" rx="${mode === 'square' ? 0 : 3}" fill="none"`;
@@ -191,7 +194,11 @@
     blocks[n].addEventListener('mouseenter', () => { const g = lines.querySelector(`[data-n=${n}]`); if (g) g.classList.add('hot'); });
     blocks[n].addEventListener('mouseleave', () => { const g = lines.querySelector(`[data-n=${n}]`); if (g) g.classList.remove('hot'); });
   }
-  frame.addEventListener('load', () => setTimeout(drawLines, 60));
+  frame.addEventListener('load', () => {
+    setTimeout(drawLines, 60);
+    try { frame.contentDocument.fonts.ready.then(() => drawLines()); } catch (e) {}
+  });
+  setInterval(drawLines, 700);
   const draw = () => { for (const [n, f] of Object.entries(FIG)) { const el = $('.fig', blocks[n]), w = el.clientWidth; if (w) el.innerHTML = f(w); } };
   const scale = () => {
     if (!wide.matches) { board.style.transform = board.style.marginLeft = wrap.style.height = ''; return; }
@@ -217,7 +224,7 @@
       board.style.height = H + 'px';
       lines.setAttribute('width', 1440); lines.setAttribute('height', H);
     } else board.style.height = '';
-    drawLines();
+    drawLines(true);
     scale();
     board.classList.add('ready');
   };
