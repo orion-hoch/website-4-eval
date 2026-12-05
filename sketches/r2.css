@@ -1,0 +1,5 @@
+:root { --red: #ee1c14; --blk: #08080c; --grn: #28e68c; --wht: #f1eee7; }
+body { position: relative; text-transform: uppercase; }
+body > * { position: absolute; }
+.man { display: block; aspect-ratio: 1; background: currentColor; -webkit-mask: url(../assets/man-go.svg) center / contain no-repeat; mask: url(../assets/man-go.svg) center / contain no-repeat; }
+.man.stop { -webkit-mask-image: url(../assets/man-stop.svg); mask-image: url(../assets/man-stop.svg); }

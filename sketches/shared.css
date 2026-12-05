@@ -1,0 +1,10 @@
+html { background: #0b0b0b; }
+html, body { margin: 0; width: 1440px; height: 900px; overflow: hidden; }
+* { box-sizing: border-box; }
+.lamp { display: inline-block; width: var(--s, 22px); height: var(--s, 22px); border-radius: 50%; background: center / cover no-repeat; flex: none; }
+.lamp.go { background-image: url(../assets/lamp-go-on.jpg); }
+.lamp.stop { background-image: url(../assets/lamp-stop-on.jpg); }
+.lamp.go-off { background-image: url(../assets/lamp-go-off.jpg); }
+.lamp.stop-off { background-image: url(../assets/lamp-stop-off.jpg); }
+.muster { position: absolute; border: 2px solid currentColor; padding: 5px 10px 4px; font-size: 11px; line-height: 1.25; letter-spacing: .12em; text-transform: uppercase; transform: rotate(-5deg); opacity: .8; text-align: center; }
+.muster b { display: block; font-size: 15px; letter-spacing: .16em; }

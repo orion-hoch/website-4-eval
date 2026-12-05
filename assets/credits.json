@@ -1,0 +1,41 @@
+{
+ "lens-go.jpg": {
+  "title": "File:DDR Ampelmännchen - grün.JPG",
+  "author": "High Contrast",
+  "license": "CC BY 3.0 de",
+  "source": "https://commons.wikimedia.org/wiki/File:DDR_Ampelm%C3%A4nnchen_-_gr%C3%BCn.JPG",
+  "note": "also cropped into lamp-go-on.jpg and traced to one bit as xerox-black.png and xerox-lit.png"
+ },
+ "lens-stop.jpg": {
+  "title": "File:DDR Ampelmännchen - rot.JPG",
+  "author": "High Contrast",
+  "license": "CC BY 3.0 de",
+  "source": "https://commons.wikimedia.org/wiki/File:DDR_Ampelm%C3%A4nnchen_-_rot.JPG",
+  "note": "also cropped into lamp-stop-on.jpg"
+ },
+ "man-go.svg": {
+  "title": "File:Ampelmann Grün.svg",
+  "author": "Ampelmann.svg: German Democratic Republic / Karl Peglau (original design); Matthew Gates (SVG version) derivative work: MichaelFrey (talk)",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Ampelmann_Gr%C3%BCn.svg"
+ },
+ "man-stop.svg": {
+  "title": "File:Ampelmann Rot.svg",
+  "author": "Ampelmann.svg: German Democratic Republic / Karl Peglau (original design); Matthew Gates (SVG version) derivative work: MichaelFrey (talk)",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Ampelmann_Rot.svg"
+ },
+ "key-photo.png": {
+  "title": "Ampelmann with months",
+  "author": "supplied by the site owner",
+  "license": "owner",
+  "source": "attached reference, 512 px"
+ },
+ "lens-walk.jpg": {
+  "title": "File:DDR Ampelmännchen - grün.JPG",
+  "author": "High Contrast",
+  "license": "CC BY 3.0 de",
+  "source": "https://commons.wikimedia.org/wiki/File:DDR_Ampelm%C3%A4nnchen_-_gr%C3%BCn.JPG",
+  "note": "cropped to the lit lens"
+ }
+}

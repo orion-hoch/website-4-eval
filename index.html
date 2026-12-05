@@ -1,0 +1,31 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>TravelingSalesmanBench · directions</title>
+<style>
+  body { margin: 0; padding: 36px 44px 80px; background: #111113; color: #e9e6df; font: 15px/1.45 'Helvetica Neue', Helvetica, sans-serif; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .lead { margin: 0 0 30px; max-width: 900px; color: #a09d97; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 30px; }
+  .frame { aspect-ratio: 1440 / 900; overflow: hidden; background: #000; display: block; }
+  .frame iframe { width: 1440px; height: 900px; border: 0; transform: scale(var(--k, .46)); transform-origin: 0 0; pointer-events: none; }
+  h2 { font-size: 17px; margin: 10px 0 2px; }
+  h2 mark { background: #28e68c; color: #08080c; font-size: 12px; padding: 2px 6px; margin-left: 8px; }
+  p { margin: 0; max-width: 640px; }
+  p.t { color: #a09d97; }
+</style>
+<h1>TravelingSalesmanBench: round 2, five first screens</h1>
+<p class="lead">Sketches, not builds. Flat red, black and signal green, one typeface each, the two men as the only shapes. Click one to open it full size. Numbers are placeholders. Round 1 was rejected and is described in DESIGN.md.</p>
+<div class="grid" id="g"></div>
+<script>
+  const S = [
+    ['2a', 'The rank', 'Red field over a black band. One identical man per model, shoulder to shoulder, shrinking with the score. The leader walks, in green.', 'Closest to the Kraftwerk picture. Size is a loose way to read a number, so the figures below carry it.'],
+    ['2b', 'The regiment', 'Black page, a grey man for every month a model kept going, one red man where it broke, one green man for finishing.', 'The most informative chart and the most monotone. Colour is rare here, which is the point.'],
+    ['2c', 'Photocopy', 'A real DDR signal photo pushed to a hard one-bit copy on flat red, the lit man in green, and a ruled list.', 'The roughest, and the only texture comes from a real photograph. Loud for a page people read for a long time.'],
+    ['2d', 'Eight signals', 'Black page, one row of real lens photos edge to edge, one per model, with the number under each.', 'Real glass and repetition. Says pass or stop and nothing finer.'],
+    ['2e', 'Green block', 'A flat green field with the walker cut out in black, beside a plain black list.', 'The calmest and the easiest to build a long page from. The least rough.'],
+  ];
+  const fav = '2c';
+  g.innerHTML = S.map(([id, name, what, trade]) => `<div><a class="frame" href="sketches/${id}.html" target="_blank"><iframe src="sketches/${id}.html"></iframe></a><h2>${id} · ${name}${id === fav ? '<mark>my pick</mark>' : ''}</h2><p>${what}</p><p class="t">${trade}</p></div>`).join('');
+  const k = () => document.querySelectorAll('.frame').forEach(f => f.style.setProperty('--k', f.clientWidth / 1440));
+  k(); addEventListener('resize', k);
+</script>

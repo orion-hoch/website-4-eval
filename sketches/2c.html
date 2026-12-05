@@ -1,0 +1,30 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>2c · photocopy</title>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css?v=2">
+<link rel="stylesheet" href="r2.css">
+<style>
+  body { background: var(--red); color: var(--blk); font-family: 'Jost', sans-serif; }
+  .x { left: -170px; top: -330px; width: 1000px; height: 1285px; }
+  .lit { background: var(--grn); -webkit-mask: url(../assets/xerox-lit.png) 0 0 / 100% 100%; mask: url(../assets/xerox-lit.png) 0 0 / 100% 100%; }
+  .r { left: 900px; width: 496px; }
+  .wm { top: 36px; font-size: 17px; font-weight: 600; letter-spacing: .2em; display: flex; justify-content: space-between; }
+  .wm span { font-weight: 500; font-size: 14px; }
+  h1 { top: 104px; margin: 0; font-size: 76px; line-height: .92; font-weight: 600; letter-spacing: -.01em; }
+  .list { top: 318px; border-top: 4px solid var(--blk); }
+  .row { display: grid; grid-template-columns: 44px 1fr auto; align-items: baseline; height: 54px; line-height: 54px; border-bottom: 2px solid var(--blk); font-size: 18px; font-weight: 500; letter-spacing: .12em; padding: 0 12px; }
+  .row b { font-size: 32px; font-weight: 500; letter-spacing: 0; }
+  .row.first { background: var(--blk); color: var(--grn); }
+  .foot { top: 776px; font-size: 12px; font-weight: 500; letter-spacing: .2em; line-height: 1.7; }
+</style>
+<img class="x" src="../assets/xerox-black.png" alt="">
+<div class="x lit"></div>
+<div class="r wm">TravelingSalesmanBench <span>Method &nbsp; Runs</span></div>
+<h1 class="r">Twelve months.<br>No reset.</h1>
+<div class="r list" id="list"></div>
+<div class="r foot">Months on the road, of twelve<br>Placeholder numbers</div>
+<script src="data.js?v=5"></script>
+<script>
+  MODELS.forEach((m, k) => list.append(el('div', 'row' + (k ? '' : ' first'), `<span>${k + 1}</span><span>${m.n}</span><b>${m.walked.toFixed(1)}</b>`)));
+</script>
