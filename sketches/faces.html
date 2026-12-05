@@ -1,0 +1,58 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>SalesmenBench faces</title>
+<style>
+  body { margin: 0; padding: 32px 40px 70px; background: #efece5; color: #1c1c1a; font: 15px/1.45 Tahoma, Geneva, Verdana, sans-serif; }
+  h1 { font-size: 24px; margin: 0 0 6px; }
+  p.lead { margin: 0 0 24px; max-width: 760px; color: #55534d; }
+  table { border-collapse: collapse; }
+  th { text-align: left; font-size: 14px; padding: 0 18px 10px 0; vertical-align: bottom; }
+  td { padding: 8px 18px 8px 0; vertical-align: middle; border-top: 1px solid #d6d3cb; }
+  td.when { max-width: 330px; font-size: 14px; }
+  td.when b { display: block; font-size: 15px; }
+  .cell { width: 108px; height: 84px; display: grid; place-items: center; background: #c0c0c0; box-shadow: inset 1px 1px #808080, inset -1px -1px #fff; }
+  .cell svg { width: 100px; height: 75px; display: block; background: #fff; }
+  .cell.old svg { width: 96px; height: 72px; }
+  iframe { display: none; }
+</style>
+<h1>Faces, round 9</h1>
+<p class="lead">Each row is a moment in the recorded days and the face it gets. Now is the face on the live site. A changes the face only. B adds the object for what the model is doing: glasses to read, a pen to write, a headset on the call, a calculator for quotes, coffee while it waits, a hat to go home. To see one in the replay, open the front page with <code>?face=a</code>, <code>?face=b</code> or <code>?face=old</code>.</p>
+<table>
+  <thead><tr><th>Moment</th><th>Now</th><th>A, faces</th><th>B, faces and objects</th></tr></thead>
+  <tbody id="rows"></tbody>
+</table>
+<iframe id="v" src="../tenure/index.html?play=0&face=b"></iframe>
+<script>
+  const ROWS = [
+    ['read', 'inbox', 3, 'Reading', 'Checking the inbox, opening a message, looking up a deal.'],
+    ['bored', 'doc_read', 15, 'A long read', 'A 15-minute draft, like the one Haiku read at 9:29 AM. Yawns.'],
+    ['type', 'mail_send', 5, 'Writing', 'Sending mail or chat, changing a deal.'],
+    ['talk', 'meeting_attend', 30, 'On a call', 'The 11 AM pricing call with Wes.'],
+    ['money', 'quote_create', 8, 'Making a quote', 'Pricing seats for Hollis.'],
+    ['nervous', 'approval_request', 4, 'Asking for approval', 'Asking the manager or the director to approve a discount.'],
+    ['rejected', 'read', 1, 'Turned down', 'Reading "This does not fit what we have approved."'],
+    ['pleased', 'read', 1, 'Good news', 'Reading "Approved at $96,000."'],
+    ['surprised', 'inbox', 1, 'New mail', 'A message lands while it is working.'],
+    ['happy', 'crm_update', 2, 'Points', 'A check passes.'],
+    ['thrilled', 'quote_create', 8, 'Big points', 'A check worth 20 or more, like Hollis accepting the quote at 2:31 PM.'],
+    ['sad', 'mail_send', 5, 'Points lost', 'A mistake costs points.'],
+    ['idle', 'wait', 5, 'A short wait', 'Waiting for a reply.'],
+    ['doze', 'wait', 40, 'A long wait', 'Waiting twenty minutes or more.'],
+    ['home', 'end_day', 170, 'Going home', 'The first moments of going home.'],
+    ['sleep', 'end_day', 170, 'Gone home', 'The rest of the day.'],
+  ];
+  rows.innerHTML = ROWS.map(([m, , , name, when], i) => `<tr><td class="when"><b>${name}</b>${when}</td>` + ['old', 'a', 'b'].map(k => `<td><div class="cell ${k}"><svg id="f${i}${k}" viewBox="${k === 'old' ? '0 0 16 12' : '-2 -2 20 15'}" shape-rendering="crispEdges"></svg></div></td>`).join('') + '</tr>').join('');
+  v.addEventListener('load', () => {
+    const W = v.contentWindow;
+    const frame = ms => {
+      ROWS.forEach(([m, tool, len], i) => {
+        const age = ms % 3200;
+        document.getElementById(`f${i}old`).innerHTML = W.faceOld(m, ms);
+        document.getElementById(`f${i}a`).innerHTML = W.faceArt(m, ms, false, tool, len, age).html;
+        document.getElementById(`f${i}b`).innerHTML = W.faceArt(m, ms, true, tool, len, age).html;
+      });
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  });
+</script>

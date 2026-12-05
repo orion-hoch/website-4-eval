@@ -168,6 +168,24 @@ Later owner changes in this round:
 - GitHub links (header and footer) go to the project repo, https://github.com/justanotherinternetguy/frontier-ai-evals-revenue, not the site's repo. The project repo is private for now and will be public later, so the link shows GitHub's 404 to visitors until then.
 - The "Open the screen full size" link is gone, on every screen size. The full viewer still exists at `tenure/index.html` for anyone who goes there directly.
 
+## Round 9: faces (open)
+
+The owner asked for more expressive faces at specific parts of the replay, and said objects in the face were welcome (a pen while writing, glasses while reading).
+
+Each moment gets its own face, picked from the recording by rule, never by a fixed time: the tool being used, how long the step takes, the text of the message being read, a change in points, and a new message arriving. So any future recording gets faces without hand work.
+- Reading: eyes scan. A long read (10 minutes or more of a document): heavy lids and a yawn.
+- Reading a no ("does not fit", "declined", "not approved"): worried brows, wavy mouth, sweat. Reading a yes ("approved at", "accepted", "signed"): smile and blush.
+- Writing mail, chat or a deal change: eyes down. On the call: talking mouth, brows bob. A quote: dollar eyes and a grin. Asking for approval: shaking, sweat.
+- Points up: a hop and a smile, or for a gain of 20 or more, closed happy eyes, a grin and sparkles. Points down: a frown and a tear. A new message: wide eyes and a "!".
+- A short wait: eyes up. A long wait: nodding off. Going home: happy, then asleep.
+
+Three versions, switched with `?face=` on the front page or the viewer:
+- old: the face from before this round.
+- a: the new faces alone.
+- b (the default): the new faces with an object for what the model is doing. Glasses to read (off during a reaction, slipping down when bored), a pen to write, a headset on the call, a calculator for quotes, a mug while waiting, a hat to go home that tips over the eyes once asleep. My pick, because the object says what the model is doing before the caption is read.
+
+`sketches/faces.html` shows every moment in all three versions side by side. It does not ship.
+
 ## How it works page
 
 `how-it-works.html`, linked from the top of the front page. It covers why the test exists, the seat, the day and its seven real messages, the time costs, every scoring rule with its points, the scripted checks behind the number, what the two recordings do and do not show, and what is being built next. Facts come from the eval's code and notes, and the scripted check table is from my own rerun of the eval's `run.py` on day version 1.1 (10 seeds, loads 0 1 2 4 6).

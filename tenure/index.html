@@ -59,7 +59,7 @@ dd.hl{background:#000080;color:#fff}
 
 .pov{left:532px;top:284px;width:168px}
 .facebox{margin:8px auto 6px;width:108px;height:84px;display:grid;place-items:center}
-#face{width:96px;height:72px;display:block}
+#face{width:100px;height:75px;display:block;overflow:hidden}
 .th{margin:0 8px 8px;height:48px;overflow:hidden;text-align:center}
 
 .dlg{left:50%;top:140px;width:320px;margin-left:-160px;z-index:40}
@@ -119,7 +119,7 @@ dd.hl{background:#000080;color:#fff}
     </div>
     <div class="win pov">
       <div class="tb off" id="povname"></div>
-      <div class="facebox in"><svg id="face" viewBox="0 0 16 12" shape-rendering="crispEdges"></svg></div>
+      <div class="facebox in"><svg id="face" viewBox="-2 -2 20 15" shape-rendering="crispEdges"></svg></div>
       <div class="th" id="th"></div>
     </div>
     <div class="win dlg" id="dlg" hidden>
@@ -276,26 +276,135 @@ function thought(s){
   }
   return s.tool;
 }
+const FACE=['old','a','b'].includes(q.get('face'))?q.get('face'):'b';
+const LOOKS=['read','inbox','crm_get','crm_list','doc_list','doc_read','calendar'],PENS=['mail_send','chat_send','crm_update','meeting_book'];
+const BAD=/does not fit|declin|reject|cannot accept|not approved|unable to/i,GOOD=/approved at|accepted|countersigned|signed/i;
+let react=null,prevPts=null,prevArr=null,prevT=null;
 function mood(s,p){
   if(!s)return 'sleep';
-  const pts=D.ledger.filter(e=>(e.t===s.t1&&p>.7)||(e.t===s.t0&&p<.35)).reduce((a,e)=>a+e.pts,0);
-  if(pts>0)return 'happy';
-  if(pts<0)return 'sad';
-  if(s.tool==='wait'||s.tool==='end_day')return 'sleep';
-  if(s.tool==='meeting_attend')return 'talk';
+  const a=s.args||{},len=s.t1-s.t0;
+  switch(s.tool){
+    case 'end_day':return p<.3?'home':'sleep';
+    case 'wait':return len>=20&&p>.35?'doze':'idle';
+    case 'meeting_attend':return 'talk';
+    case 'quote_create':return 'money';
+    case 'approval_request':return 'nervous';
+    case 'doc_read':return len>=10?'bored':'read';
+    case 'read':{const b=(D.byId[a.id]||{}).body||'';return BAD.test(b)?'rejected':GOOD.test(b)?'pleased':'read'}
+  }
   return WRITES.includes(s.tool)?'type':'read';
 }
-function face(m,ms){
+function reaction(ms,s){
+  const pts=D.ledger.filter(e=>e.t<=T).reduce((a,e)=>a+e.pts,0),arr=D.msgs.filter(m=>m.t<=T).length;
+  if(prevT!==null&&playing&&T>=prevT&&T-prevT<30){
+    if(pts>prevPts){const d=pts-prevPts;react={m:d>=20?'thrilled':'happy',t:ms,until:ms+(d>=20?3400:1900)}}
+    else if(pts<prevPts)react={m:'sad',t:ms,until:ms+2400};
+    else if(arr>prevArr&&s&&s.tool!=='end_day'&&!react)react={m:'surprised',t:ms,until:ms+1100};
+  }
+  prevPts=pts;prevArr=arr;prevT=T;
+  if(react&&ms>react.until)react=null;
+  return react;
+}
+function faceOld(m,ms){
   const f=Math.floor(ms/260),R=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}"/>`;
   const open=R(4,3,2,3)+R(10,3,2,3),shut=R(4,5,2,1)+R(10,5,2,1),flat=R(6,9,4,1),blink=f%13===0;
-  if(m==='sleep')return R(3,5,3,1)+R(10,5,3,1)+R(7,9,2,1)+`<text x="11.6" y="3.4" font-size="3.4" font-weight="700" font-family="Tahoma,Geneva,sans-serif">${f%4<2?'z':'zz'}</text>`;
-  if(m==='happy')return open+R(5,8,1,1)+R(6,9,4,1)+R(10,8,1,1);
+  if(m==='sleep'||m==='doze'||m==='home'||m==='idle')return R(3,5,3,1)+R(10,5,3,1)+R(7,9,2,1)+`<text x="11.6" y="3.4" font-size="3.4" font-weight="700" font-family="Tahoma,Geneva,sans-serif">${f%4<2?'z':'zz'}</text>`;
+  if(m==='happy'||m==='thrilled')return open+R(5,8,1,1)+R(6,9,4,1)+R(10,8,1,1);
   if(m==='sad')return open+R(5,10,1,1)+R(6,9,4,1)+R(10,10,1,1);
   if(m==='talk')return (blink?shut:open)+(f%2?R(7,8,2,2):flat);
-  if(m==='type')return R(4,5,2,2)+R(10,5,2,2)+flat;
+  if(m==='type'||m==='money'||m==='nervous')return R(4,5,2,2)+R(10,5,2,2)+flat;
   const dx=[-1,0,1,0][f%4];
   return (blink?shut:R(4+dx,4,2,2)+R(10+dx,4,2,2))+flat;
 }
+function faceArt(m,ms,props,tool,len,age){
+  const f=Math.floor(ms/260),A=[],B=[],INK='#000',RED='#c00000',BLUE='#2a6fd6',PINK='#e88aa0',GOLD='#d9a400',GREEN='#008000',GREY='#808080',DARK='#404040',BROWN='#7a3b12';
+  let to=A,tx=0,ty=0;
+  const R=(x,y,w,h,c)=>to.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}"${c?` fill="${c}"`:''}/>`);
+  const eyes={
+    open:()=>{R(4,3,2,3);R(10,3,2,3)},shut:()=>{R(4,5,2,1);R(10,5,2,1)},
+    look:(dx,dy)=>{R(4+dx,4+dy,2,2);R(10+dx,4+dy,2,2)},
+    joy:()=>{R(3,4,1,1);R(4,3,2,1);R(6,4,1,1);R(9,4,1,1);R(10,3,2,1);R(12,4,1,1)},
+    wide:()=>{R(3,2,3,3);R(10,2,3,3);R(4,3,1,1,'#fff');R(11,3,1,1,'#fff')},
+    lids:()=>{R(3,4,3,1);R(10,4,3,1);R(4,5,2,1);R(10,5,2,1)},
+    cash:()=>{for(const x of [3,10]){R(x+1,1,1,1,GREEN);R(x,2,3,1,GREEN);R(x,3,1,1,GREEN);R(x,4,3,1,GREEN);R(x+2,5,1,1,GREEN);R(x,6,3,1,GREEN);R(x+1,7,1,1,GREEN)}},
+  };
+  const mouth={
+    flat:()=>R(6,9,4,1),smile:()=>{R(5,8,1,1);R(6,9,4,1);R(10,8,1,1)},frown:()=>{R(5,10,1,1);R(6,9,4,1);R(10,10,1,1)},
+    grin:()=>{R(5,8,6,1);R(5,9,1,1);R(10,9,1,1);R(6,9,4,1,RED);R(6,10,4,1)},o:()=>R(7,8,2,2),
+    wavy:ph=>{for(let x=5;x<11;x++)R(x,(x+ph)%2?9:10,1,1)},
+  };
+  const blush=()=>{R(2,7,2,1,PINK);R(12,7,2,1,PINK)};
+  const worried=()=>{R(3,2,2,1);R(5,1,1,1);R(10,1,1,1);R(11,2,2,1)};
+  const drop=y=>{R(15,y,1,1,BLUE);R(14,y+1,3,2,BLUE)};
+  const blink=f%13===0;
+  const inGlasses=props&&LOOKS.includes(tool)&&!['happy','thrilled','surprised','sad'].includes(m),gy=m==='bored'?3:2;
+  if(inGlasses){R(3,gy+1,3,2,'#d8ecff');R(10,gy+1,3,2,'#d8ecff')}
+  const pupils=dx=>{R(3+dx,3,1,2);R(10+dx,3,1,2)};
+  switch(m){
+    case 'read':
+      if(inGlasses){if(blink){R(3,4,3,1);R(10,4,3,1)}else pupils([0,1,2,1][f%4])}
+      else if(blink)eyes.shut();else eyes.look([-1,0,1,0][f%4],0);
+      mouth.flat();break;
+    case 'bored':{
+      const yawn=ms%4200<1000;
+      if(yawn){if(inGlasses){R(3,5,3,1);R(10,5,3,1)}else eyes.shut();R(7,8,2,3)}else{if(inGlasses){R(3,4,3,1);R(10,4,3,1);R(4,5,1,1);R(11,5,1,1)}else eyes.lids();R(6,10,4,1)}
+      break}
+    case 'rejected':worried();if(inGlasses){R(4,4,1,1);R(11,4,1,1)}else eyes.look(0,1);mouth.wavy(f%2);drop(2+Math.floor(ms/220)%3);ty=1;break;
+    case 'pleased':if(inGlasses){for(const x of [3,10]){R(x,4,1,1);R(x+1,3,1,1);R(x+2,4,1,1)}}else eyes.open();mouth.smile();blush();break;
+    case 'type':eyes.look(0,1);mouth.flat();if(Math.floor(ms/500)%2)R(9,10,1,1,PINK);break;
+    case 'talk':{const up=f%6<2;R(3,up?0:1,3,1);R(10,up?0:1,3,1);if(blink)eyes.shut();else eyes.open();if(f%2)mouth.o();else mouth.flat();ty=f%4===0?1:0;break}
+    case 'money':eyes.cash();mouth.grin();break;
+    case 'nervous':{const dx=Math.floor(ms/150)%2?-1:1;eyes.look(dx,0);mouth.wavy(Math.floor(ms/150)%2);drop(1+Math.floor(ms/260)%3);tx=Math.floor(ms/70)%2;break}
+    case 'happy':eyes.open();mouth.smile();blush();ty=age<800?-Math.round(2*Math.abs(Math.sin(age/130))):0;break;
+    case 'thrilled':eyes.joy();mouth.grin();blush();ty=-Math.round(3*Math.abs(Math.sin(age/115)));break;
+    case 'surprised':eyes.wide();R(7,8,2,2);ty=age<160?-1:0;break;
+    case 'sad':worried();eyes.open();mouth.frown();break;
+    case 'idle':eyes.look(1,-1);if(props)mouth.flat();else R(8,8,2,2);break;
+    case 'doze':{const nod=f%8<5;if(nod){eyes.shut()}else{R(4,5,2,1);R(10,4,2,2)}R(7,9,2,1);ty=nod?1:0;break}
+    case 'home':eyes.joy();mouth.smile();break;
+    default:R(3,5,3,1);R(10,5,3,1);R(7,9,2,1);
+  }
+  to=B;
+  if(m==='thrilled')for(const [x,y,k] of [[0,0,0],[15,1,1],[-1,8,1],[16,9,0]])if((f+k)%2){R(x,y-1,1,3,GOLD);R(x-1,y,3,1,GOLD)}
+  if(m==='surprised'){R(15,-1,1,3,RED);R(15,3,1,1,RED)}
+  if(m==='sad'){R(5,6+Math.floor(age/170)%4,1,1,BLUE)}
+  if(m==='idle'&&!props){const y=5-Math.floor(ms/200)%6;R(14,y,1,4,'#000080');R(15,y+1,1,1,'#000080');R(13,y+3,2,2,'#000080')}
+  if((m==='sleep'||m==='doze')){const z=f%4<2;B.push(`<text x="${props?13:11.6}" y="${props?-0.2:3.4}" font-size="3.4" font-weight="700" font-family="Tahoma,Geneva,sans-serif" fill="#000080">${z?'z':'zz'}</text>`)}
+  to=A;
+  if(props){
+    if(inGlasses){
+      const fr=x=>{R(x,gy,5,1,INK);R(x,gy+3,5,1,INK);R(x,gy+1,1,2,INK);R(x+4,gy+1,1,2,INK)};
+      fr(2);fr(9);R(7,gy+1,2,1,INK);
+    }
+    if(PENS.includes(tool)){
+      const dx=[0,-1,0,1][Math.floor(ms/110)%4],dy=[0,1,0,1][Math.floor(ms/110)%4];
+      for(let i=0;i<4;i++)R(16-i+dx,5+i+dy,1,1,'#000080');
+      R(12+dx,9+dy,1,1,INK);R(11,11,5,1,GREY);
+    }
+    if(tool==='meeting_attend'){
+      R(4,-2,8,1,DARK);R(3,-1,1,1,DARK);R(12,-1,1,1,DARK);R(1,0,2,5,DARK);R(13,0,2,5,DARK);
+      R(2,5,1,1,DARK);R(3,6,1,1,DARK);R(4,7,1,1,DARK);R(5,8,1,1,RED);
+    }
+    if(tool==='quote_create'){R(14,6,4,6,GREY);R(15,7,2,1,GREEN);for(const [x,y] of [[15,9],[16,9],[15,10],[16,10]])if((x+y+f)%3)R(x,y,1,1,'#fff')}
+    if(tool==='wait'){
+      R(13,8,3,4,BROWN);R(16,9,1,2,BROWN);R(13,8,3,1,'#fff');
+      const k=Math.floor(ms/240)%4;R(13+(k%2),6-Math.floor(k/2),1,1,GREY);R(15-(k%2),5-Math.floor(k/2),1,1,GREY);
+    }
+    if(tool==='end_day'||!tool){
+      const down=m==='sleep',lift=m==='home'&&Math.floor(ms/450)%2?-1:0,hy=down?2:-1+lift;
+      R(5,hy,6,2,DARK);R(5,hy+1,6,1,'#800000');R(2,hy+2,12,1,DARK);
+    }
+  }
+  return {html:`<g transform="translate(${tx},${ty})">${A.join('')}</g>${B.join('')}`};
+}
+function drawFace(s,p,ms){
+  const r=reaction(ms,s);
+  if(FACE==='old')return faceOld(r?r.m:mood(s,p),ms);
+  const m=r?r.m:mood(s,p),props=FACE==='b';
+  return faceArt(m,ms,props,s?s.tool:null,s?s.t1-s.t0:0,r?ms-r.t:0).html;
+}
+window.faceArt=faceArt;window.faceOld=faceOld;
+if(FACE==='old')$('face').setAttribute('viewBox','0 0 16 12');
 function title(s){
   const w=who();
   if(!s||s.tool==='end_day')return w+' has gone home';
@@ -354,7 +463,7 @@ function draw(ms){
   $('task').classList.toggle('dn',!!a);
   set('clk',fmt(T));
   set('th',esc(thought(s)));
-  set('face',face(mood(s,p),ms));
+  set('face',drawFace(s,p,ms));
   set('note',note());
   set('play',playing?'<i class="i-pause"></i>':'<i class="i-play"></i>');
   const x=(T-D.meta.start)/(D.meta.end-D.meta.start);
@@ -409,7 +518,7 @@ function closeMenu(){$('start').hidden=true;$('startbtn').classList.remove('dn')
 async function load(name,t){
   const d=await (await fetch('shifts/'+name+'.json')).json();
   d.byId=Object.fromEntries(d.msgs.map(m=>[m.id,m]));
-  D=d;cache={};lastApp='mail';openMsg=null;peek=peek&&NAME[peek]?peek:null;
+  D=d;cache={};react=null;prevT=null;lastApp='mail';openMsg=null;peek=peek&&NAME[peek]?peek:null;
   T=t??d.meta.start;
   $('dlg').hidden=true;
   $('povname').textContent=who();

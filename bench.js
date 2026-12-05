@@ -142,6 +142,7 @@
       strip: [760, ['day', 'pts', 34], 650], unread: [1010, ['strip', 30], 410], big: [40, ['ledger', 'tools', 'strip', 44], 950],
     },
   };
+  const FQ = new URLSearchParams(location.search).get('face'), FP = FQ ? '&face=' + encodeURIComponent(FQ) : '';
   const vq = new URLSearchParams(location.search).get('v'), VID = VARIANTS[vq] ? vq : 'a', SPEC = VARIANTS[VID];
   board.dataset.v = VID;
   for (const [n, e] of Object.entries(blocks)) if (!SPEC[n]) { e.remove(); delete blocks[n]; delete FIG[n]; }
@@ -234,7 +235,7 @@
     const name = M[i].file, w = frame.contentWindow;
     let done = false;
     try { if (t != null && typeof w.load === 'function' && typeof w.seek === 'function') { w.load(name, t); done = true; } } catch (e) {}
-    if (!done) frame.src = `tenure/index.html?shift=${encodeURIComponent(name)}` + (t != null ? `&t=${t}` : still ? '&play=0' : '');
+    if (!done) frame.src = `tenure/index.html?shift=${encodeURIComponent(name)}` + FP + (t != null ? `&t=${t}` : still ? '&play=0' : '');
     btns.forEach((b, j) => b.setAttribute('aria-pressed', j === i));
   };
   board.addEventListener('click', e => {
