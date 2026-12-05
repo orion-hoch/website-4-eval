@@ -10,7 +10,6 @@ $('#board tbody').innerHTML = MODELS.map((m, k) =>
     <td class="rank">${String(k + 1).padStart(2, '0')}</td>
     <td class="name caps">${m.n}</td>
     <td class="lab">${m.lab}</td>
-    <td class="track"><i class="bar" style="width:${pct(m)}%"></i></td>
     <td>${m.walked.toFixed(1)}</td>
     <td>${m.done} of ${RUNS}</td>
     <td>${m.quota}%</td>
@@ -31,11 +30,11 @@ picks.addEventListener('click', e => {
 });
 
 function draw() {
-  const w = svg.clientWidth, h = Math.round(Math.max(220, Math.min(340, w * .5)));
+  const w = svg.clientWidth, h = Math.round(Math.max(240, Math.min(340, w * .7)));
   const L = 30, R = 22, T = 8, B = 30;
   const x = i => L + i * (w - L - R) / 11, y = v => T + (1 - v / 100) * (h - T - B);
   const path = m => m.surv.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
-  const short = w < 460;
+  const short = w < 420;
   let s = '';
   for (let r = 0; r <= RUNS; r++) {
     const yy = y(r * 100 / RUNS);

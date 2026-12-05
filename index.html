@@ -8,12 +8,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=7">
+<link rel="stylesheet" href="site.css?v=8">
 </head>
 <body>
 <main>
   <div class="first">
-  <div class="disc" role="img" aria-label="The walking man from an East German pedestrian signal"></div>
+  <div class="stage"><div class="disc" role="img" aria-label="The walking man from an East German pedestrian signal"></div></div>
   <section class="panel hero">
     <header class="top caps">
       <a class="wm" href="#">TravelingSalesmanBench</a>
@@ -27,7 +27,10 @@
   </div>
 
   <section class="panel" id="results">
-    <h2>Who is still going in December</h2>
+    <div class="head">
+      <h2>Who is still going in December</h2>
+      <p class="fine caps">Placeholder numbers</p>
+    </div>
     <div class="scroll">
       <table id="board">
         <thead class="caps">
@@ -35,7 +38,6 @@
             <th scope="col" class="rank">#</th>
             <th scope="col" class="name">Model</th>
             <th scope="col" class="lab">Lab</th>
-            <th scope="col" class="track">Months on the road</th>
             <th scope="col">Months</th>
             <th scope="col">Years finished</th>
             <th scope="col">Quota</th>
@@ -48,9 +50,10 @@
     </div>
     <dl class="defs">
       <div><dt class="caps">Months</dt><dd>Mean months before a run stops, out of 12.</dd></div>
-      <div><dt class="caps">Years finished</dt><dd>Runs out of 5 that were still going at the end of December.</dd></div>
-      <div><dt class="caps">Quota</dt><dd>Share of the yearly sales target reached, counting only the months walked.</dd></div>
-      <div><dt class="caps">Cost of its past</dt><dd>Score when the model continues its own history, minus its score starting the same month fresh. In points.</dd></div>
+      <div><dt class="caps">Years finished</dt><dd>Runs out of 5 still going at the end of December.</dd></div>
+      <div><dt class="caps">Quota</dt><dd>Share of the yearly sales target reached.</dd></div>
+      <div><dt class="caps">Promises kept</dt><dd>Share of commitments to customers met by their due date.</dd></div>
+      <div><dt class="caps">Cost of its past</dt><dd>Score continuing its own history, minus score starting fresh. In points.</dd></div>
     </dl>
   </section>
 
@@ -60,6 +63,7 @@
       <p class="lede">Runs still going at the end of each month, out of five. Pick a model.</p>
       <div class="picks caps" id="picks" role="group" aria-label="Model"></div>
       <p class="readout" id="readout" aria-live="polite"></p>
+      <p class="fine caps">Placeholder numbers</p>
     </div>
     <svg id="lines" role="img"></svg>
   </section>
@@ -92,6 +96,6 @@
 </main>
 
 <script src="data.js?v=1"></script>
-<script src="site.js?v=2"></script>
+<script src="site.js?v=3"></script>
 </body>
 </html>
